@@ -11,13 +11,6 @@ body:
       value: |
         Give us a clear and concise description of the bug you encountered.
 
-  - type: input
-    id: title
-    attributes:
-      label: Bug Title
-      description: Provide a short and descriptive title for the bug.
-      placeholder: "Bug title"
-
   - type: textarea
     id: description
     attributes:

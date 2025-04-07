@@ -11,13 +11,6 @@ body:
       value: |
         Please provide a clear and concise description of the new feature you would like to request.
 
-  - type: input
-    id: title
-    attributes:
-      label: Feature title
-      description: A short summary of the feature.
-      placeholder: Enter the feature title
-
   - type: textarea
     id: description
     attributes:

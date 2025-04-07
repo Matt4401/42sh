@@ -1,0 +1,86 @@
+/*
+** EPITECH PROJECT, 2025
+** minishell2
+** File description:
+** execution tree header
+*/
+
+
+#ifndef EXECUTION_TREE_H
+    #define EXECUTION_TREE_H
+
+    #define PATH_ENV_VAR "PATH"
+
+    #include <sys/types.h>
+
+    #include "operators.h"
+    #include "shell_context.h"
+
+typedef struct exec_tree_s {
+    char **command;
+    const operator_t *operator;
+    struct exec_tree_s *left_child;
+    struct exec_tree_s *right_child;
+} exec_tree_t;
+
+typedef struct {
+    char **left;
+    char **right;
+} string_array_split_t;
+
+typedef enum {
+    BUILTIN,
+    EXTERNAL
+} command_type_t;
+
+typedef struct {
+    command_type_t command_type;
+    char *binary_path;
+} command_info_t;
+
+exec_tree_t *build_execution_tree(const char *command,
+    const shell_context_t *shell_context);
+int execute_tree(const exec_tree_t *tree,
+    const shell_context_t *shell_context);
+void free_execution_tree(exec_tree_t *tree);
+int get_highest_priority_operator_index(char **command);
+string_array_split_t *split_string_array(char **array, int split_idx);
+
+
+//EXECUTION
+int check_for_builtin_commands(char **formatted_command, environment_t *envp,
+    history_t *history);
+int execute(const char *executable_path, char **args, const environment_t
+    *envp);
+char *get_binary(const char *command, const environment_t *envp);
+int handle_execution(const char *command,
+    const shell_context_t *shell_context);
+bool is_path(const char *command);
+int get_nb_args(char **command);
+
+command_info_t *get_command_info(const char *command_name,
+    const environment_t *env);
+int execute_command(const command_info_t *command_info, char **command,
+    char **env_array, const shell_context_t *shell_context);
+void print_execve_error(const char *executable_path);
+void handle_child_signal(int status);
+int get_exit_status(int status);
+
+pid_t execute_input_redirected_command(const exec_tree_t *command,
+    const shell_context_t *shell_context, int input_fd);
+int handle_default_execution(const exec_tree_t *tree,
+    const shell_context_t *shell_context);
+int handle_semicolon(const exec_tree_t *left_child,
+    const exec_tree_t *right_child, const shell_context_t *shell_context);
+int handle_double_right_redirection(const exec_tree_t *left_child,
+    const exec_tree_t *right_child, const shell_context_t *shell_context);
+int handle_pipe(const exec_tree_t *left_child,
+    const exec_tree_t *right_child, const shell_context_t *shell_context);
+int handle_single_right_redirection(const exec_tree_t *left_child,
+    const exec_tree_t *right_child, const shell_context_t *shell_context);
+int handle_single_left_redirection(const exec_tree_t *left_child,
+    const exec_tree_t *right_child, const shell_context_t *shell_context);
+int handle_double_left_redirection(const exec_tree_t *left_child,
+    const exec_tree_t *right_child, const shell_context_t *shell_context);
+
+#endif //EXECUTION_TREE_H

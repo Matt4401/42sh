@@ -1,0 +1,21 @@
+/*
+** EPITECH PROJECT, 2025
+** minishell2
+** File description:
+** create shell context
+*/
+
+#include <stdlib.h>
+
+#include "shell_context.h"
+
+shell_context_t *create_shell_context(char **envp)
+{
+    shell_context_t *shell_context = malloc(sizeof(shell_context_t));
+
+    if (shell_context == NULL)
+        return NULL;
+    shell_context->env = get_env_as_ll(envp);
+    shell_context->history = create_history();
+    return shell_context;
+}

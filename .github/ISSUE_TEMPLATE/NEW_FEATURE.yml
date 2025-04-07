@@ -3,6 +3,7 @@ description: "Suggest a new feature for the project"
 title: "[Feature] "
 labels: [":sparkles: feature"]
 assignees: []
+type: feature
 
 body:
   - type: markdown

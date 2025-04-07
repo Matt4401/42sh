@@ -1,0 +1,76 @@
+name: Bug Report
+description: Report a bug to help us improve
+title: "[BUG] "
+labels: ["🐞 bug"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give us a clear and concise description of the bug you encountered.
+
+  - type: input
+    id: title
+    attributes:
+      label: Bug Title
+      description: Provide a short and descriptive title for the bug.
+      placeholder: "Bug title"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the bug in detail.
+      placeholder: "Describe the bug here"
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Provide a step-by-step guide to reproduce the bug.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected Behavior
+      description: Describe what you expected to happen.
+      placeholder: "Expected behavior"
+
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: Actual Behavior
+      description: Describe what actually happened.
+      placeholder: "Actual behavior"
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Feature priority
+      description: How important is this bug to fix?
+      options:
+        - "Low"
+        - "Medium"
+        - "High"
+      on_change:
+        - if: "{{ priority == 'Low' }}"
+          then:
+            set_labels: ["🟢 low priority"]
+        - if: "{{ priority == 'Medium' }}"
+          then:
+            set_labels: ["⏳ medium priority"]
+        - if: "{{ priority == 'High' }}"
+          then:
+            set_labels: ["🚨 high priority"]
+  - type: input
+    id: estimated_time
+    attributes:
+      label: Estimated time
+      description: How long do you think this bug will take to fix? (optional)
+      placeholder: Enter estimated time

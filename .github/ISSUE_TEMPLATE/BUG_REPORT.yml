@@ -39,7 +39,7 @@ body:
     id: expected_behavior
     attributes:
       label: Expected Behavior
-      description: Describe what you expected to happen.
+      description: Describe what tcsh expected to happen.
       placeholder: "Expected behavior"
 
   - type: textarea

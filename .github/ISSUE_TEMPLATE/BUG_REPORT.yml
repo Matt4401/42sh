@@ -55,19 +55,10 @@ body:
       label: Feature priority
       description: How important is this bug to fix?
       options:
-        - "Low"
-        - "Medium"
-        - "High"
-      on_change:
-        - if: "{{ priority == 'Low' }}"
-          then:
-            set_labels: ["🟢 low priority"]
-        - if: "{{ priority == 'Medium' }}"
-          then:
-            set_labels: ["⏳ medium priority"]
-        - if: "{{ priority == 'High' }}"
-          then:
-            set_labels: ["🚨 high priority"]
+        - "🟢 Low"
+        - "⏳ Medium"
+        - "🚨 High"
+
   - type: input
     id: estimated_time
     attributes:

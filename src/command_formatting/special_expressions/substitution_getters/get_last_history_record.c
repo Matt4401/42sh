@@ -7,10 +7,9 @@
 
 #include <special_expressions.h>
 #include <stddef.h>
+#include <string.h>
 
-#include "env.h"
 #include "history.h"
-#include "my.h"
 
 char *get_last_command(const shell_context_t *shell_context)
 {
@@ -18,5 +17,5 @@ char *get_last_command(const shell_context_t *shell_context)
         get_last_history_record(shell_context->history);
 
     return last_history_record == NULL ? NULL :
-        my_strdup(last_history_record->line);
+        strdup(last_history_record->line);
 }

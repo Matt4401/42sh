@@ -5,8 +5,6 @@
 ** my pow
 */
 
-#include <stdio.h>
-
 double my_pow(double x, double y)
 {
     double result = 1;

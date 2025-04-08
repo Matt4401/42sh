@@ -7,6 +7,7 @@
 
 #include <errno.h>
 #include <fcntl.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
@@ -33,15 +34,15 @@ static bool handle_errors(const exec_tree_t *left_child,
     const exec_tree_t *right_child)
 {
     if (right_child == NULL) {
-        my_putstr_error("Missing name for redirect.\n");
+        fprintf(stderr, "Missing name for redirect.\n");
         return false;
     }
     if (left_child == NULL) {
-        my_putstr_error("Invalid null command.\n");
+        fprintf(stderr, "Invalid null command.\n");
         return false;
     }
     if (right_child->operator != NULL) {
-        my_putstr_error("Ambiguous input redirect.\n");
+        fprintf(stderr, "Ambiguous input redirect.\n");
         return false;
     }
     return true;

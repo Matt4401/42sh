@@ -6,6 +6,7 @@
 */
 
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 
 #include "builtin_commands.h"
@@ -32,7 +33,7 @@ command_info_t *get_command_info(const char *command_name,
     if (builtin_reference == NULL) {
         infos->command_type = EXTERNAL;
         infos->binary_path = is_path(command_name) ?
-            my_strdup(command_name) : get_binary(command_name, env);
+            strdup(command_name) : get_binary(command_name, env);
         if (infos->binary_path == NULL ||
             access(infos->binary_path, F_OK) != 0) {
             my_perror(command_name, "Command not found", true);

@@ -10,7 +10,6 @@
 #include <string.h>
 
 #include "command_formatting.h"
-#include "my.h"
 #include "operators.h"
 #include "special_expressions.h"
 
@@ -46,10 +45,10 @@ static void add_formatted_command_token(char **formatted_command,
             size = operator->len;
         } else {
             next_operator_idx = get_next_operator_index(token + i);
-            size = next_operator_idx == -1 ? my_strlen(token + i) :
-                next_operator_idx;
+            size = next_operator_idx == -1 ? strlen(token + i) :
+                (size_t) next_operator_idx;
         }
-        formatted_command[*formatted_idx] = my_strndup(token + i, size);
+        formatted_command[*formatted_idx] = strndup(token + i, size);
         i += size;
         (*formatted_idx)++;
     }
@@ -62,7 +61,7 @@ char **get_formatted_command(const char *command,
     char **formatted;
     int formatted_idx = 0;
     char *token;
-    char *command_cpy = my_strdup(command);
+    char *command_cpy = strdup(command);
 
     if (command_cpy == NULL || nb_command_tokens == 0)
         return NULL;

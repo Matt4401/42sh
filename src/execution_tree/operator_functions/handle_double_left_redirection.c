@@ -6,7 +6,6 @@
 */
 
 #include <fcntl.h>
-#include <my.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,18 +17,18 @@
 static void print_question_mark(void)
 {
     if (isatty(STDIN_FILENO))
-        mini_printf("? ");
+        printf("? ");
 }
 
 static void handle_heredoc(int fds[2], const char *delimiter)
 {
     char *input = NULL;
     size_t buffsize = 0;
-    const int delimiter_len = my_strlen(delimiter);
+    const int delimiter_len = strlen(delimiter);
 
     print_question_mark();
     getline(&input, &buffsize, stdin);
-    while (my_strncmp(input, delimiter, delimiter_len) != 0) {
+    while (strncmp(input, delimiter, delimiter_len) != 0) {
         print_question_mark();
         write(fds[1], input, strlen(input));
         getline(&input, &buffsize, stdin);
@@ -41,11 +40,11 @@ static bool handle_errors(const exec_tree_t *left_child,
     const exec_tree_t *right_child)
 {
     if (right_child == NULL) {
-        my_putstr_error("Missing name for redirect.\n");
+        fprintf(stderr,"Missing name for redirect.\n");
         return false;
     }
     if (left_child == NULL) {
-        my_putstr_error("Invalid null command.\n");
+        fprintf(stderr, "Invalid null command.\n");
         return false;
     }
     return true;

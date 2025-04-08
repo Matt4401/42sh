@@ -8,4 +8,3 @@ execution_tree/tests_get_command_info.c
 env_tests.c
 execution_tests.c
 history_tests.c
-lib_tests.c

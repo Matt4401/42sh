@@ -6,7 +6,6 @@
 */
 
 #include <criterion/criterion.h>
-#include <my.h>
 
 #include "execution_tree.h"
 

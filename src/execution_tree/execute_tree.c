@@ -5,7 +5,6 @@
 ** execute tree
 */
 
-#include <my.h>
 #include <stdlib.h>
 
 #include "execution_tree.h"

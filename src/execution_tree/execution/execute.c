@@ -5,7 +5,6 @@
 ** execute
 */
 
-#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,7 +21,7 @@ static void handle_sigint([[maybe_unused]] int sig)
 {
     kill(child_pid, SIGINT);
     interrupted = true;
-    mini_printf("\n");
+    printf("\n");
 }
 
 int execute(const char *executable_path, char **args, const environment_t

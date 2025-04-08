@@ -6,9 +6,9 @@
 */
 
 #include <stdlib.h>
+#include <string.h>
 
 #include "history.h"
-#include "my.h"
 
 static history_record_t *create_new_record(const char *command, const int
     return_value)
@@ -17,7 +17,7 @@ static history_record_t *create_new_record(const char *command, const int
 
     if (record == NULL)
         return NULL;
-    record->line = my_strdup(command);
+    record->line = strdup(command);
     record->exit_status = return_value;
     record->next = NULL;
     return record;

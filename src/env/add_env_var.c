@@ -7,9 +7,9 @@
 
 
 #include <stdlib.h>
+#include <string.h>
 
 #include "env.h"
-#include "my.h"
 
 static env_var_t *create_new_var(const char *var, const char *value)
 {
@@ -17,8 +17,8 @@ static env_var_t *create_new_var(const char *var, const char *value)
 
     if (new_var == NULL)
         return NULL;
-    new_var->var = my_strdup(var);
-    new_var->value = my_strdup(value);
+    new_var->var = strdup(var);
+    new_var->value = strdup(value);
     new_var->next = NULL;
     return new_var;
 }

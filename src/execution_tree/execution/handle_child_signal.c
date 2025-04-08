@@ -5,10 +5,11 @@
 ** handle child signal
 */
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <sys/wait.h>
+#include <unistd.h>
 
-#include "my.h"
 #include "signal_messages.h"
 
 void handle_child_signal(const int status)
@@ -18,9 +19,9 @@ void handle_child_signal(const int status)
     if (!WIFSIGNALED(status))
         return;
     sig = WTERMSIG(status);
-    my_putstr_error(get_signal_message(sig));
+    fprintf(stderr, "%s", get_signal_message(sig));
     if (WCOREDUMP(status))
-        my_putstr_error(" (core dumped)\n");
+        fprintf(stderr, " (core dumped)\n");
     else
-        my_putstr_error("\n");
+        fprintf(stderr, "\n");
 }

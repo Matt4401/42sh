@@ -6,8 +6,8 @@
 */
 
 #include <stdlib.h>
+#include <string.h>
 
-#include "my.h"
 #include "env.h"
 
 static void free_next_var(env_var_t *env_var)
@@ -30,12 +30,12 @@ void delete_env_var(environment_t *environment, const char *var)
     current = *environment->variables;
     if (current == NULL)
         return;
-    if (my_strcmp(current->var, var) == 0) {
+    if (strcmp(current->var, var) == 0) {
         *environment->variables = current->next;
         free_env_var(current);
     }
     while (current->next != NULL) {
-        if (my_strcmp(current->next->var, var) == 0) {
+        if (strcmp(current->next->var, var) == 0) {
             free_next_var(current);
             environment->nb_var--;
             break;

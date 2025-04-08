@@ -6,18 +6,18 @@
 */
 
 
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "env.h"
 #include "history.h"
-#include "my.h"
 
 void print_each_records(const history_record_t *current_record,
     const int record_index)
 {
     if (current_record->next != NULL)
         print_each_records(current_record->next, record_index - 1);
-    mini_printf("  %d  %s\n", record_index, current_record->line);
+    printf("  %d  %s\n", record_index, current_record->line);
 }
 
 int print_history(char **command, const int nb_args, environment_t *envp,

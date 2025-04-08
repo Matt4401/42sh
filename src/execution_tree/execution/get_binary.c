@@ -11,18 +11,17 @@
 
 #include "env.h"
 #include "execution_tree.h"
-#include "my.h"
 
 char *get_expected_path(const char *path_var, const char *command)
 {
     char *path = malloc(sizeof(char) *
-        (my_strlen(path_var) + my_strlen(command) + 2));
+        (strlen(path_var) + strlen(command) + 2));
 
     if (path == NULL)
         return NULL;
-    my_strcpy(path, path_var);
-    my_strcat(path, "/");
-    my_strcat(path, command);
+    strcpy(path, path_var);
+    strcat(path, "/");
+    strcat(path, command);
     return path;
 }
 
@@ -51,7 +50,7 @@ char *get_binary(const char *command, const environment_t *envp)
 
     if (path_var == NULL)
         return NULL;
-    path_value = my_strdup(path_var->value);
+    path_value = strdup(path_var->value);
     binary_path = parse_path(path_value, command);
     free(path_value);
     return binary_path;

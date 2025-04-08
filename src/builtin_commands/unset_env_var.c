@@ -5,11 +5,11 @@
 ** set env var
 */
 
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "env.h"
 #include "history.h"
-#include "my.h"
 
 int unset_env_var(char **command, const int nb_args, environment_t *envp,
     const history_t *history)
@@ -17,7 +17,7 @@ int unset_env_var(char **command, const int nb_args, environment_t *envp,
     if (command == NULL || nb_args == 0 || envp == NULL || history == NULL)
         return EXIT_FAILURE;
     if (nb_args < 2) {
-        my_putstr_error("unsetenv: Too few arguments.\n");
+        fprintf(stderr, "unsetenv: Too few arguments.\n");
         return EXIT_FAILURE;
     }
     for (int i = 1; i < nb_args; i++)

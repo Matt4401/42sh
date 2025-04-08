@@ -6,8 +6,8 @@
 */
 
 #include <stddef.h>
+#include <string.h>
 
-#include "my.h"
 #include "shell_context.h"
 
 char *get_home_directory(const shell_context_t *shell_context)
@@ -16,5 +16,5 @@ char *get_home_directory(const shell_context_t *shell_context)
 
     if (home_var == NULL)
         return NULL;
-    return my_strdup(home_var->value);
+    return strdup(home_var->value);
 }

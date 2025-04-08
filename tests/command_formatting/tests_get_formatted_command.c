@@ -9,14 +9,13 @@
 #include <stdlib.h>
 
 #include "command_formatting.h"
-#include "my.h"
 
 static char *envp[1];
 static shell_context_t *shell_context;
 
 static void init_get_formatted_command(void)
 {
-    envp[0] = my_strdup("HOME=homedir");
+    envp[0] = strdup("HOME=homedir");
     shell_context = create_shell_context(envp);
 }
 
@@ -24,7 +23,7 @@ TestSuite(get_formatted_command, .init=init_get_formatted_command);
 
 Test(get_formatted_command, empty_command)
 {
-    char *command = my_strdup("");
+    char *command = strdup("");
     char **result = get_formatted_command(command, shell_context);
     free(command);
 
@@ -32,7 +31,7 @@ Test(get_formatted_command, empty_command)
 }
 
 Test(get_formatted_command, valid_case1) {
-    char *command = my_strdup("ls -l");
+    char *command = strdup("ls -l");
     char **result = get_formatted_command(command, shell_context);
     free(command);
 
@@ -44,7 +43,7 @@ Test(get_formatted_command, valid_case1) {
 }
 
 Test(get_formatted_command, valid_case2) {
-    char *command = my_strdup("ls -l | grep tty");
+    char *command = strdup("ls -l | grep tty");
     char **result = get_formatted_command(command, shell_context);
     free(command);
 
@@ -59,7 +58,7 @@ Test(get_formatted_command, valid_case2) {
 }
 
 Test(get_formatted_command, valid_case3) {
-    char *command = my_strdup("ls -l|grep tty");
+    char *command = strdup("ls -l|grep tty");
     char **result = get_formatted_command(command, shell_context);
     free(command);
 
@@ -74,7 +73,7 @@ Test(get_formatted_command, valid_case3) {
 }
 
 Test(get_formatted_command, valid_case4) {
-    char *command = my_strdup("ls -l |grep tty| wc -l");
+    char *command = strdup("ls -l |grep tty| wc -l");
     char **result = get_formatted_command(command, shell_context);
     free(command);
 
@@ -92,7 +91,7 @@ Test(get_formatted_command, valid_case4) {
 }
 
 Test(get_formatted_command, special_expression_tilde) {
-    char *command = my_strdup("cd ~");
+    char *command = strdup("cd ~");
     char **result = get_formatted_command(command, shell_context);
     free(command);
 
@@ -104,7 +103,7 @@ Test(get_formatted_command, special_expression_tilde) {
 }
 
 Test(get_formatted_command, special_expression_dollar_question) {
-    char *command = my_strdup("echo $?");
+    char *command = strdup("echo $?");
     add_history_record(shell_context->history, "previous_command", 1);
     char **result = get_formatted_command(command, shell_context);
     free(command);
@@ -117,7 +116,7 @@ Test(get_formatted_command, special_expression_dollar_question) {
 }
 
 Test(get_formatted_command, special_expression_double_exclamation) {
-    char *command = my_strdup("echo !!");
+    char *command = strdup("echo !!");
     add_history_record(shell_context->history, "Hello", 1);
     char **result = get_formatted_command(command, shell_context);
     free(command);

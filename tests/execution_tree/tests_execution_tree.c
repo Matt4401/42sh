@@ -8,15 +8,13 @@
 #include <criterion/criterion.h>
 
 #include "execution_tree.h"
-#include "my.h"
-
 
 static char *envp[1];
 static shell_context_t *shell_context;
 
 static void init_get_formatted_command(void)
 {
-    envp[0] = my_strdup("HOME=homedir");
+    envp[0] = strdup("HOME=homedir");
     shell_context = create_shell_context(envp);
 }
 
@@ -37,7 +35,7 @@ Test(exec_tree, build_execution_tree_empty_command) {
 }
 
 Test(exec_tree, build_execution_tree_single_command) {
-    const char *command = my_strdup("ls");
+    const char *command = strdup("ls");
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_not_null(tree);
@@ -48,7 +46,7 @@ Test(exec_tree, build_execution_tree_single_command) {
 }
 
 Test(exec_tree, build_execution_tree_with_operator) {
-    const char *command = my_strdup("ls | grep tty");
+    const char *command = strdup("ls | grep tty");
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_not_null(tree);
@@ -62,7 +60,7 @@ Test(exec_tree, build_execution_tree_with_operator) {
 }
 
 Test(exec_tree, build_execution_tree_with_multiple_operators) {
-    const char *command = my_strdup("ls -l /dev| grep tty ;echo done");
+    const char *command = strdup("ls -l /dev| grep tty ;echo done");
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
     cr_assert_not_null(tree);
     cr_assert_not_null(tree->operator);

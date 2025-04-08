@@ -5,11 +5,13 @@
 ** set env var
 */
 
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 
 #include "builtin_commands.h"
 #include "env.h"
-#include "my.h"
 
 static int add_var(environment_t *envp, const char *var, const char *value)
 {
@@ -22,7 +24,7 @@ static int add_var(environment_t *envp, const char *var, const char *value)
         return 0;
     }
     free(target_var->value);
-    target_var->value = my_strdup(value == NULL ? "" : value);
+    target_var->value = strdup(value == NULL ? "" : value);
     return 0;
 }
 
@@ -36,7 +38,7 @@ int set_env_var(char **command, const int nb_args, environment_t *envp,
         return 0;
     }
     if (nb_args > 3) {
-        my_putstr_error("setenv: Too many arguments.\n");
+        fprintf(stderr, "setenv: Too many arguments.\n");
         return EXIT_FAILURE;
     }
     return add_var(envp, command[1], nb_args > 2 ? command[2] : NULL);

@@ -6,9 +6,10 @@
 */
 
 #include <stdbool.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-#include "my.h"
 #include "shell_context.h"
 #include "special_expressions.h"
 
@@ -19,18 +20,18 @@ bool substitute_special_expression(char **og_token,
     const char *substitution =
         special_expression->substitution_getter(shell_context);
     char *new_token;
-    char *og_token_cpy = my_strdup(*og_token);
+    char *og_token_cpy = strdup(*og_token);
 
     if (substitution == NULL) {
-        mini_printf("%s", special_expression->error_message);
+        printf("%s", special_expression->error_message);
         return false;
     }
-    new_token = malloc(sizeof(char) * (my_strlen(*og_token) + my_strlen(
+    new_token = malloc(sizeof(char) * (strlen(*og_token) + strlen(
         substitution) - special_expression->original_expr_len + 1));
     if (new_token == NULL || og_token_cpy == NULL)
         return false;
-    my_strcpy(new_token, substitution);
-    my_strcat(new_token, og_token_cpy + special_expression->original_expr_len);
+    strcpy(new_token, substitution);
+    strcat(new_token, og_token_cpy + special_expression->original_expr_len);
     free(*og_token);
     free(og_token_cpy);
     *og_token = new_token;

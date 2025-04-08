@@ -8,23 +8,22 @@
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 
 #include "shell_loop.h"
 #include "execution_tree.h"
 #include "history.h"
-#include "my.h"
-
 
 static void print_prompt(void)
 {
     if (isatty(0))
-        mini_printf("$> ");
+        printf("$> ");
 }
 
 static void handle_sigint([[maybe_unused]] int signal)
 {
-    mini_printf("\n");
+    printf("\n");
     print_prompt();
 }
 
@@ -38,7 +37,7 @@ static char *get_input(void)
     print_prompt();
     if (getline(&input, &input_size, stdin) == -1)
         return NULL;
-    input_len = my_strlen(input);
+    input_len = strlen(input);
     if (input[input_len - 1] == '\n')
         input[input_len - 1] = '\0';
     return input;
@@ -56,8 +55,8 @@ int shell_loop(shell_context_t *shell_context)
 {
     char *input = get_input();
 
-    while (input != NULL && my_strcmp(input, "exit") != 0) {
-        if (my_strlen(input) == 0 || is_empty_command(input)) {
+    while (input != NULL && strcmp(input, "exit") != 0) {
+        if (strlen(input) == 0 || is_empty_command(input)) {
             free(input);
             input = get_input();
             continue;

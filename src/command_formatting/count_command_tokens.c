@@ -9,7 +9,6 @@
 #include <string.h>
 
 #include "command_formatting.h"
-#include "my.h"
 #include "operators.h"
 
 static int count_word_tokens(const char *word)
@@ -39,7 +38,7 @@ static int count_word_tokens(const char *word)
 int count_command_tokens(const char *command)
 {
     int nb_tokens = 0;
-    char *command_cpy = my_strdup(command);
+    char *command_cpy = strdup(command);
     char *token;
 
     if (command_cpy == NULL)

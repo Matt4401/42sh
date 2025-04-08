@@ -5,7 +5,7 @@
 ** handle pipe
 */
 
-#include <my.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -42,7 +42,7 @@ static bool handle_errors(const exec_tree_t *left_child,
     const exec_tree_t *right_child)
 {
     if (left_child == NULL || right_child == NULL) {
-        my_putstr_error("Invalid null command.\n");
+        fprintf(stderr, "Invalid null command.\n");
         return false;
     }
     return true;

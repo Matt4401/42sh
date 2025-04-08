@@ -5,23 +5,23 @@
 ** get env as array
 */
 
-#include <my.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "env.h"
 
 static char *get_formatted_env_var(const env_var_t *var)
 {
-    const int var_size = my_strlen(var->var) + my_strlen(var->value) + 2;
+    const int var_size = strlen(var->var) + strlen(var->value) + 2;
     char *formatted_var = malloc(sizeof(char) * var_size);
 
     if (formatted_var == 0)
         return NULL;
     for (int i = 0; i < var_size; i++)
         formatted_var[i] = '\0';
-    my_strcat(formatted_var, var->var);
-    my_strcat(formatted_var, "=");
-    my_strcat(formatted_var, var->value);
+    strcat(formatted_var, var->var);
+    strcat(formatted_var, "=");
+    strcat(formatted_var, var->value);
     return formatted_var;
 }
 

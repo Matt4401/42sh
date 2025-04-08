@@ -6,12 +6,12 @@
 */
 
 #include <fcntl.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
 #include "execution_tree.h"
-#include "my.h"
 
 static pid_t execute_output_redirected_command(const exec_tree_t *command,
     const shell_context_t *shell_context, const int output_fd)
@@ -31,15 +31,15 @@ static bool handle_errors(const exec_tree_t *left_child,
     const exec_tree_t *right_child)
 {
     if (right_child == NULL) {
-        my_putstr_error("Missing name for redirect.\n");
+        fprintf(stderr, "Missing name for redirect.\n");
         return false;
     }
     if (left_child == NULL) {
-        my_putstr_error("Invalid null command.\n");
+        fprintf(stderr, "Invalid null command.\n");
         return false;
     }
     if (right_child->operator != NULL) {
-        my_putstr_error("Ambiguous output redirect.\n");
+        fprintf(stderr, "Ambiguous output redirect.\n");
         return false;
     }
     return true;

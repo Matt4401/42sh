@@ -5,11 +5,11 @@
 ** display env
 */
 
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "env.h"
 #include "history.h"
-#include "my.h"
 
 int display_env(char **command, const int nb_args, const environment_t *envp,
     const history_t *history)
@@ -20,7 +20,7 @@ int display_env(char **command, const int nb_args, const environment_t *envp,
         return EXIT_FAILURE;
     current = *envp->variables;
     while (current != NULL) {
-        mini_printf("%s=%s\n", current->var, current->value);
+        printf("%s=%s\n", current->var, current->value);
         current = current->next;
     }
     return 0;

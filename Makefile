@@ -7,7 +7,7 @@
 
 BUILD = build
 
-NAME = mysh
+NAME = 42sh
 SRC = $(addprefix src/, $(shell cat source_files/src.txt))
 OBJ = $(addprefix $(BUILD)/, $(SRC:.c=.o))
 

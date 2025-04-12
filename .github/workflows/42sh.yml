@@ -6,11 +6,6 @@ env:
 
 on:
     pull_request:
-        branches:
-            - main
-            - dev
-        paths-ignore:
-            - .github/workflows/42sh.yml
 
 jobs:
     check_coding_style:

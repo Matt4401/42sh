@@ -40,7 +40,7 @@ static bool handle_errors(const exec_tree_t *left_child,
     const exec_tree_t *right_child)
 {
     if (right_child == NULL) {
-        fprintf(stderr,"Missing name for redirect.\n");
+        fprintf(stderr, "Missing name for redirect.\n");
         return false;
     }
     if (left_child == NULL) {

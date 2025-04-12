@@ -1,0 +1,85 @@
+name: Chocolatine
+
+env:
+    MIRROR_URL: git@github.com:EpitechPGEPromo2029/B-DOP-200-NAN-2-1-chocolatine-tom.gatin.git
+    EXECUTABLES: 42sh
+
+on:
+    pull_request:
+        branches:
+            - main
+            - dev
+        paths-ignore:
+            - .github/workflows/42sh.yml
+
+jobs:
+    check_coding_style:
+        runs-on: ubuntu-latest
+        container:
+            image: ghcr.io/epitech/coding-style-checker:latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                fetch-depth: 1
+
+            - name: Run coding style check
+              run: check.sh $(pwd) $(pwd)
+
+            - name: Process coding style report
+              run: |
+                if [ -s coding-style-reports.log ]; then
+                  while IFS=: read -r file line type code; do
+                      case "$type" in
+                          " MAJOR") title="🚨 MAJOR coding style error";;
+                          " MINOR") title="⚠️ MINOR coding style error";;
+                          " INFO") title="ℹ️ INFO coding style warning";;
+                          *) title="❓ UNKNOWN coding style issue";;
+                      esac
+                      echo "::error file=${file},line=${line},title=${title}::${type} error: ${code}"
+                  done < coding-style-reports.log
+                  exit 1
+                fi
+
+    check_program_compilation:
+        needs: check_coding_style
+        runs-on: ubuntu-latest
+        container:
+            image: epitechcontent/epitest-docker:latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 1
+
+            - name: Compile the program
+              run: make
+              timeout-minutes: 2
+
+            - name: Clean the build
+              run: make clean
+
+            - name: Verify executables
+              run: |
+                for exe in $EXECUTABLES; do
+                  if [ ! -x "$exe" ]; then
+                    echo "::error file=$exe::Executable $exe not found or not executable"
+                    exit 1
+                  fi
+                done
+
+    run_tests:
+        needs: check_program_compilation
+        runs-on: ubuntu-latest
+        container:
+            image: epitechcontent/epitest-docker:latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                fetch-depth: 1
+
+            - name: Run tests
+              run: make tests_run
+              timeout-minutes: 2
+

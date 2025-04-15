@@ -8,11 +8,14 @@
 #ifndef HISTORY_H
     #define HISTORY_H
 
+    #include <time.h>
+
     #include "env.h"
 
 typedef struct history_record {
     char *line;
     int exit_status;
+    time_t execution_time;
     struct history_record *next;
 } history_record_t;
 

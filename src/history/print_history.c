@@ -15,9 +15,13 @@
 void print_each_records(const history_record_t *current_record,
     const int record_index)
 {
+    const struct tm *current_time_info =
+        localtime(&current_record->execution_time);
+
     if (current_record->next != NULL)
         print_each_records(current_record->next, record_index - 1);
-    printf("  %d  %s\n", record_index, current_record->line);
+    printf("     %d  %d:%d   %s\n", record_index, current_time_info->tm_hour,
+        current_time_info->tm_min, current_record->line);
 }
 
 int print_history(char **command, const int nb_args, environment_t *envp,

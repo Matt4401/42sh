@@ -6,7 +6,6 @@
 */
 
 #include <stddef.h>
-#include <sys/wait.h>
 
 #include "execution_tree.h"
 

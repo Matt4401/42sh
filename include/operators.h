@@ -9,7 +9,7 @@
 #ifndef OPERATORS_H
     #define OPERATORS_H
 
-    #define NB_OPERATORS 6
+    #define NB_OPERATORS 7
 
     #define SEMICOLON_LEN 1
     #define OR_LEN 2

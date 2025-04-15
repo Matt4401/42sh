@@ -8,6 +8,8 @@
 #ifndef HISTORY_H
     #define HISTORY_H
 
+    #define NB_RECORDS_TO_PRINT 100
+
     #include <time.h>
 
     #include "env.h"

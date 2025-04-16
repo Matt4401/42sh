@@ -13,11 +13,12 @@
 
 const operator_t operators[] = {
     {";", 0.0f, SEMICOLON_LEN, handle_semicolon},
-    {"|", 1.0f, PIPE_LEN, handle_pipe},
-    {">>", 2.0f, DOUBLE_REDIRECTION_LEN, handle_double_right_redirection},
-    {">", 2.0f, SINGLE_REDIRECTION_LEN, handle_single_right_redirection},
-    {"<<", 2.0f, DOUBLE_REDIRECTION_LEN, handle_double_left_redirection},
-    {"<", 2.0f, SINGLE_REDIRECTION_LEN, handle_single_left_redirection}
+    {"||", 1.0f, OR_LEN, handle_or},
+    {"|", 2.0f, PIPE_LEN, handle_pipe},
+    {">>", 3.0f, DOUBLE_REDIRECTION_LEN, handle_double_right_redirection},
+    {">", 3.0f, SINGLE_REDIRECTION_LEN, handle_single_right_redirection},
+    {"<<", 3.0f, DOUBLE_REDIRECTION_LEN, handle_double_left_redirection},
+    {"<", 3.0f, SINGLE_REDIRECTION_LEN, handle_single_left_redirection}
 };
 
 static void init_node(exec_tree_t *node)

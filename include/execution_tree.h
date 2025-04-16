@@ -74,6 +74,8 @@ int handle_semicolon(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context);
 int handle_double_right_redirection(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context);
+int handle_or(const exec_tree_t *left_child, const exec_tree_t *right_child,
+    const shell_context_t *shell_context);
 int handle_pipe(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context);
 int handle_single_right_redirection(const exec_tree_t *left_child,

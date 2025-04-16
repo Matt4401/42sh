@@ -68,6 +68,8 @@ int get_exit_status(int status);
 
 pid_t execute_input_redirected_command(const exec_tree_t *command,
     const shell_context_t *shell_context, int input_fd);
+int handle_and(const exec_tree_t *left_child, const exec_tree_t *right_child,
+    const shell_context_t *shell_context);
 int handle_default_execution(const exec_tree_t *tree,
     const shell_context_t *shell_context);
 int handle_semicolon(const exec_tree_t *left_child,

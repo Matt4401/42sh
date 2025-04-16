@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** 42sh
 ** File description:
-** handle pipe
+** handle or
 */
 
 #include <stdio.h>

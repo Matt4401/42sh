@@ -13,6 +13,7 @@
 
 const operator_t operators[] = {
     {";", 0.0f, SEMICOLON_LEN, handle_semicolon},
+    {"&&", 1.0f, AND_LEN, handle_and},
     {"||", 1.0f, OR_LEN, handle_or},
     {"|", 2.0f, PIPE_LEN, handle_pipe},
     {">>", 3.0f, DOUBLE_REDIRECTION_LEN, handle_double_right_redirection},

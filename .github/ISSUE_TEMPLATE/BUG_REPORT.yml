@@ -43,16 +43,6 @@ body:
       description: Describe what actually happened.
       placeholder: "Actual behavior"
 
-  - type: dropdown
-    id: priority
-    attributes:
-      label: Feature priority
-      description: How important is this bug to fix?
-      options:
-        - "🟢 Low"
-        - "⏳ Medium"
-        - "🚨 High"
-
   - type: input
     id: estimated_time
     attributes:

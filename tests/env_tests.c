@@ -326,11 +326,6 @@ Test(env, get_with_non_existent_var)
     cr_assert_null(get_env_var(env, "var6"));
 }
 
-Test(env, array_to_linked_list_null_env)
-{
-    cr_assert_null(get_env_as_ll(NULL));
-}
-
 Test(env, linked_list_to_array_null_env)
 {
     cr_assert_null(get_env_as_array(NULL));

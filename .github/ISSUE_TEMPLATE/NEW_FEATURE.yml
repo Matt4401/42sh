@@ -1,6 +1,5 @@
 name: "New Feature Request"
 description: "Suggest a new feature for the project"
-title: " "
 labels: [":sparkles: feature"]
 assignees: []
 type: feature

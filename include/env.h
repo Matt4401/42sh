@@ -9,6 +9,11 @@
     #define MY_ENV_H
 
     #define HOME_ENV_VAR "HOME"
+    #define HOST_NAME_MAX 255
+    #define PATH_MAX 4096
+    #define DEFAULT_PATH "/usr/bin:/bin"
+    #define UNKNOWN_INFO "unknown"
+    #define ROOT_PATH "/"
 
     #include <stdbool.h>
 
@@ -33,4 +38,5 @@ void free_env_var(env_var_t *env_var);
 char **get_env_as_array(const environment_t *env);
 environment_t *get_env_as_ll(char **envp);
 env_var_t *get_env_var(const environment_t *env, const char *name);
+environment_t *build_default_env(environment_t *env);
 #endif //MY_ENV_H

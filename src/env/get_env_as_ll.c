@@ -36,9 +36,11 @@ environment_t *get_env_as_ll(char **envp)
     environment_t *env = create_env();
 
     if (envp == NULL || env == NULL || envp[0] == NULL) {
-        if (envp == NULL || envp[0] == NULL)
+        if (envp[0] == NULL) {
             env = build_default_env(env);
-        return env;
+            return env;
+        }
+        return NULL;
     }
     return build_env_from_envp(env, envp);
 }

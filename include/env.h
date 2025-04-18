@@ -14,6 +14,7 @@
     #define DEFAULT_PATH "/usr/bin:/bin"
     #define UNKNOWN_INFO "unknown"
     #define ROOT_PATH "/"
+    #define NB_DEFAULT_ENV_VAR 12
 
     #include <stdbool.h>
 
@@ -39,4 +40,6 @@ char **get_env_as_array(const environment_t *env);
 environment_t *get_env_as_ll(char **envp);
 env_var_t *get_env_var(const environment_t *env, const char *name);
 environment_t *build_default_env(environment_t *env);
+void get_basic_info(char *hostname, char *cwd,
+    const char **user, const char **group);
 #endif //MY_ENV_H

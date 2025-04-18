@@ -24,7 +24,7 @@ const char *generic_vars[][2] = {
     {NULL, NULL}
 };
 
-static void get_basic_info(char *hostname, char *cwd,
+void get_basic_info(char *hostname, char *cwd,
     const char **user, const char **group)
 {
     struct passwd *pw = getpwuid(getuid());
@@ -54,5 +54,6 @@ environment_t *build_default_env(environment_t *env_s)
     add_env_var(env_s, "GROUP", group);
     add_env_var(env_s, "HOST", hostname);
     add_env_var(env_s, "PATH", DEFAULT_PATH);
+    env_s->nb_var = NB_DEFAULT_ENV_VAR;
     return env_s;
 }

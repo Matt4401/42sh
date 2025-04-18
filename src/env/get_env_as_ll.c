@@ -7,18 +7,16 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #include "env.h"
 
-environment_t *get_env_as_ll(char **envp)
+static environment_t *build_env_from_envp(environment_t *env, char **envp)
 {
-    environment_t *env = create_env();
     char *tmp = NULL;
     const char *var = NULL;
     const char *val = NULL;
 
-    if (envp == NULL || env == NULL)
-        return NULL;
     for (int i = 0; envp[i] != NULL; i++) {
         tmp = strdup(envp[i]);
         if (tmp == NULL) {
@@ -31,4 +29,16 @@ environment_t *get_env_as_ll(char **envp)
         free(tmp);
     }
     return env;
+}
+
+environment_t *get_env_as_ll(char **envp)
+{
+    environment_t *env = create_env();
+
+    if (envp == NULL || env == NULL || envp[0] == NULL) {
+        if (envp == NULL || envp[0] == NULL)
+            env = build_default_env(env);
+        return env;
+    }
+    return build_env_from_envp(env, envp);
 }

@@ -21,6 +21,7 @@ env/free_env_var.c
 env/get_env_as_array.c
 env/get_env_as_ll.c
 env/get_env_var.c
+env/no_env_case.c
 execution_tree/build_execution_tree.c
 execution_tree/execute_tree.c
 execution_tree/execution/check_for_builtin_commands.c

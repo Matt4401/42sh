@@ -326,11 +326,6 @@ Test(env, get_with_non_existent_var)
     cr_assert_null(get_env_var(env, "var6"));
 }
 
-Test(env, array_to_linked_list_null_env)
-{
-    cr_assert_null(get_env_as_ll(NULL));
-}
-
 Test(env, linked_list_to_array_null_env)
 {
     cr_assert_null(get_env_as_array(NULL));
@@ -339,4 +334,35 @@ Test(env, linked_list_to_array_null_env)
 Test(env, free_with_null_env)
 {
     free_env(NULL);
+}
+
+Test(env_tests, get_basic_info_validates_basic_info)
+{
+    char hostname[HOST_NAME_MAX + 1];
+    char cwd[PATH_MAX];
+    const char *user = NULL;
+    const char *group = NULL;
+
+    get_basic_info(hostname, cwd, &user, &group);
+    cr_assert_not_null(hostname);
+    cr_assert_not_null(cwd);
+    cr_assert_not_null(user);
+    cr_assert_not_null(group);
+}
+
+Test(env_tests, build_default_env_creates_default_env)
+{
+    environment_t *env = create_env();
+
+    build_default_env(env);
+    cr_assert_not_null(env->variables);
+    cr_assert_eq(env->nb_var, 12);
+}
+
+Test(env_tests, add_env_var_adds_variable_to_env)
+{
+    environment_t *env = create_env();
+    
+    add_env_var(env, "TEST_VAR", "test_value");
+    cr_assert_eq(env->nb_var, 1);
 }

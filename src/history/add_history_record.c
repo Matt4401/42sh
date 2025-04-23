@@ -19,6 +19,7 @@ static history_record_t *create_new_record(const char *command, const int
         return NULL;
     record->line = strdup(command);
     record->exit_status = return_value;
+    record->execution_time = time(NULL);
     record->next = NULL;
     return record;
 }

@@ -1,6 +1,0 @@
-total 304
--rwxr-xr-x 1 thomas thomas 264832 Apr 16 21:53 42sh
--rw-r--r-- 1 thomas thomas      0 Apr 16 22:06 baba
-drwxr-xr-x 2 root   root     4096 Apr 16 09:56 message.txt
--rw-r--r-- 1 thomas thomas   5620 Apr 16 10:51 tester.py
--rw-r--r-- 1 thomas thomas  29633 Apr 16 22:04 tests.json

@@ -25,19 +25,41 @@
     #define HIGHEST_PRIORITY 0.0
     #define LOWEST_PRIORITY 10.0
 
+    #define NULL_COMMAND_ERROR_MESSAGE "Invalid null command.\n"
+    #define NO_REDIRECT_ERROR_MESSAGE "Missing name for redirect.\n"
+    #define AMBIGUOUS_OUTPUT_MESSAGE "Ambiguous output redirect.\n"
+
     #include "shell_context.h"
 
 struct exec_tree_s;
 
+typedef enum {
+    SEMICOLON,
+    AND,
+    OR,
+    PIPE,
+    DOUBLE_RIGHT_REDIRECTION,
+    SINGLE_RIGHT_REDIRECTION,
+    DOUBLE_LEFT_REDIRECTION,
+    SINGLE_LEFT_REDIRECTION
+} operator_id_t;
+
 typedef struct {
     char *operator;
+    operator_id_t id;
     float priority_level;
     int len;
     int (*associated_function) (const struct exec_tree_s *left_child,
         const struct exec_tree_s *right_child,
         const shell_context_t *shell_context);
+    bool (*null_operand_checker) (bool is_left_null, bool is_right_null);
 } operator_t;
 
 extern const operator_t operators[];
+
+bool and_operator_null_operand_checker(bool is_left_null, bool is_right_null);
+bool tolerant_null_operand_checker(bool is_left_null, bool is_right_null);
+bool redirection_null_operand_checker(bool is_left_null, bool is_right_null);
+bool intolerant_null_operand_checker(bool is_left_null, bool is_right_null);
 
 #endif //OPERATORS_H

@@ -1,0 +1,1214 @@
+[
+  {
+    "id": 1,
+    "name": "Nothing",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [""]
+  },
+  {
+    "id": 2,
+    "name": "Execute two commands",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "ls /etc",
+      "cat /etc/resolv.conf"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Execute with /usr/bin PATH",
+    "setup": ["export TERM=xterm ; PATH=/usr/bin"],
+    "test": [
+      "pwd"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Execute with /bin PATH",
+    "setup": ["export TERM=xterm ; PATH=/bin"],
+    "test": [
+      "pwd"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "run commands",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "cat /etc/resolv.conf",
+      "ls -l /etc",
+      "pwd"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "builtin cd",
+    "test": [
+      "cd ..",
+      "ls -l",
+      "cd /usr",
+      "ls -l"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "many tab and space",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "\t\t    ls\t     \t-l    \t\t  \t -a /usr   \t\t"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Execute one path command",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "tester_fixtures/hello_world"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Execute multiple path commands",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "tester_fixtures/hello_world",
+      "tester_fixtures/digits",
+      "tester_fixtures/alphabet"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Execute one non-path command",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "ls"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Execute multiple non-path command",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "teardown": [],
+    "test": [
+      "ls",
+      "ls -la",
+      "cat tester_fixtures/message"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Execute path and non-path commands",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "teardown": [],
+    "test": [
+      "ls",
+      "tester_fixtures/hello_world",
+      "pwd",
+      "cat tester_fixtures/message",
+      "tester_fixtures/digits",
+      "ls -la",
+      "tester_fixtures/alphabet",
+      "ls -l / -a"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "basic cd",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "pwd",
+      "cd tester_fixtures",
+      "pwd"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "cd more complex path",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "cd ..",
+      "pwd",
+      "cd ../src/env",
+      "pwd",
+      "cd ../../tests/tester",
+      "echo pwd"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "cd with '-'",
+    "setup": ["export TERM=xterm ; PATH=/bin:/usr/bin"],
+    "test": [
+      "pwd",
+      "cd ..",
+      "pwd",
+      "cd -",
+      "pwd"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "basic setenv",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv VAR1 value1",
+      "setenv VAR2 value2",
+      "env"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "setenv: overwrite",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv VAR1 initial",
+      "setenv VAR2 new_value",
+      "env"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "basic unsetenv",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv VAR3 value3",
+      "setenv VAR2 value2",
+      "unsetenv VAR3",
+      "env"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "unsetenv: non-existent",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "unsetenv DOES_NOT_EXIST",
+      "env"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "setenv: var with no val",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv VAR4",
+      "env"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "unsetenv: multiple args",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv VAR4 value4",
+      "setenv VAR5 value5",
+      "setenv VAR6 value6",
+      "unsetenv VAR4 VAR6",
+      "env"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "unsetenv: multiple variables, some non-existent",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv VAR7 value7",
+      "setenv VAR8 value8",
+      "unsetenv VAR8 NON_EXISTENT1 NON_EXISTENT2",
+      "env"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Mixed setenv and unsetenv",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv VAR9 val9",
+      "setenv VAR10 val10",
+      "unsetenv VAR9",
+      "setenv VAR11 val11",
+      "unsetenv VAR10",
+      "env"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "unsetenv variable one by one",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv TEMP1 temp_value1",
+      "setenv TEMP2 temp_value2",
+      "setenv TEMP4 temp_value4",
+      "unsetenv TEMP1",
+      "unsetenv TEMP4",
+      "env"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "setenv: long var name",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv LONG_VAR_NAME some_really_long_value",
+      "env"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "setenv: short var name",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv A a",
+      "env"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "setenv: set var twice",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv DUPLICATE duplicate1",
+      "setenv DUPLICATE duplicate2",
+      "env"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "setenv: unset var twice",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv TEMP temp_value",
+      "unsetenv TEMP",
+      "unsetenv TEMP",
+      "env"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "re-adding previously unset var",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv VAR12 first_value",
+      "env",
+      "unsetenv VAR12",
+      "env",
+      "setenv VAR12 second_value",
+      "env"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "unset var that aren't set",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "unsetenv UNSET1",
+      "unsetenv UNSET2",
+      "env"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "large number of env variables",
+    "setup": ["/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"],
+    "teardown": ["while read varenv ; do export '$varenv' 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv RMOTEHOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+
+
+      "setenv var13 val13",
+      "setenv var14 val14",
+      "setenv var15 val15",
+      "setenv var16 val16",
+      "setenv var17 val17",
+      "setenv var18 val18",
+      "setenv var19 val19",
+      "unsetenv var13 var15 var17",
+      "env"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "~ expression",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo ~"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "~ not in the beginning",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo test~"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "0 as last exit status",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "ls",
+      "echo $?"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "non-0 as last exit status",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "ls not_a_dir",
+      "echo $?"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "check last exit status as first shell command",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo $?"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "non-existent path to binary",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "./43sh"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "non-existent command",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "This_is_not_a_command"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "binary has no rights",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tester_fixtures/forbidden_binary"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "cd: wrong path",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "cd not_a_dir"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "cd: path to a file",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "cd tester_fixtures/hello_world"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "cd: too many arguments",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "cd / ~"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "cd: directory with no permissions",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "cd tester_fixtures/not_allowed/"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "setenv: too many arguments",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "setenv a b c"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "setenv: starting variable name with digit",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "setenv 123test test"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "setenv: starting variable name with underscore",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "setenv _var val"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "setenv: starting variable name with period",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "setenv .test"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "setenv: period in the middle of var name",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "setenv a.b val"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "unsetenv: no arguments",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "unsetenv"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "path to binary is a dir",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "./tester_fixtures"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "signal 1",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 1"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "signal 2",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 2"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "signal 3",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 3"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "signal 4",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 4"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "signal 5",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 5"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "signal 6",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 6"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "signal 7",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 7"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "signal 8",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 8"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "signal 9",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 9"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "signal 10",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 10"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "signal 11",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 11"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "signal 12",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 12"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "signal 13",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 13"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "signal 14",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 14"
+    ]
+  },
+  {
+    "id": 65,
+    "name": "signal 15",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tests_fixtures/send_sig 15"
+    ]
+  },
+  {
+    "id": 66,
+    "name": "Binary file not executable",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "tester_fixtures/macos"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "semicolon chain",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo first ; echo second ; echo third"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "simple pipe",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo hello | wc -c"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "multiple pipes",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "seq 1 100 | grep 3 | wc -l"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "simple single right redirection",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo test > output.txt; cat output.txt",
+      "rm output.txt"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "pipe to redirection",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo hello | tr a-z A-Z > upper.txt ; cat upper.txt",
+      "rm upper.txt"
+    ]
+  },
+  {
+    "id": 72,
+    "name": "semicolons and redirection",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo alpha> a.txt ;echo beta > b.txt;cat a.txt b.txt",
+      "rm a.txt",
+      "rm b.txt"
+    ]
+  },
+  {
+    "id": 73,
+    "name": "semicolons with pipes",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "echo one | tr a-z A-Z; echo TwO | tr A-Z a-z"
+    ]
+  },
+  {
+    "id": 74,
+    "name": "complex pipes",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "ls | head -n 2 | tr a-z A-Z"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "a lot of semicolons",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "ls; tester_fixtures/hello_world; pwd ; cat tester_fixtures/message;tester_fixtures/digits ;ls -la ; tester_fixtures/alphabet; ls -l / -a"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "basic pipes",
+    "setup": ["export term=xterm ; path=/bin:/usr/bin"],
+    "test": [
+      "ls | cat",
+      "echo hello | grep hello",
+      "ls | grep tester_fixtures"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "multiple commands with pipe",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls | cat; echo hello | grep hello; pwd|cat;ls -la |grep alphabet"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "&& operator basic success",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "true && echo success",
+      "echo success && true"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "&& operator basic fail",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "echo fail && false",
+      "false&&echo fail"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "multiple && operator success",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "echo one && echo two && echo three",
+      "echo files && ls && echo files"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "multiple || operator success",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "echo a || echo b ||echo c",
+      "echo files || ls || echo files"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "multiple && operator fail",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "echo info && ls -l /dev | grep tty | wc -l && ls not_a_file",
+      "echo abc && ls not_a_file && echo def",
+      "ls not_a_file && echo abc && echo def"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "|| and && combined",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "echo a && echo b || echo c",
+      "echo a || echo b && echo c"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "null command with ||",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "||",
+      "ls ||",
+      "|| ls"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "null command with &&",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "&&",
+      "ls &&",
+      "&& ls"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "null command with |",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "|",
+      "ls |",
+      "| ls"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "null command with >",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "> output.txt"
+    ]
+  },
+  {
+    "id": 89,
+    "name": "null command with >>",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      ">> output.txt"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "null command with <",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "< output.txt"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "null command with <<",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "<< output.txt"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "no redirects with >",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls >"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "no redirects with >>",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls >>"
+    ]
+  },
+  {
+    "id": 94,
+    "name": "no redirects with <",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls <"
+    ]
+  },
+  {
+    "id": 95,
+    "name": "no redirects with <<",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls <<"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Ambiguous output redirect with >",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls > output.txt > second output.txt"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "no redirects with <<",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls <<"
+    ]
+  },
+  {
+    "id": 98,
+    "name": "no redirects with <<",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls <<"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "no redirects with <<",
+    "setup": [
+      "export term=xterm ; path=/bin:/usr/bin"
+    ],
+    "test": [
+      "ls <<"
+    ]
+  }
+]

@@ -13,6 +13,25 @@
     #include "shell_context.h"
     #include "special_expressions.h"
 
+typedef enum {
+    SINGLE_QUOTE,
+    DOUBLE_QUOTE,
+    NONE
+} delimiter_type_t;
+
+typedef struct {
+    delimiter_type_t type;
+    char *opening;
+    char *closing;
+} delimiter_t;
+
+typedef struct {
+    char *token;
+    delimiter_type_t surrounded_by;
+} command_token_t;
+
+extern const delimiter_t delimiters[];
+
 int count_command_tokens(const char *command);
 char **get_formatted_command(const char *command,
     const shell_context_t *shell_context);

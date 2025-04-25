@@ -19,6 +19,11 @@ const special_expr_t special_expressions[] = {
     {"!!", LAST_CMD_OG_EXPRESSION_LEN, get_last_command, LAST_CMD_ERR}
 };
 
+const delimiter_t delimiters[] = {
+    {SINGLE_QUOTE, "'", "'"},
+    {DOUBLE_QUOTE, "\"", "\""},
+};
+
 static int get_next_operator_index(const char *command)
 {
     int i = 0;

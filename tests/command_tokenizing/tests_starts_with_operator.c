@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <criterion/criterion.h>
 
-#include "command_formatting.h"
+#include "command_tokenizing.h"
 
 Test(find_operator_reference, valid_cases) {
     cr_assert_eq(find_operator_reference(";test"), &operators[0]);

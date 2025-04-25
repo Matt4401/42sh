@@ -5,7 +5,6 @@
 ** get last exit status
 */
 
-#include <stddef.h>
 #include <stdio.h>
 
 #include "history.h"

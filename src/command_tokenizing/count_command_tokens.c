@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "command_formatting.h"
+#include "command_tokenizing.h"
 #include "operators.h"
 
 static int count_word_tokens(const char *word)

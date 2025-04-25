@@ -5,9 +5,7 @@
 ** get highest priority operator index
 */
 
-#include <stddef.h>
-
-#include "command_formatting.h"
+#include "command_tokenizing.h"
 #include "operators.h"
 
 int get_highest_priority_operator_index(char **command)

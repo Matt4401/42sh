@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "command_formatting.h"
+#include "command_tokenizing.h"
 #include "operators.h"
 #include "special_expressions.h"
 
@@ -59,7 +59,7 @@ static void add_formatted_command_token(char **formatted_command,
     }
 }
 
-char **get_formatted_command(const char *command,
+char **get_tokenized_command(const char *command,
     const shell_context_t *shell_context)
 {
     const int nb_command_tokens = count_command_tokens(command);

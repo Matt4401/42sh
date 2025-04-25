@@ -6,7 +6,6 @@
 */
 
 #include <special_expressions.h>
-#include <stddef.h>
 #include <string.h>
 
 #include "history.h"

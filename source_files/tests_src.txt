@@ -1,6 +1,6 @@
-command_formatting/tests_count_command_tokens.c
-command_formatting/tests_get_formatted_command.c
-command_formatting/tests_starts_with_operator.c
+command_tokenizing/tests_count_command_tokens.c
+command_tokenizing/tests_get_tokenized_command.c
+command_tokenizing/tests_starts_with_operator.c
 execution_tree/tests_execution_tree.c
 execution_tree/tests_get_binary.c
 execution_tree/tests_get_builtin_reference.c

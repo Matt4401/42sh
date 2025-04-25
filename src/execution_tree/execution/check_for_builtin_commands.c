@@ -31,7 +31,7 @@ int check_for_builtin_commands(char **formatted_command,
     for (int i = 0; i < NB_BUILTIN_COMMANDS; i++) {
         if (strcmp(formatted_command[0],
             builtin_commands[i].command) == 0) {
-            return builtin_commands[i]. associated_function(formatted_command,
+            return builtin_commands[i].associated_function(formatted_command,
                 nb_args, envp, history);
         }
     }

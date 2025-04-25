@@ -6,8 +6,8 @@
 */
 
 
-#ifndef COMMAND_FORMATTING_H
-    #define COMMAND_FORMATTING_H
+#ifndef COMMAND_TOKENIZING_H
+    #define COMMAND_TOKENIZING_H
 
     #include "operators.h"
     #include "shell_context.h"
@@ -33,7 +33,7 @@ typedef struct {
 extern const delimiter_t delimiters[];
 
 int count_command_tokens(const char *command);
-char **get_formatted_command(const char *command,
+char **get_tokenized_command(const char *command,
     const shell_context_t *shell_context);
 const operator_t *find_operator_reference(const char *str);
 const special_expr_t *find_special_expression_reference(const char *token);
@@ -42,4 +42,4 @@ bool substitute_special_expression(char **og_token,
     const shell_context_t *shell_context);
 bool translate_command(char **command, const shell_context_t *shell_context);
 
-#endif //COMMAND_FORMATTING_H
+#endif //COMMAND_TOKENIZING_H

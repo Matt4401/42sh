@@ -2,37 +2,37 @@
 ** EPITECH PROJECT, 2025
 ** minishell2
 ** File description:
-** tests get_formatted_command
+** tests get_tokenized_command
 */
 
-#include <criterion/criterion.h>
 #include <stdlib.h>
+#include <criterion/criterion.h>
 
-#include "command_formatting.h"
+#include "command_tokenizing.h"
 
 static char *envp[1];
 static shell_context_t *shell_context;
 
-static void init_get_formatted_command(void)
+static void init_get_tokenized_command(void)
 {
     envp[0] = strdup("HOME=homedir");
     shell_context = create_shell_context(envp);
 }
 
-TestSuite(get_formatted_command, .init=init_get_formatted_command);
+TestSuite(get_tokenized_command, .init=init_get_tokenized_command);
 
-Test(get_formatted_command, empty_command)
+Test(get_tokenized_command, empty_command)
 {
     char *command = strdup("");
-    char **result = get_formatted_command(command, shell_context);
+    char **result = get_tokenized_command(command, shell_context);
     free(command);
 
     cr_assert_null(result);
 }
 
-Test(get_formatted_command, valid_case1) {
+Test(get_tokenized_command, valid_case1) {
     char *command = strdup("ls -l");
-    char **result = get_formatted_command(command, shell_context);
+    char **result = get_tokenized_command(command, shell_context);
     free(command);
 
     cr_assert_not_null(result);
@@ -42,9 +42,9 @@ Test(get_formatted_command, valid_case1) {
     free(result);
 }
 
-Test(get_formatted_command, valid_case2) {
+Test(get_tokenized_command, valid_case2) {
     char *command = strdup("ls -l | grep tty");
-    char **result = get_formatted_command(command, shell_context);
+    char **result = get_tokenized_command(command, shell_context);
     free(command);
 
     cr_assert_not_null(result);
@@ -57,9 +57,9 @@ Test(get_formatted_command, valid_case2) {
     free(result);
 }
 
-Test(get_formatted_command, valid_case3) {
+Test(get_tokenized_command, valid_case3) {
     char *command = strdup("ls -l|grep tty");
-    char **result = get_formatted_command(command, shell_context);
+    char **result = get_tokenized_command(command, shell_context);
     free(command);
 
     cr_assert_not_null(result);
@@ -72,9 +72,9 @@ Test(get_formatted_command, valid_case3) {
     free(result);
 }
 
-Test(get_formatted_command, valid_case4) {
+Test(get_tokenized_command, valid_case4) {
     char *command = strdup("ls -l |grep tty| wc -l");
-    char **result = get_formatted_command(command, shell_context);
+    char **result = get_tokenized_command(command, shell_context);
     free(command);
 
     cr_assert_not_null(result);
@@ -90,9 +90,9 @@ Test(get_formatted_command, valid_case4) {
     free(result);
 }
 
-Test(get_formatted_command, special_expression_tilde) {
+Test(get_tokenized_command, special_expression_tilde) {
     char *command = strdup("cd ~");
-    char **result = get_formatted_command(command, shell_context);
+    char **result = get_tokenized_command(command, shell_context);
     free(command);
 
     cr_assert_not_null(result);
@@ -102,10 +102,10 @@ Test(get_formatted_command, special_expression_tilde) {
     free(result);
 }
 
-Test(get_formatted_command, special_expression_dollar_question) {
+Test(get_tokenized_command, special_expression_dollar_question) {
     char *command = strdup("echo $?");
     add_history_record(shell_context->history, "previous_command", 1);
-    char **result = get_formatted_command(command, shell_context);
+    char **result = get_tokenized_command(command, shell_context);
     free(command);
 
     cr_assert_not_null(result);
@@ -115,10 +115,10 @@ Test(get_formatted_command, special_expression_dollar_question) {
     free(result);
 }
 
-Test(get_formatted_command, special_expression_double_exclamation) {
+Test(get_tokenized_command, special_expression_double_exclamation) {
     char *command = strdup("echo !!");
     add_history_record(shell_context->history, "Hello", 1);
-    char **result = get_formatted_command(command, shell_context);
+    char **result = get_tokenized_command(command, shell_context);
     free(command);
 
     cr_assert_not_null(result);

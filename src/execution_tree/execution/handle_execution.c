@@ -5,14 +5,14 @@
 ** handle execution
 */
 
-#include <command_formatting.h>
 #include <stdlib.h>
 
+#include "command_tokenizing.h"
 #include "execution_tree.h"
 
 int handle_execution(const char *command, const shell_context_t *shell_context)
 {
-    char **tokenized_command = get_formatted_command(command, shell_context);
+    char **tokenized_command = get_tokenized_command(command, shell_context);
     exec_tree_t *execution_tree;
     int return_value;
 

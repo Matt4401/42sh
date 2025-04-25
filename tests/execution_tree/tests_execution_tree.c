@@ -5,21 +5,21 @@
 ** test execution tree
 */
 
-#include <command_formatting.h>
 #include <criterion/criterion.h>
 
+#include "command_tokenizing.h"
 #include "execution_tree.h"
 
 static char *envp[1];
 static shell_context_t *shell_context;
 
-static void init_get_formatted_command(void)
+static void init_get_tokenized_command(void)
 {
     envp[0] = strdup("HOME=homedir");
     shell_context = create_shell_context(envp);
 }
 
-TestSuite(exec_tree, .init=init_get_formatted_command);
+TestSuite(exec_tree, .init=init_get_tokenized_command);
 
 Test(exec_tree, build_execution_tree_null_command) {
     char **command = NULL;
@@ -28,15 +28,15 @@ Test(exec_tree, build_execution_tree_null_command) {
     cr_assert_null(tree);
 }
 
-Test(exec_tree, build_execution_tree_empty_command, .init=init_get_formatted_command) {
-    char **command = get_formatted_command("", shell_context);
+Test(exec_tree, build_execution_tree_empty_command, .init=init_get_tokenized_command) {
+    char **command = get_tokenized_command("", shell_context);
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_null(tree);
 }
 
 Test(exec_tree, build_execution_tree_single_command) {
-    char **command = get_formatted_command("ls", shell_context);
+    char **command = get_tokenized_command("ls", shell_context);
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_not_null(tree);
@@ -47,7 +47,7 @@ Test(exec_tree, build_execution_tree_single_command) {
 }
 
 Test(exec_tree, build_execution_tree_with_operator) {
-    char **command = get_formatted_command("ls /dev | grep tty", shell_context);
+    char **command = get_tokenized_command("ls /dev | grep tty", shell_context);
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_not_null(tree);
@@ -62,7 +62,7 @@ Test(exec_tree, build_execution_tree_with_operator) {
 }
 
 Test(exec_tree, build_execution_tree_with_multiple_operators) {
-    char **command = get_formatted_command("ls -l /dev | grep tty;echo done", shell_context);
+    char **command = get_tokenized_command("ls -l /dev | grep tty;echo done", shell_context);
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
     cr_assert_not_null(tree);
     cr_assert_not_null(tree->operator);

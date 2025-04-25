@@ -5,10 +5,10 @@
 ** tests count_command_tokens
 */
 
-#include <criterion/criterion.h>
 #include <stdio.h>
+#include <criterion/criterion.h>
 
-#include "command_formatting.h"
+#include "command_tokenizing.h"
 
 Test(count_command_tokens, valid_cases) {
     cr_assert_eq(count_command_tokens("ls -l"), 2);

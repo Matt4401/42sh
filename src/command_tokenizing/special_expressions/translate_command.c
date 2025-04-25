@@ -6,10 +6,8 @@
 */
 
 #include <stdbool.h>
-#include <stddef.h>
 
-#include "command_formatting.h"
-#include "history.h"
+#include "command_tokenizing.h"
 
 bool translate_command(char **command, const shell_context_t *shell_context)
 {

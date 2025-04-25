@@ -37,9 +37,9 @@ int handle_single_left_redirection(const exec_tree_t *left_child,
     pid_t pid;
     int status;
 
-    input_fd = open(right_child->command[0], O_RDONLY);
+    input_fd = open(right_child->command[0]->token, O_RDONLY);
     if (input_fd == -1) {
-        my_perror(right_child->command[0], strerror(errno), true);
+        my_perror(right_child->command[0]->token, strerror(errno), true);
         return EXIT_FAILURE;
     }
     pid =

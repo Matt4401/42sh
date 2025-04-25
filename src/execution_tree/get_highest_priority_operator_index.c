@@ -8,7 +8,7 @@
 #include "command_tokenizing.h"
 #include "operators.h"
 
-int get_highest_priority_operator_index(char **command)
+int get_highest_priority_operator_index(command_token_t **command)
 {
     float highest_priority = LOWEST_PRIORITY;
     int highest_priority_idx = -1;
@@ -17,7 +17,7 @@ int get_highest_priority_operator_index(char **command)
     if (command == NULL)
         return -1;
     for (int i = 0; command[i] != NULL; i++) {
-        operator_ref = find_operator_reference(command[i]);
+        operator_ref = find_operator_reference(command[i]->token);
         if (operator_ref != NULL &&
             operator_ref->priority_level < highest_priority) {
             highest_priority = operator_ref->priority_level;

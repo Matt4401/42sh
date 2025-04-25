@@ -36,7 +36,19 @@ static int get_next_operator_index(const char *command)
     return -1;
 }
 
-static void add_formatted_command_token(char **formatted_command,
+static command_token_t *allocate_new_token(char *token,
+    const delimiter_type_t delimiter)
+{
+    command_token_t *command_token = malloc(sizeof(command_token_t));
+
+    if (command_token == NULL)
+        return NULL;
+    command_token->token = token;
+    command_token->delimiter = delimiter;
+    return command_token;
+}
+
+static void add_formatted_command_token(command_token_t **formatted_command,
     const char *token, int *formatted_idx)
 {
     int i = 0;
@@ -53,33 +65,34 @@ static void add_formatted_command_token(char **formatted_command,
             size = next_operator_idx == -1 ? strlen(token + i) :
                 (size_t) next_operator_idx;
         }
-        formatted_command[*formatted_idx] = strndup(token + i, size);
+        formatted_command[*formatted_idx] =
+            allocate_new_token(strndup(token + i, size), NONE);
         i += size;
         (*formatted_idx)++;
     }
 }
 
-char **get_tokenized_command(const char *command,
+command_token_t **get_tokenized_command(const char *command,
     const shell_context_t *shell_context)
 {
     const int nb_command_tokens = count_command_tokens(command);
-    char **formatted;
+    command_token_t **tokenized;
     int formatted_idx = 0;
     char *token;
     char *command_cpy = strdup(command);
 
     if (command_cpy == NULL || nb_command_tokens == 0)
         return NULL;
-    formatted = malloc(sizeof(char *) * (nb_command_tokens + 1));
-    if (formatted == NULL)
+    tokenized = malloc(sizeof(char *) * (nb_command_tokens + 1));
+    if (tokenized == NULL)
         return NULL;
     token = strtok(command_cpy, " \t");
     while (token != NULL) {
-        add_formatted_command_token(formatted, token, &formatted_idx);
+        add_formatted_command_token(tokenized, token, &formatted_idx);
         token = strtok(NULL, " \t");
     }
-    formatted[formatted_idx] = NULL;
+    tokenized[formatted_idx] = NULL;
     free(command_cpy);
-    translate_command(formatted, shell_context);
-    return formatted;
+    translate_command(tokenized, shell_context);
+    return tokenized;
 }

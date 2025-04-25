@@ -24,6 +24,5 @@ void free_execution_tree(exec_tree_t *tree)
 {
     free_children(tree->left_child);
     free_children(tree->right_child);
-    free_double_ptr((void **) tree->command);
     free(tree);
 }

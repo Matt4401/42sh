@@ -76,7 +76,7 @@ static bool check_for_invalid_operator_relations(exec_tree_t *tree_node)
     return true;
 }
 
-static bool create_new_node(exec_tree_t **new_node, char **command)
+static bool create_new_node(exec_tree_t **new_node, command_token_t **command)
 {
     *new_node = malloc(sizeof(exec_tree_t));
     if (*new_node == NULL)
@@ -87,7 +87,7 @@ static bool create_new_node(exec_tree_t **new_node, char **command)
     return true;
 }
 
-bool fill_execution_tree(exec_tree_t *tree, char **command)
+bool fill_execution_tree(exec_tree_t *tree, command_token_t **command)
 {
     const int operator_idx = get_highest_priority_operator_index(command);
     string_array_split_t *command_split;
@@ -95,8 +95,8 @@ bool fill_execution_tree(exec_tree_t *tree, char **command)
     tree->command = command;
     if (operator_idx == -1)
         return true;
-    tree->operator = find_operator_reference(command[operator_idx]);
-    command_split = split_string_array(command, operator_idx);
+    tree->operator = find_operator_reference(command[operator_idx]->token);
+    command_split = split_command(command, operator_idx);
     if (command_split->left != NULL &&
         !create_new_node(&tree->left_child, command_split->left))
         return false;
@@ -107,7 +107,7 @@ bool fill_execution_tree(exec_tree_t *tree, char **command)
     return check_for_invalid_operator_relations(tree);
 }
 
-exec_tree_t *build_execution_tree(char **tokenized_command,
+exec_tree_t *build_execution_tree(command_token_t **tokenized_command,
     const shell_context_t *shell_context)
 {
     exec_tree_t *tree;

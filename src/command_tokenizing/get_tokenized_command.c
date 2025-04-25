@@ -91,7 +91,7 @@ command_token_t **get_tokenized_command(const char *command,
         add_formatted_command_token(tokenized, token, &formatted_idx);
         token = strtok(NULL, " \t");
     }
-    tokenized[formatted_idx] = NULL;
+    tokenized[nb_command_tokens] = NULL;
     free(command_cpy);
     translate_command(tokenized, shell_context);
     return tokenized;

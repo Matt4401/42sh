@@ -27,7 +27,7 @@ static int count_word_tokens(const char *word)
         }
         nb_tokens++;
         if (word[i + operator->len] != '\0' &&
-            find_operator_reference(word + operators->len) == NULL) {
+            find_operator_reference(word + i + operators->len) == NULL) {
             nb_tokens++;
         }
         i += operators->len;

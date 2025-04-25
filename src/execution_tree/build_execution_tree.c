@@ -107,24 +107,20 @@ bool fill_execution_tree(exec_tree_t *tree, char **command)
     return check_for_invalid_operator_relations(tree);
 }
 
-exec_tree_t *build_execution_tree(const char *command,
+exec_tree_t *build_execution_tree(char **tokenized_command,
     const shell_context_t *shell_context)
 {
-    char **formatted_command;
     exec_tree_t *tree;
 
-    if (command == NULL || shell_context == NULL)
-        return NULL;
-    formatted_command = get_formatted_command(command, shell_context);
-    if (formatted_command == NULL)
+    if (tokenized_command == NULL || shell_context == NULL)
         return NULL;
     tree = malloc(sizeof(exec_tree_t));
-    init_node(tree);
     if (tree == NULL) {
-        free_double_ptr((void **) formatted_command);
+        free_double_ptr((void **) tokenized_command);
         return NULL;
     }
-    if (!fill_execution_tree(tree, formatted_command))
+    init_node(tree);
+    if (!fill_execution_tree(tree, tokenized_command))
         return NULL;
     return tree;
 }

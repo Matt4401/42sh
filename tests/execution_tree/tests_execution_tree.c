@@ -5,6 +5,7 @@
 ** test execution tree
 */
 
+#include <command_formatting.h>
 #include <criterion/criterion.h>
 
 #include "execution_tree.h"
@@ -21,21 +22,21 @@ static void init_get_formatted_command(void)
 TestSuite(exec_tree, .init=init_get_formatted_command);
 
 Test(exec_tree, build_execution_tree_null_command) {
-    const char *command = NULL;
+    char **command = NULL;
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_null(tree);
 }
 
-Test(exec_tree, build_execution_tree_empty_command) {
-    const char *command = "";
+Test(exec_tree, build_execution_tree_empty_command, .init=init_get_formatted_command) {
+    char **command = get_formatted_command("", shell_context);
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_null(tree);
 }
 
 Test(exec_tree, build_execution_tree_single_command) {
-    const char *command = strdup("ls");
+    char **command = get_formatted_command("ls", shell_context);
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_not_null(tree);
@@ -46,7 +47,7 @@ Test(exec_tree, build_execution_tree_single_command) {
 }
 
 Test(exec_tree, build_execution_tree_with_operator) {
-    const char *command = strdup("ls | grep tty");
+    char **command = get_formatted_command("ls /dev | grep tty", shell_context);
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
 
     cr_assert_not_null(tree);
@@ -55,12 +56,13 @@ Test(exec_tree, build_execution_tree_with_operator) {
     cr_assert_not_null(tree->left_child);
     cr_assert_not_null(tree->right_child);
     cr_assert_str_eq(tree->left_child->command[0], "ls");
+    cr_assert_str_eq(tree->left_child->command[1], "/dev");
     cr_assert_str_eq(tree->right_child->command[0], "grep");
     cr_assert_str_eq(tree->right_child->command[1], "tty");
 }
 
 Test(exec_tree, build_execution_tree_with_multiple_operators) {
-    const char *command = strdup("ls -l /dev| grep tty ;echo done");
+    char **command = get_formatted_command("ls -l /dev | grep tty;echo done", shell_context);
     const exec_tree_t *tree = build_execution_tree(command, shell_context);
     cr_assert_not_null(tree);
     cr_assert_not_null(tree->operator);

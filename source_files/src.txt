@@ -38,6 +38,7 @@ execution_tree/execution/print_execve_error.c
 execution_tree/execution/is_path.c
 execution_tree/free_execution_tree.c
 execution_tree/get_highest_priority_operator_index.c
+execution_tree/operator_functions/handle_and.c
 execution_tree/operator_functions/handle_default_execution.c
 execution_tree/operator_functions/handle_double_left_redirection.c
 execution_tree/operator_functions/handle_double_right_redirection.c

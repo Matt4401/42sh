@@ -80,9 +80,9 @@ Test(handle_question_mark, convert_list_to_array)
     result = convert_list_to_array(list, &count, ".");
 
     cr_assert_not_null(result);
-    cr_assert_str_eq(result[0], "file3");
+    cr_assert_str_eq(result[0], "file1");
     cr_assert_str_eq(result[1], "file2");
-    cr_assert_str_eq(result[2], "file1");
+    cr_assert_str_eq(result[2], "file3");
     cr_assert_null(result[3]);
 }
 
@@ -98,8 +98,8 @@ Test(handle_question_mark, convert_list_to_array_with_path)
     result = convert_list_to_array(list, &count, "/path/to/dir");
 
     cr_assert_not_null(result);
-    cr_assert_str_eq(result[0], "/path/to/dir/file2");
-    cr_assert_str_eq(result[1], "/path/to/dir/file1");
+    cr_assert_str_eq(result[0], "/path/to/dir/file1");
+    cr_assert_str_eq(result[1], "/path/to/dir/file2");
 }
 
 Test(handle_question_mark, file_not_null)

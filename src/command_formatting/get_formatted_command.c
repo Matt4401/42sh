@@ -70,6 +70,7 @@ static void expand_token(char **formatted_command,
         for (int i = 0; expanded[i] != NULL; i++) {
             add_formatted_command_token(formatted_command,
                 expanded[i], formatted_idx);
+            free(expanded[i]);
         }
         free(expanded);
     } else {

@@ -67,6 +67,11 @@ static question_mark_t *get_matching_files(const char *pattern,
     }
     list = read_matching_files(dir, file_pattern);
     closedir(dir);
+    if (list == NULL || list->head == NULL) {
+        printf("%s: No match.\n", command);
+        free(list);
+        return NULL;
+    }
     return list;
 }
 
@@ -114,6 +119,8 @@ char **handle_question_mark(const char *pattern, const char *command)
     int count = 0;
     char *dir_path = malloc(strlen(pattern) + 1);
 
+    if (strcmp(pattern, "$?") == 0)
+        return NULL;
     list = get_matching_files(pattern, command, dir_path);
     if (list == NULL)
         return NULL;

@@ -16,10 +16,19 @@ typedef struct local_variable {
     struct local_variable *next;
 } local_variable_t;
 
+typedef struct user_info_s {
+    char uid_buf[20];
+    char gid_buf[20];
+    const char *user;
+    const char *group;
+    const char *home;
+    const char *path;
+} user_info_t;
+
 void free_locals_variables(local_variable_t *local_var);
 void add_intern_var(local_variable_t **head,
     const char *name, const char *value);
 local_variable_t *create_var(const char *name, const char *value);
-local_variable_t *init_internal_variables(void);
+local_variable_t *init_internal_variables(bool is_default_env);
 
 #endif /* !LOCALS_VARIABLES_H_ */

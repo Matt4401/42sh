@@ -22,6 +22,6 @@ environment_t *create_env(void)
         return NULL;
     }
     *environment->variables = NULL;
-    environment->local_variables = init_internal_variables();
+    environment->local_variables = NULL;
     return environment;
 }

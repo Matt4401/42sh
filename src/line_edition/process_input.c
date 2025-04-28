@@ -10,6 +10,7 @@
 #include <termios.h>
 
 #include "line_edition.h"
+#include "shell_loop.h"
 
 static bool handle_newline(char *input, int *length, char c)
 {
@@ -24,7 +25,7 @@ static bool handle_newline(char *input, int *length, char c)
 static void handle_printable_character(char *input,
     int *length, int *cursor_pos, char c)
 {
-    if (*length < 1023)
+    if (*length < MAX_INPUT_LENGTH - 1)
         insert_character(input, length, cursor_pos, c);
 }
 

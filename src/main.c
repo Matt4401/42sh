@@ -5,8 +5,6 @@
 ** main
 */
 
-#include <signal.h>
-
 #include "shell_context.h"
 #include "shell_loop.h"
 

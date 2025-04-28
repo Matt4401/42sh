@@ -12,6 +12,7 @@
 #include "command_formatting.h"
 #include "operators.h"
 #include "special_expressions.h"
+#include "globbings.h"
 
 const special_expr_t special_expressions[] = {
     {"~", HOME_OG_EXPRESSION_LEN, get_home_directory, HOME_ENV_ERR},
@@ -54,6 +55,28 @@ static void add_formatted_command_token(char **formatted_command,
     }
 }
 
+static void expand_token(char **formatted_command,
+    const char *token, int *formatted_idx, const char *command)
+{
+    char **expanded = NULL;
+
+    if (*formatted_idx > 0) {
+        command = formatted_command[*formatted_idx - 1];
+        expanded = expand_globbing(token, command);
+    } else {
+        expanded = expand_globbing(token, command);
+    }
+    if (expanded != NULL) {
+        for (int i = 0; expanded[i] != NULL; i++) {
+            add_formatted_command_token(formatted_command,
+                expanded[i], formatted_idx);
+        }
+        free(expanded);
+    } else {
+        add_formatted_command_token(formatted_command, token, formatted_idx);
+    }
+}
+
 char **get_formatted_command(const char *command,
     const shell_context_t *shell_context)
 {
@@ -65,12 +88,12 @@ char **get_formatted_command(const char *command,
 
     if (command_cpy == NULL || nb_command_tokens == 0)
         return NULL;
-    formatted = malloc(sizeof(char *) * (nb_command_tokens + 1));
+    formatted = malloc(sizeof(char *) * (nb_command_tokens * 10 + 1));
     if (formatted == NULL)
         return NULL;
     token = strtok(command_cpy, " \t");
     while (token != NULL) {
-        add_formatted_command_token(formatted, token, &formatted_idx);
+        expand_token(formatted, token, &formatted_idx, command_cpy);
         token = strtok(NULL, " \t");
     }
     formatted[formatted_idx] = NULL;

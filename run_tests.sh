@@ -2,7 +2,7 @@
 
 if [ $# -lt 2 ] || [ $# -gt 3 ]; then
   echo "Invalid number of arguments: $#, expected 2 or 3"
-  echo "Usage: $0 <test_file.json|test_folder> <shell_file> [test_index]"
+  echo "Usage: $0 <test_file|test_folder> <shell_file> [test_index]"
   exit 1
 fi
 
@@ -23,12 +23,15 @@ if [ ! -e "$2" ]; then
   exit 1
 fi
 
+ABS_TEST_PATH=$(realpath "$1")
+ABS_SHELL_PATH=$(realpath "$2")
+
 TMP_FILE=""
-if [ -d "$1" ]; then
+if [ -d "$ABS_TEST_PATH" ]; then
   TMP_FILE=$(mktemp)
   printf "[\n" > "$TMP_FILE"
 
-  files=$(ls "$1"/* | sort)
+  files=$(find "$ABS_TEST_PATH" -type f | sort)
   total_files=$(echo "$files" | wc -l)
   current_file=1
 
@@ -63,11 +66,14 @@ if [ -d "$1" ]; then
 
   printf "]\n" >> "$TMP_FILE"
   TEST_FILE="$TMP_FILE"
+elif [ -f "$ABS_TEST_PATH" ]; then
+  TEST_FILE="$ABS_TEST_PATH"
 else
-  TEST_FILE="$1"
+  echo "\"$1\" is neither a file nor a directory"
+  exit 1
 fi
 
-docker run --rm -v "$TEST_FILE":/tests.json -v ./"$2":/shell thomasbepitech/42sh-tester $3
+docker run --rm -v "$TEST_FILE":/tests.json -v "$ABS_SHELL_PATH":/shell thomasbepitech/42sh-tester $3
 
 if [ -n "$TMP_FILE" ]; then
   rm -f "$TMP_FILE"

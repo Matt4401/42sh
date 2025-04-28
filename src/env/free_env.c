@@ -23,5 +23,6 @@ void free_env(environment_t *env)
     if (*env->variables != NULL)
         free_variables(*env->variables);
     free(env->variables);
+    free_locals_variables(env->local_variables);
     free(env);
 }

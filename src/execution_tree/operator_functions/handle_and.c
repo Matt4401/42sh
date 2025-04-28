@@ -15,10 +15,6 @@ int handle_and(const exec_tree_t *left_child, const exec_tree_t *right_child,
 {
     int left_exit_status;
 
-    if (right_child == NULL && left_child != NULL) {
-        fprintf(stderr, "Invalid null command.\n");
-        return EXIT_FAILURE;
-    }
     if (left_child != NULL) {
         left_exit_status = execute_tree(left_child, shell_context);
         if (left_exit_status != 0)

@@ -27,24 +27,6 @@ static pid_t execute_output_redirected_command(const exec_tree_t *command,
     return pid;
 }
 
-static bool handle_errors(const exec_tree_t *left_child,
-    const exec_tree_t *right_child)
-{
-    if (right_child == NULL) {
-        fprintf(stderr, "Missing name for redirect.\n");
-        return false;
-    }
-    if (left_child == NULL) {
-        fprintf(stderr, "Invalid null command.\n");
-        return false;
-    }
-    if (right_child->operator != NULL) {
-        fprintf(stderr, "Ambiguous output redirect.\n");
-        return false;
-    }
-    return true;
-}
-
 int handle_single_right_redirection(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context)
 {
@@ -52,8 +34,6 @@ int handle_single_right_redirection(const exec_tree_t *left_child,
     pid_t pid;
     int status;
 
-    if (!handle_errors(left_child, right_child))
-        return EXIT_FAILURE;
     output_fd = open(right_child->command[0], O_CREAT | O_WRONLY |
         O_TRUNC, 0644);
     if (output_fd == -1)

@@ -38,16 +38,6 @@ static int execute_right_command(const exec_tree_t *right_child,
     return pid;
 }
 
-static bool handle_errors(const exec_tree_t *left_child,
-    const exec_tree_t *right_child)
-{
-    if (left_child == NULL || right_child == NULL) {
-        fprintf(stderr, "Invalid null command.\n");
-        return false;
-    }
-    return true;
-}
-
 int handle_pipe(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context)
 {
@@ -58,8 +48,6 @@ int handle_pipe(const exec_tree_t *left_child,
     int right_status;
 
     if (pipe(fds) != 0)
-        return EXIT_FAILURE;
-    if (!handle_errors(left_child, right_child))
         return EXIT_FAILURE;
     left_pid = execute_left_command(left_child, shell_context, fds);
     right_pid = execute_right_command(right_child, shell_context, fds);

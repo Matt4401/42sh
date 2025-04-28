@@ -24,7 +24,7 @@ static void handle_heredoc(int fds[2], const char *delimiter)
 {
     char *input = NULL;
     size_t buffsize = 0;
-    const int delimiter_len = strlen(delimiter);
+    const long delimiter_len = strlen(delimiter);
 
     print_question_mark();
     getline(&input, &buffsize, stdin);
@@ -36,20 +36,6 @@ static void handle_heredoc(int fds[2], const char *delimiter)
     free(input);
 }
 
-static bool handle_errors(const exec_tree_t *left_child,
-    const exec_tree_t *right_child)
-{
-    if (right_child == NULL) {
-        fprintf(stderr, "Missing name for redirect.\n");
-        return false;
-    }
-    if (left_child == NULL) {
-        fprintf(stderr, "Invalid null command.\n");
-        return false;
-    }
-    return true;
-}
-
 int handle_double_left_redirection(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context)
 {
@@ -57,8 +43,6 @@ int handle_double_left_redirection(const exec_tree_t *left_child,
     pid_t pid;
     int status;
 
-    if (!handle_errors(left_child, right_child))
-        return EXIT_FAILURE;
     if (pipe(fds) == -1)
         return EXIT_FAILURE;
     handle_heredoc(fds, right_child->command[0]);

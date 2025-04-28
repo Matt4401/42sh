@@ -38,6 +38,7 @@ typedef struct {
     char *binary_path;
 } command_info_t;
 
+bool fill_execution_tree(exec_tree_t *tree, char **command);
 exec_tree_t *build_execution_tree(const char *command,
     const shell_context_t *shell_context);
 int execute_tree(const exec_tree_t *tree,

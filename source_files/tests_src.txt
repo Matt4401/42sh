@@ -5,6 +5,7 @@ execution_tree/tests_execution_tree.c
 execution_tree/tests_get_binary.c
 execution_tree/tests_get_builtin_reference.c
 execution_tree/tests_get_command_info.c
+globbings/tests_question_mark.c
 env_tests.c
 execution_tests.c
 history_tests.c

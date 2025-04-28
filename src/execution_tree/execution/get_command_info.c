@@ -14,11 +14,12 @@
 #include "my.h"
 
 const builtin_command_t builtin_commands[] = {
-    {"cd", &my_cd, 0},
-    {"env", &display_env, 1},
-    {"setenv", &set_env_var, 0.5f},
-    {"unsetenv", &unset_env_var, 0},
-    {"history", &print_history, 1}
+    {"cd", &my_cd},
+    {"env", &display_env},
+    {"setenv", &set_env_var},
+    {"unsetenv", &unset_env_var},
+    {"history", &print_history},
+    {"set", &set_function}
 };
 
 command_info_t *get_command_info(const char *command_name,

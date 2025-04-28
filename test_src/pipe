@@ -1,0 +1,115 @@
+[
+  {
+    "id": 600,
+    "name": "pipe command",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"hello\" | grep \"hello\""
+    ]
+  },
+  {
+    "id": 601,
+    "name": "pipe with wc",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"line1\nline2\nline3\" | wc -l"
+    ]
+  },
+  {
+    "id": 602,
+    "name": "pipe with multiple commands",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"hello world\" | tr \" \" \"\n\" | sort | uniq"
+    ]
+  },
+  {
+    "id": 603,
+    "name": "pipe with grep and cut",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"user:x:1000:1000:User:/home/user:/bin/bash\" | grep \"user\" | cut -d \":\" -f 1"
+    ]
+  },
+  {
+    "id": 604,
+    "name": "pipe with ls and grep",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "ls /bin | grep \"bash\""
+    ]
+  },
+  {
+    "id": 605,
+    "name": "pipe with cat and sort",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "teardown": ["rm -f test_file.txt"],
+    "test": [
+      "echo -e \"c\nb\na\" > test_file.txt",
+      "cat test_file.txt | sort"
+    ]
+  },
+  {
+    "id": 606,
+    "name": "pipe with ps and grep",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "ps aux | grep \"root\""
+    ]
+  },
+  {
+    "id": 607,
+    "name": "pipe with find and wc",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "find /etc -maxdepth 1 | wc -l"
+    ]
+  },
+  {
+    "id": 608,
+    "name": "pipe with head and tail",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "seq 1 100 | head -n 10 | tail -n 5"
+    ]
+  },
+  {
+    "id": 609,
+    "name": "semicolon with pipe",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"first\" | grep \"first\"; echo \"second\""
+    ]
+  },
+  {
+    "id": 610,
+    "name": "pipe with input redirection",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "teardown": ["rm -f input_pipe.txt"],
+    "test": [
+      "echo \"pipe\" > input_pipe.txt",
+      "cat < input_pipe.txt | grep \"pipe\""
+    ]
+  },
+  {
+    "id": 611,
+    "name": "pipe with output redirection",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "teardown": ["rm -f output_pipe.txt"],
+    "test": [
+      "echo \"pipe\" | grep \"pipe\" > output_pipe.txt",
+      "cat output_pipe.txt"
+    ]
+  },
+  {
+    "id": 612,
+    "name": "pipe with append redirection",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "teardown": ["rm -f append_pipe.txt"],
+    "test": [
+      "echo \"first\" | grep \"pipe\" > append_pipe.txt",
+      "echo \"second\" | grep \"pipe\" >> append_pipe.txt",
+      "cat append_pipe.txt"
+    ]
+  }
+]

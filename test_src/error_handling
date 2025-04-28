@@ -1,0 +1,96 @@
+[
+  {
+    "id": 200,
+    "name": "Testing with /usr/bin PATH",
+    "setup": ["export TERM=xterm ; PATH='/usr/bin'"],
+    "test": ["pwd"]
+  },
+  {
+    "id": 201,
+    "name": "Testing with /bin PATH",
+    "setup": ["export TERM=xterm ; PATH='/bin'"],
+    "test": ["pwd"]
+  },
+  {
+    "id": 202,
+    "name": "Launch DivZero program with core dump",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["./my_divzero"]
+  },
+  {
+    "id": 203,
+    "name": "Command Not Found",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["nonexistentcommand"]
+  },
+  {
+    "id": 204,
+    "name": "Permission denied",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["./test_dir"]
+  },
+  {
+    "id": 205,
+    "name": "Not allowed command",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["os-prober"]
+  },
+  {
+    "id": 206,
+    "name": "Mac binary file execution",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["./mac-test"]
+  },
+  {
+    "id": 207,
+    "name": "Test invalid command",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["invalidcommand"]
+  },
+  {
+    "id": 208,
+    "name": "Test command with invalid arguments",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["ls --invalid"]
+  },
+  {
+    "id": 209,
+    "name": "Test command with missing arguments",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["cp"]
+  },
+  {
+    "id": 210,
+    "name": "Test command with invalid option",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["grep --invalid"]
+  },
+  {
+    "id": 211,
+    "name": "Test command with invalid syntax",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["echo \"missing quote"]
+  },
+  {
+    "id": 212,
+    "name": "Test command with permission denied",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "teardown": ["rm -rf /root/test_dir"],
+    "test": ["mkdir /root/test_dir"]
+  },
+  {
+    "id": 213,
+    "name": "Test command with file not found",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["cat nonexistentfile.txt"]
+  },
+  {
+    "id": 214,
+    "name": "Test command with invalid path",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "export PATH='/invalid/path'",
+      "ls"
+    ]
+  }
+]

@@ -1,0 +1,499 @@
+[
+  {
+    "id": 800,
+    "name": "display file content",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'echo \"file content\" > test_file.txt'",
+      "echo 'cat test_file.txt'"
+    ]
+  },
+  {
+    "id": 801,
+    "name": "display file content with line numbers",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'echo -e \"line1\\nline2\\nline3\" > test_file.txt'",
+      "echo 'cat -n test_file.txt'"
+    ]
+  },
+  {
+    "id": 802,
+    "name": "display first 10 lines of file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'seq 1 20 > test_file.txt'",
+      "echo 'head test_file.txt'"
+    ]
+  },
+  {
+    "id": 803,
+    "name": "display last 10 lines of file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'seq 1 20 > test_file.txt'",
+      "echo 'tail test_file.txt'"
+    ]
+  },
+  {
+    "id": 804,
+    "name": "display specific number of lines from start",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'seq 1 20 > test_file.txt'",
+      "echo 'head -n 5 test_file.txt'"
+    ]
+  },
+  {
+    "id": 805,
+    "name": "display specific number of lines from end",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'seq 1 20 > test_file.txt'",
+      "echo 'tail -n 5 test_file.txt'"
+    ]
+  },
+  {
+    "id": 806,
+    "name": "count lines in file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'seq 1 20 > test_file.txt'",
+      "echo 'wc -l test_file.txt'"
+    ]
+  },
+  {
+    "id": 807,
+    "name": "count words in file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'echo \"word1 word2 word3\" > test_file.txt'",
+      "echo 'wc -w test_file.txt'"
+    ]
+  },
+  {
+    "id": 808,
+    "name": "count characters in file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'echo \"character count\" > test_file.txt'",
+      "echo 'wc -m test_file.txt'"
+    ]
+  },
+  {
+    "id": 809,
+    "name": "count bytes in file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'echo \"byte count\" > test_file.txt'",
+      "echo 'wc -c test_file.txt'"
+    ]
+  },
+  {
+    "id": 810,
+    "name": "sort file alphabetically",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"banana\\napple\\ncherry\\n\" > test_file.txt'",
+      "echo 'sort test_file.txt'"
+    ]
+  },
+  {
+    "id": 811,
+    "name": "sort file in reverse order",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"banana\\napple\\ncherry\\n\" > test_file.txt'",
+      "echo 'sort -r test_file.txt'"
+    ]
+  },
+  {
+    "id": 812,
+    "name": "find pattern in file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"hello world\\nhello again\\ngoodbye\" > test_file.txt'",
+      "echo 'grep hello test_file.txt'"
+    ]
+  },
+  {
+    "id": 813,
+    "name": "find pattern ignoring case",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"Hello World\\nhello again\\nGoodbye\" > test_file.txt'",
+      "echo 'grep -i hello test_file.txt'"
+    ]
+  },
+  {
+    "id": 814,
+    "name": "count pattern occurrences in file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"hello world\\nhello again\\nhello once more\" > test_file.txt'",
+      "echo 'grep -c hello test_file.txt'"
+    ]
+  },
+  {
+    "id": 815,
+    "name": "replace word in file using sed",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"apple\\nbanana\\napple\" > test_file.txt'",
+      "echo 'sed \"s/apple/orange/g\" test_file.txt'"
+    ]
+  },
+  {
+    "id": 816,
+    "name": "remove empty lines from file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"line1\\n\\nline2\\n\\nline3\\n\" > test_file.txt'",
+      "echo 'sed \"/^$/d\" test_file.txt'"
+    ]
+  },
+  {
+    "id": 817,
+    "name": "display unique lines from file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"apple\\nbanana\\napple\\ncherry\" > test_file.txt'",
+      "echo 'sort test_file.txt | uniq'"
+    ]
+  },
+  {
+    "id": 818,
+    "name": "display duplicate lines from file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo 'printf \"apple\\nbanana\\napple\\ncherry\\nbanana\\n\" > test_file.txt'",
+      "echo 'sort test_file.txt | uniq -d'"
+    ]
+  },
+  {
+    "id": 819,
+    "name": "compare two files",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f file1.txt file2.txt",
+    "test": [
+      "echo 'printf \"line1\\nline2\\nline3\" > file1.txt'",
+      "echo 'printf \"line1\\nline3\\nline4\" > file2.txt'",
+      "echo 'diff file1.txt file2.txt'"
+    ]
+  },
+  {
+    "id": 820,
+    "name": "concatenate files",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f file1.txt file2.txt",
+    "test": [
+      "echo 'echo \"file1 content\" > file1.txt'",
+      "echo 'echo \"file2 content\" > file2.txt'",
+      "echo 'cat file1.txt file2.txt'"
+    ]
+  },
+  {
+    "id": 821,
+    "name": "copy file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f file1.txt file2.txt",
+    "test": [
+      "echo 'echo \"original content\" > file1.txt'",
+      "echo 'cp file1.txt file2.txt'",
+      "echo 'cat file2.txt'"
+    ]
+  },
+  {
+    "id": 822,
+    "name": "move file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -f file1.txt file2.txt",
+    "test": [
+      "echo 'echo \"to be moved\" > file1.txt'",
+      "echo 'mv file1.txt file2.txt'",
+      "echo 'cat file2.txt'"
+    ]
+  },
+  {
+    "id": 823,
+    "name": "remove file",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "touch file1.txt",
+    "test": [
+      "echo 'rm file1.txt'",
+      "echo 'ls file1.txt || echo \"file deleted\"'"
+    ]
+  },
+  {
+    "id": 824,
+    "name": "create directory",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -rf test_dir",
+    "test": [
+      "echo 'mkdir test_dir'",
+      "echo 'ls -d test_dir'"
+    ]
+  },
+  {
+    "id": 825,
+    "name": "remove directory",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "mkdir -p test_dir",
+    "test": [
+      "echo 'rmdir test_dir'",
+      "echo 'ls -d test_dir || echo \"directory removed\"'"
+    ]
+  },
+  {
+    "id": 826,
+    "name": "list files in directory",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -rf test_dir",
+    "test": [
+      "echo 'mkdir -p test_dir'",
+      "echo 'touch test_dir/file1 test_dir/file2'",
+      "echo 'ls test_dir'"
+    ]
+  },
+  {
+    "id": 827,
+    "name": "find file by name",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -rf test_dir",
+    "test": [
+      "echo 'mkdir -p test_dir'",
+      "echo 'touch test_dir/file1.txt'",
+      "echo 'find test_dir -name \"file1.txt\"'"
+    ]
+  },
+  {
+    "id": 828,
+    "name": "display disk usage of directory",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -rf test_dir",
+    "test": [
+      "echo 'mkdir -p test_dir'",
+      "echo 'du -sh test_dir'"
+    ]
+  },
+  {
+    "id": 829,
+    "name": "display current working directory",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "",
+    "test": [
+      "echo 'pwd'"
+    ]
+  },
+  {
+    "id": 830,
+    "name": "change directory",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "rm -rf test_dir",
+    "test": [
+      "echo 'mkdir -p test_dir'",
+      "echo 'cd test_dir && pwd'"
+    ]
+  },
+  {
+    "id": 831,
+    "name": "print environment variables",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "",
+    "test": [
+      "echo 'env'"
+    ]
+  },
+  {
+    "id": 832,
+    "name": "set and use environment variable",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "",
+    "test": [
+      "echo 'export MYVAR=\"hello\"'",
+      "echo 'echo $MYVAR'"
+    ]
+  },
+  {
+    "id": 833,
+    "name": "unset environment variable",
+    "setup": "export TERM=xterm; PATH='/bin:/usr/bin'",
+    "clean": "",
+    "test": [
+      "echo 'export MYVAR=\"bye\"'",
+      "echo 'unset MYVAR'",
+      "echo 'echo $MYVAR'"
+    ]
+  },
+  {
+    "id": 834,
+    "name": "output redirection with multiple semicolons",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f output_semicolon1.txt output_semicolon2.txt",
+    "test": [
+      "echo \"outputsemicolon1\" > output_semicolon1.txt; echo \"outputsemicolon2\" > output_semicolon2.txt; echo \"done\"",
+      "cat output_semicolon1.txt output_semicolon2.txt"
+    ]
+  },
+  {
+    "id": 835,
+    "name": "append redirection with multiple semicolons",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f append_semicolon1.txt append_semicolon2.txt",
+    "test": [
+      "echo \"firstsemicolon1\" > append_semicolon1.txt; echo \"secondsemicolon1\" >> append_semicolon1.txt; echo \"firstsemicolon2\" > append_semicolon2.txt; echo \"secondsemicolon2\" >> append_semicolon2.txt; echo \"done\"",
+      "cat append_semicolon1.txt append_semicolon2.txt"
+    ]
+  },
+  {
+    "id": 836,
+    "name": "heredoc with multiple semicolons",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f heredoc_semicolon1.txt heredoc_semicolon2.txt",
+    "test": [
+      "cat << EOF > heredoc_semicolon1.txt; echo \"done1\"",
+      "heredoc semicolon1",
+      "EOF",
+      "cat << EOF > heredoc_semicolon2.txt; echo \"done2\"",
+      "heredoc semicolon2",
+      "EOF",
+      "cat heredoc_semicolon1.txt heredoc_semicolon2.txt"
+    ]
+  },
+  {
+    "id": 837,
+    "name": "input redirection with pipe and multiple semicolons",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f input_pipe_semicolon1.txt input_pipe_semicolon2.txt",
+    "test": [
+      "echo \"inputpipesemicolon1\" > input_pipe_semicolon1.txt",
+      "echo \"inputpipesemicolon2\" > input_pipe_semicolon2.txt",
+      "cat < input_pipe_semicolon1.txt | grep \"pipe\"; cat < input_pipe_semicolon2.txt | grep \"pipe\"; echo \"done\""
+    ]
+  },
+  {
+    "id": 838,
+    "name": "output redirection with pipe and multiple semicolons",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f output_pipe_semicolon1.txt output_pipe_semicolon2.txt",
+    "test": [
+      "echo \"outputpipesemicolon1\" | grep \"pipe\" > output_pipe_semicolon1.txt; echo \"outputpipesemicolon2\" | grep \"pipe\" > output_pipe_semicolon2.txt; echo \"done\"",
+      "cat output_pipe_semicolon1.txt output_pipe_semicolon2.txt"
+    ]
+  },
+  {
+    "id": 839,
+    "name": "append redirection with pipe and multiple semicolons",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f append_pipe_semicolon1.txt append_pipe_semicolon2.txt",
+    "test": [
+      "echo \"firstpipesemicolon1\" | grep \"pipe\" > append_pipe_semicolon1.txt; echo \"secondpipesemicolon1\" | grep \"pipe\" >> append_pipe_semicolon1.txt; echo \"firstpipesemicolon2\" | grep \"pipe\" > append_pipe_semicolon2.txt; echo \"secondpipesemicolon2\" | grep \"pipe\" >> append_pipe_semicolon2.txt; echo \"done\"",
+      "cat append_pipe_semicolon1.txt append_pipe_semicolon2.txt"
+    ]
+  },
+  {
+    "id": 840,
+    "name": "heredoc with pipe and multiple semicolons",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f heredoc_pipe_semicolon1.txt heredoc_pipe_semicolon2.txt",
+    "test": [
+      "cat << EOF > heredoc_pipe_semicolon1.txt | grep \"heredoc\"; echo \"done1\"",
+      "heredoc pipe semicolon1",
+      "EOF",
+      "cat << EOF > heredoc_pipe_semicolon2.txt | grep \"heredoc\"; echo \"done2\"",
+      "heredoc pipe semicolon2",
+      "EOF",
+      "cat heredoc_pipe_semicolon1.txt heredoc_pipe_semicolon2.txt"
+    ]
+  },
+  {
+    "id": 841,
+    "name": "input redirection with multiple pipes",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f input_pipe1.txt input_pipe2.txt",
+    "test": [
+      "echo \"inputpipe1\" > input_pipe1.txt",
+      "echo \"inputpipe2\" > input_pipe2.txt",
+      "cat < input_pipe1.txt | grep \"pipe\" | grep \"pipe\""
+    ]
+  },
+  {
+    "id": 842,
+    "name": "output redirection with multiple pipes",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f output_pipe1.txt output_pipe2.txt",
+    "test": [
+      "echo \"outputpipe1\" | grep \"pipe\" | grep \"pipe\" > output_pipe1.txt",
+      "echo \"outputpipe2\" | grep \"pipe\" | grep \"pipe\" > output_pipe2.txt",
+      "cat output_pipe1.txt output_pipe2.txt"
+    ]
+  },
+  {
+    "id": 843,
+    "name": "append redirection with multiple pipes",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f append_pipe1.txt append_pipe2.txt",
+    "test": [
+      "echo \"firstpipe1\" | grep \"pipe\" | grep \"pipe\" > append_pipe1.txt",
+      "echo \"secondpipe1\" | grep \"pipe\" | grep \"pipe\" >> append_pipe1.txt",
+      "echo \"firstpipe2\" | grep \"pipe\" | grep \"pipe\" > append_pipe2.txt",
+      "echo \"secondpipe2\" | grep \"pipe\" | grep \"pipe\" >> append_pipe2.txt",
+      "cat append_pipe1.txt append_pipe2.txt"
+    ]
+  },
+  {
+    "id": 844,
+    "name": "heredoc with multiple pipes",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f heredoc_pipe1.txt heredoc_pipe2.txt",
+    "test": [
+      "cat << EOF > heredoc_pipe1.txt | grep \"heredoc\" | grep \"heredoc\"",
+      "heredoc pipe1",
+      "EOF",
+      "cat << EOF > heredoc_pipe2.txt | grep \"heredoc\" | grep \"heredoc\"",
+      "heredoc pipe2",
+      "EOF",
+      "cat heredoc_pipe1.txt heredoc_pipe2.txt"
+    ]
+  },
+  {
+    "id": 845,
+    "name": "input redirection with multiple append redirections",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f input_append1.txt input_append2.txt",
+    "test": [
+      "echo \"inputappend1\" > input_append1.txt",
+      "echo \"inputappend2\" >> input_append1.txt",
+      "cat < inputappend1.txt | grep \"append\" > input_append2.txt",
+      "cat input_append2.txt"
+    ]
+  },
+  {
+    "id": 846,
+    "name": "wrong redirection",
+    "setup": "export TERM=xterm ; PATH='/bin:/usr/bin'",
+    "clean": "rm -f test_file.txt",
+    "test": [
+      "echo \"first\" > test_file.txt > test_file.txt"
+    ]
+  }
+]

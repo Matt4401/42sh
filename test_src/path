@@ -1,0 +1,26 @@
+[
+   { 
+    "id": 501,
+    "name": "Empty string of path",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "export PATH=''",
+      "ls ."
+    ]
+  },
+  {
+    "id": 502,
+    "name": "Empty path",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "export PATH=",
+      "ls ."
+    ]
+  },
+  {
+    "id": 503,
+    "name": "No path var",
+    "setup": ["export TERM=xterm ;"],
+    "test": ["ls ."]
+  }
+]

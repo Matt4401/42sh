@@ -1,0 +1,56 @@
+[
+  {
+    "id": 300,
+    "name": "many tab and space",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["ls\t\t-l\t-a /usr"]
+  },
+  {
+    "id": 301,
+    "name": "few spaces",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["ls -l"]
+  },
+  {
+    "id": 302,
+    "name": "command with multiple spaces",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["echo      \"Hello,    world!\""]
+  },
+  {
+    "id": 303,
+    "name": "command with tabs",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["ls\t-l\t-a"]
+  },
+  {
+    "id": 304,
+    "name": "empty command",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [""]
+  },
+  {
+    "id": 305,
+    "name": "command with leading and trailing spaces",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["pwd"]
+  },
+  {
+    "id": 306,
+    "name": "command with mixed spaces and tabs",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["ls\t   -l\t   -a"]
+  },
+  {
+    "id": 307,
+    "name": "multiple spaces between arguments",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["ls      -l      -a"]
+  },
+  {
+    "id": 308,
+    "name": "command with newline characters",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["ls\n-l\n-a"]
+  }
+]

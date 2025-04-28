@@ -1,0 +1,229 @@
+[
+  {
+    "id": 100,
+    "name": "builtin cd",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cd ..",
+      "ls -l",
+      "cd /usr",
+      "ls -l"
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Change Directory",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "pwd",
+      "cd /",
+      "pwd",
+      "cd /usr",
+      "pwd"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "cd basic",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cd ..",
+      "pwd",
+      "cd /usr",
+      "pwd"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "cd to previous directory",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cd /",
+      "pwd",
+      "cd -",
+      "pwd"
+    ]
+  },
+  {
+    "id": 104,
+    "name": "cd to home directory",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cd ~",
+      "pwd",
+      "cd /",
+      "pwd",
+      "cd",
+      "pwd"
+    ]
+  },
+  {
+    "id": 105,
+    "name": "cd error",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cd cfebdnmwiouvrf"
+    ]
+  },
+  {
+    "id": 106,
+    "name": "cd file too long",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cd ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ]
+  },
+  {
+    "id": 107,
+    "name": "Test command with directory not found",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cd nonexistentdir"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "setenv and unsetenv",
+    "setup": [
+      "/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=)",
+      "export PATH=/bin:/usr/bin",
+      "export _=ls",
+      "export LS_COLORS=RID",
+      "export MYBG=4",
+      "export LVL=4",
+      "export NOTE=2"
+    ],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv SHLVL",
+      "unsetenv PWD",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv REMOTEHOST",
+      "unsetenv _",
+      "unsetenv LS_COLORS",
+      "unsetenv NOTE",
+      "unsetenv NLSPATH",
+      "setenv titi",
+      "setenv tata coucou",
+      "env",
+      "/usr/bin/env",
+      "setenv var1 val1",
+      "setenv var2 val2"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Check environment variables",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "unsetenv HOSTTYPE",
+      "unsetenv VENDOR",
+      "unsetenv OSTYPE",
+      "unsetenv MACHTYPE",
+      "unsetenv GROUP",
+      "unsetenv HOST",
+      "unsetenv NLSPATH",
+      "unsetenv _",
+      "unsetenv SHLVL",
+      "unsetenv LOGNAME",
+      "unsetenv USER",
+      "setenv"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "Set and unset single variable",
+    "setup": [
+      "/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=)",
+      "export PATH=/bin:/usr/bin",
+      "export _=ls",
+      "export LS_COLORS=RID",
+      "export MYBG=4",
+      "export LVL=4",
+      "export NOTE=2"
+    ],
+    "test": [
+      "setenv TEST_VAR1 value1",
+      "env",
+      "unsetenv TEST_VAR1",
+      "env"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "Set multiple variables",
+    "setup": [
+      "/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=)",
+      "export PATH=/bin:/usr/bin",
+      "export _=ls",
+      "export LS_COLORS=RID",
+      "export MYBG=4",
+      "export LVL=4",
+      "export NOTE=2"
+    ],
+    "test": [
+      "setenv VAR1 val1",
+      "setenv VAR2 val2",
+      "setenv VAR3 val3",
+      "env",
+      "unsetenv VAR1",
+      "unsetenv VAR2",
+      "unsetenv VAR3",
+      "env"
+    ]
+  },
+  {
+    "id": 112,
+    "name": "Set variable without value",
+    "setup": [
+      "/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=)",
+      "export PATH=/bin:/usr/bin",
+      "export _=ls",
+      "export LS_COLORS=RID",
+      "export MYBG=4",
+      "export LVL=4",
+      "export NOTE=2"
+    ],
+    "test": [
+      "setenv EMPTY_VAR",
+      "env",
+      "unsetenv EMPTY_VAR",
+      "env"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "Overwrite existing variable",
+    "setup": [
+      "/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=)",
+      "export PATH=/bin:/usr/bin",
+      "export _=ls",
+      "export LS_COLORS=RID",
+      "export MYBG=4",
+      "export LVL=4",
+      "export NOTE=2"
+    ],
+    "test": [
+      "setenv OVERWRITE_VAR initial",
+      "env",
+      "setenv OVERWRITE_VAR overwritten",
+      "env",
+      "unsetenv OVERWRITE_VAR",
+      "env"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "Exit command",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "exit"
+    ]
+  }
+]

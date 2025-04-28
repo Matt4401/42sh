@@ -46,6 +46,8 @@ question_mark_t *read_matching_files(DIR *dir, const char *pattern)
         entry = readdir(dir);
         if (entry == NULL)
             break;
+        if (entry->d_name[0] == '.')
+            continue;
         if (matches_question_mark(entry->d_name, pattern)) {
             add_to_matching_list(list, entry->d_name);
         }
@@ -89,6 +91,21 @@ static void free_question_mark_list(question_mark_t *list)
     free(list);
 }
 
+static char **sort_results(char **result, int count)
+{
+    char *current;
+    int j;
+
+    for (int i = 1; i < count; i++) {
+        current = result[i];
+        for (j = i - 1; j >= 0 && strcmp(result[j], current) > 0; j--) {
+            result[j + 1] = result[j];
+        }
+        result[j + 1] = current;
+    }
+    return result;
+}
+
 char **convert_list_to_array(question_mark_t *list, int *count,
     const char *path)
 {
@@ -109,6 +126,8 @@ char **convert_list_to_array(question_mark_t *list, int *count,
     }
     result[i] = NULL;
     free_question_mark_list(list);
+    if (*count > 1)
+        sort_results(result, *count);
     return result;
 }
 

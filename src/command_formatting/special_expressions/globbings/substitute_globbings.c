@@ -12,7 +12,7 @@ char **expand_globbing(const char *token, const char *command)
 {
     for (int i = 0; token[i] != '\0'; i++) {
         if (token[i] == '?') {
-            return handle_question_mark(token, command);
+            return handle_globbings(token, command);
         }
     }
     return NULL;

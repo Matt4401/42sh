@@ -5,8 +5,8 @@
 ** substitution header
 */
 
-#ifndef SUBTITUTION_H
-    #define SUBTITUTION_H
+#ifndef GLOBBINGS_H
+    #define GLOBBINGS_H
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>

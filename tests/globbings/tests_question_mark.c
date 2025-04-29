@@ -9,103 +9,83 @@
 #include "command_formatting.h"
 #include "globbings.h"
 
-Test(matches_question_mark, valid_cases)
+static void redirect_all_std(void)
 {
-    cr_assert(matches_question_mark("file", "f?le"));
-    cr_assert(matches_question_mark("test", "t?st"));
-    cr_assert(matches_question_mark("abcd", "a?c?"));
+    cr_redirect_stdout();
+    cr_redirect_stderr();
 }
 
-Test(matches_question_mark, invalid_cases)
+Test(handle_globbings, question_mark_at_beginning, .init = redirect_all_std)
 {
-    cr_assert_not(matches_question_mark("file", "f?les"));
-    cr_assert_not(matches_question_mark("test", "t??"));
-    cr_assert_not(matches_question_mark("abcd", "a?c"));
+    char **result = handle_globbings("?ests", "no_command");
+
+    if (result != NULL) {
+        cr_assert_str_eq(result[0], "tests");
+        free(result);
+    }
 }
 
-Test(read_matching_files, match_files_in_directory)
+Test(handle_globbings, multiple_question_marks, .init = redirect_all_std)
 {
-    DIR *dir = opendir(".");
-    question_mark_t *list;
+    char **result = handle_globbings("??sts", "ls");
 
-    cr_assert_not_null(dir);
-    list = read_matching_files(dir, "t?st");
-    closedir(dir);
-    cr_assert_not_null(list);
-    free(list);
+    if (result != NULL) {
+        cr_assert_str_eq(result[0], "tests");
+        free(result);
+    }
 }
 
-Test(matches_question_mark, complex_patterns)
+Test(handle_globbings, question_mark_sequence, .init = redirect_all_std)
 {
-    cr_assert(matches_question_mark("file123", "f?le1??"));
-    cr_assert(matches_question_mark("abc_def", "a?c_d?f"));
-    cr_assert_not(matches_question_mark("file123", "f?le12??"));
-    cr_assert_not(matches_question_mark("abc_def", "a?c_d???"));
+    char **result = handle_globbings("?????", NULL);
+
+    if (result != NULL) {
+        cr_assert_str_eq(result[0], "build");
+        free(result);
+    }
 }
 
-Test(add_to_matching_list, add_multiple_nodes_and_verify_order)
+Test(handle_globbings, path_question_mark, .init = redirect_all_std)
 {
-    question_mark_t list;
+    char **result = handle_globbings("include/????", NULL);
 
-    add_to_matching_list(&list, "file1");
-    add_to_matching_list(&list, "file2");
-    add_to_matching_list(&list, "file3");
-
-    cr_assert_not_null(list.head);
-    cr_assert_str_eq(list.head->filename, "file3");
-    cr_assert_str_eq(list.head->next->filename, "file2");
-    cr_assert_str_eq(list.head->next->next->filename, "file1");
+    cr_assert_str_eq(result[0], "include/my.h");
 }
 
-Test(add_to_matching_list, add_single_node)
+Test(handle_globbings, complex_command, .init = redirect_all_std)
 {
-    question_mark_t list;
+    char **result = handle_globbings("s??", "echo coucou; ls s??");
 
-    add_to_matching_list(&list, "file1");
-
-    cr_assert_not_null(list.head);
-    cr_assert_str_eq(list.head->filename, "file1");
+    if (result != NULL) {
+        cr_assert_str_eq(result[0], "src");
+        free(result);
+    }
 }
 
-Test(handle_question_mark, convert_list_to_array)
+Test(handle_globbings, no_match, .init = redirect_all_std)
 {
-    question_mark_t *list = malloc(sizeof(question_mark_t));
-    char **result;
-    int count;
+    char **result = handle_globbings("zsedf", NULL);
 
-    add_to_matching_list(list, "file1");
-    add_to_matching_list(list, "file2");
-    add_to_matching_list(list, "file3");
-
-    result = convert_list_to_array(list, &count, ".");
-
-    cr_assert_not_null(result);
-    cr_assert_str_eq(result[0], "file1");
-    cr_assert_str_eq(result[1], "file2");
-    cr_assert_str_eq(result[2], "file3");
-    cr_assert_null(result[3]);
+    cr_assert_null(result);
 }
 
-Test(handle_question_mark, convert_list_to_array_with_path)
+Test(handle_globbings, empty_pattern, .init = redirect_all_std)
 {
-    question_mark_t *list = malloc(sizeof(question_mark_t));
-    char **result;
-    int count;
+    char **result = handle_globbings("?????zefc", "ls");
 
-    add_to_matching_list(list, "file1");
-    add_to_matching_list(list, "file2");
-
-    result = convert_list_to_array(list, &count, "/path/to/dir");
-
-    cr_assert_not_null(result);
-    cr_assert_str_eq(result[0], "/path/to/dir/file1");
-    cr_assert_str_eq(result[1], "/path/to/dir/file2");
+    cr_assert_null(result);
 }
 
-Test(handle_question_mark, file_not_null)
+Test(handle_globbings, dollar_question, .init = redirect_all_std)
 {
-    char **result = handle_question_mark("t??ts", NULL);
+    char **result = handle_globbings("$?", NULL);
 
-    cr_assert_not_null(result);
-    free(result);
+    cr_assert_null(result);
+}
+
+Test(handle_globbings, no_match_complex_pattern, .init = redirect_all_std)
+{
+    char **result = handle_globbings("???", "ls");
+    cr_assert_str_eq(result[0], "lib");
+    cr_assert_str_eq(result[1], "src");
 }

@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1000,
+    "name": "Launch a job in the background with &",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "sleep 1 &",
+      "jobs"
+    ]
+  },
+  {
+    "id": 1001,
+    "name": "List running background jobs",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "sleep 1 &",
+      "sleep 2 &",
+      "jobs"
+    ]
+  },
+  {
+    "id": 1002,
+    "name": "Bring a background job to the foreground with fg",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "sleep 1 &",
+      "fg %1"
+    ]
+  },
+  {
+    "id": 1003,
+    "name": "Handle invalid job ID in fg",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "fg %9999"
+    ]
+  },
+  {
+    "id": 1004,
+    "name": "Resume a stopped job with fg",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cat",
+      "kill -STOP %1",
+      "fg %1"
+    ]
+  },
+  {
+    "id": 1005,
+    "name": "Launch multiple jobs and list their statuses",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "sleep 1 &",
+      "sleep 2 &",
+      "jobs"
+    ]
+  },
+  {
+    "id": 1006,
+    "name": "Clean up finished jobs",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "sleep 1 &",
+      "sleep 2 &",
+      "sleep 3 &",
+      "sleep 4 &",
+      "jobs",
+      "sleep 5",
+      "jobs"
+    ]
+  },
+  {
+    "id": 1007,
+    "name": "Handle zombie processes gracefully",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "sleep 1 &",
+      "wait",
+      "jobs"
+    ]
+  },
+  {
+    "id": 1008,
+    "name": "Bring the most recent job to the foreground with fg",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "sleep 1 &",
+      "sleep 2 &",
+      "fg"
+    ]
+  },
+  {
+    "id": 1009,
+    "name": "Stop a job and resume it in the background",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "cat",
+      "kill -STOP %1",
+      "bg %1",
+      "jobs"
+    ]
+  },
+  {
+    "id": 1010,
+    "name": "Handle invalid job ID in bg",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "bg %9999"
+    ]
+  },
+  {
+    "id": 1011,
+    "name": "Terminate a background job with kill",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "sleep 1 &",
+      "kill %1",
+      "jobs"
+    ]
+  },
+  {
+    "id": 1012,
+    "name": "Handle job table overflow",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "for i in {1..100}; do sleep 1 &; done",
+      "jobs"
+    ]
+  }
+]

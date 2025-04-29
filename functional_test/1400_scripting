@@ -1,0 +1,233 @@
+[
+  {
+    "id": 1400,
+    "name": "Simple if statement",
+    "setup": [],
+    "test": [
+      "if [ 1 -eq 1 ]; then echo 'Condition met'; fi"
+    ]
+  },
+  {
+    "id": 1401,
+    "name": "If-else statement",
+    "setup": [],
+    "test": [
+      "if [ 1 -eq 0 ]; then echo 'Condition met'; else echo 'Condition not met'; fi"
+    ]
+  },
+  {
+    "id": 1402,
+    "name": "If-elif-else statement",
+    "setup": [],
+    "test": [
+      "if [ 1 -eq 0 ]; then echo 'First condition'; elif [ 1 -eq 1 ]; then echo 'Second condition'; else echo 'No condition'; fi"
+    ]
+  },
+  {
+    "id": 1403,
+    "name": "Case statement with multiple patterns",
+    "setup": [],
+    "test": [
+      "setvar=apple; case $var in apple|banana) echo 'Fruit';; *) echo 'Unknown';; esac"
+    ]
+  },
+  {
+    "id": 1404,
+    "name": "Case statement with default case",
+    "setup": [],
+    "test": [
+      "set var=unknown; case $var in apple|banana) echo 'Fruit';; *) echo 'Unknown';; esac"
+    ]
+  },
+  {
+    "id": 1405,
+    "name": "Error handling for invalid if syntax",
+    "setup": [],
+    "test": [
+      "if [ 1 -eq 1 ]; echo 'Invalid syntax'; fi"
+    ]
+  },
+
+  {
+    "id": 1406,
+    "name": "While loop",
+    "setup": [],
+    "test": [
+      "count=0; while [ $count -lt 5 ]; do echo $count; count=$((count + 1)); done"
+    ]
+  },
+  {
+    "id": 1407,
+    "name": "Foreach loop over files",
+    "setup": ["touch file1 file2"],
+    "teardown": ["rm -f file1 file2"],
+    "test": [
+      "foreach file in file*; do echo $file; done"
+    ]
+  },
+  {
+    "id": 1408,
+    "name": "Repeat loop",
+    "setup": [],
+    "test": [
+      "repeat 3 echo 'Hello'"
+    ]
+  },
+  {
+    "id": 1409,
+    "name": "If statement with command exit status",
+    "setup": [],
+    "test": [
+      "if ls nonexistent_file; then echo 'Exists'; else echo 'Does not exist'; fi"
+    ]
+  },
+  {
+    "id": 1410,
+    "name": "Where command usage",
+    "setup": [],
+    "test": [
+      "where ls"
+    ]
+  },
+  {
+    "id": 1411,
+    "name": "Which command usage",
+    "setup": [],
+    "test": [
+      "which ls"
+    ]
+  },
+  {
+    "id": 1412,
+    "name": "Error handling for invalid case syntax",
+    "setup": [],
+    "test": [
+      "case $var in apple) echo 'Fruit'; esac"
+    ]
+  },
+  {
+    "id": 1413,
+    "name": "Nested if statements",
+    "setup": [],
+    "test": [
+      "if [ 1 -eq 1 ]; then if [ 2 -eq 2 ]; then echo 'Nested if'; fi; fi"
+    ]
+  },
+    {
+        "id": 1414,
+        "name": "Foreach loop over a list of words",
+        "setup": [],
+        "test": [
+        "foreach word (apple banana cherry)",
+        "echo $word",
+        "end"
+        ]
+    },
+    {
+        "id": 1415,
+        "name": "Foreach loop over a range of numbers",
+        "setup": [],
+        "test": [
+        "foreach num (1 2 3 4 5)",
+        "echo $num",
+        "end"
+        ]
+    },
+    {
+        "id": 1416,
+        "name": "Foreach loop over files in the current directory",
+        "setup": ["touch file1 file2 file3"],
+        "teardown": ["rm -f file1 file2 file3"],
+        "test": [
+        "foreach file (file*)",
+        "echo $file",
+        "end"
+        ]
+    },
+    {
+        "id": 1417,
+        "name": "Foreach loop with a break condition",
+        "setup": [],
+        "test": [
+        "foreach num (1 2 3 4 5)",
+        "if ($num == 3) break",
+        "echo $num",
+        "end"
+        ]
+    },
+    {
+        "id": 1418,
+        "name": "Foreach loop with a continue condition",
+        "setup": [],
+        "test": [
+        "foreach num (1 2 3 4 5)",
+        "if ($num == 3) continue",
+        "echo $num",
+        "end"
+        ]
+    },
+    {
+        "id": 1419,
+        "name": "Foreach loop with nested loops",
+        "setup": [],
+        "test": [
+        "foreach i (1 2)",
+        "foreach j (a b)",
+        "echo $i$j",
+        "end",
+        "end"
+        ]
+    },
+    {
+        "id": 1420,
+        "name": "Foreach loop with command substitution",
+        "setup": ["touch file1 file2"],
+        "teardown": ["rm -f file1 file2"],
+        "test": [
+        "foreach file (`ls`)",
+        "echo $file",
+        "end"
+        ]
+    },
+    {
+        "id": 1421,
+        "name": "Foreach loop with an empty list",
+        "setup": [],
+        "test": [
+        "foreach item ()",
+        "echo $item",
+        "end"
+        ]
+    },
+    {
+        "id": 1422,
+        "name": "Foreach loop with special characters in list",
+        "setup": [],
+        "test": [
+        "foreach char ('@' '#' '$')",
+        "echo $char",
+        "end"
+        ]
+    },
+    {
+        "id": 1423,
+        "name": "Foreach loop with a variable list",
+        "setup": [],
+        "test": [
+        "set items = (one two three)",
+        "foreach item ($items)",
+        "echo $item",
+        "end"
+        ]
+    },
+    {
+        "id": 1424,
+        "name": "Foreach loop with a range generated by seq",
+        "setup": [],
+        "test": [
+        "foreach num (`seq 1 5`)",
+        "echo $num",
+        "end"
+        ]
+    }
+]

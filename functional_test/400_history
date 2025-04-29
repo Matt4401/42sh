@@ -1,0 +1,142 @@
+[
+  {
+    "id": 400,
+    "name": "Display history",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"first command\"",
+      "echo \"second command\"",
+      "history"
+    ]
+  },
+  {
+    "id": 401,
+    "name": "Re-execute last command with !!",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"last command\"",
+      "!!"
+    ]
+  },
+  {
+    "id": 402,
+    "name": "Re-execute specific command with !n",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"command1\"",
+      "echo \"command2\"",
+      "!1"
+    ]
+  },
+  {
+    "id": 403,
+    "name": "Re-execute command starting with string",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"hello world\"",
+      "echo \"hello again\"",
+      "!hello"
+    ]
+  },
+  {
+    "id": 404,
+    "name": "Handle invalid history reference",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"valid command\"",
+      "!9999"
+    ]
+  },
+  {
+    "id": 405,
+    "name": "Handle empty history",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": ["history"]
+  },
+  {
+    "id": 406,
+    "name": "Prevent expansion inside quotes",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"!!\"",
+      "echo \"!1\""
+    ]
+  },
+  {
+    "id": 407,
+    "name": "Prevent expansion when escaped",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \\!!",
+      "echo \\!1"
+    ]
+  },
+  {
+    "id": 408,
+    "name": "Re-execute command with special characters",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"command with special chars: @#$%\"",
+      "!command"
+    ]
+  },
+  {
+    "id": 409,
+    "name": "Handle history command with no arguments",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"test command\"",
+      "history"
+    ]
+  },
+  {
+    "id": 410,
+    "name": "Handle history command with invalid arguments",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "history invalid_argument"
+    ]
+  },
+  {
+    "id": 411,
+    "name": "Re-execute command with partial match",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo \"partial match test\"",
+      "echo \"another test\"",
+      "!partial"
+    ]
+  },
+  {
+    "id": 412,
+    "name": "Prevent history expansion in comments",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "# !! should not expand",
+      "# !1 should not expand"
+    ]
+  },
+  {
+    "id": 413,
+    "name": "Handle history overflow (max size)",
+    "setup": [
+      "export TERM=xterm ; PATH='/bin:/usr/bin'",
+      "for i in {1..1000}; do echo \"command $i\"; done"
+    ],
+    "test": [
+      "history"
+    ]
+  },
+  {
+    "id": 414,
+    "name": "Re-execute last command after history clear",
+    "setup": [
+      "export TERM=xterm ; PATH='/bin:/usr/bin'",
+      "echo 'command before clear'",
+      "history -c"
+    ],
+    "test": [
+      "!!"
+    ]
+  }
+]

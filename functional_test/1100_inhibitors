@@ -1,0 +1,203 @@
+[
+  {
+    "id": 1100,
+    "name": "Preserve literal strings with single quotes",
+    "setup": [],
+    "test": [
+      "echo 'This is a literal string'"
+    ]
+  },
+  {
+    "id": 1101,
+    "name": "Allow variable expansion inside double quotes",
+    "setup": ["export VAR='expanded'"],
+    "test": [
+      "echo \"This is $VAR\""
+    ]
+  },
+  {
+    "id": 1102,
+    "name": "Preserve literal dollar sign with single quotes",
+    "setup": [],
+    "test": [
+      "echo '$VAR'"
+    ]
+  },
+  {
+    "id": 1103,
+    "name": "Escape special characters with backslash",
+    "setup": [],
+    "test": [
+      "echo \\$VAR"
+    ]
+  },
+  {
+    "id": 1104,
+    "name": "Escape single quote inside double quotes",
+    "setup": [],
+    "test": [
+      "echo \"This is a \\\"quoted\\\" string\""
+    ]
+  },
+  {
+    "id": 1105,
+    "name": "Handle unclosed single quotes gracefully",
+    "setup": [],
+    "test": [
+      "echo 'This is unclosed"
+    ]
+  },
+  {
+    "id": 1106,
+    "name": "Handle unclosed double quotes gracefully",
+    "setup": [],
+    "test": [
+      "echo \"This is unclosed"
+    ]
+  },
+  {
+    "id": 1107,
+    "name": "Escape backslash itself",
+    "setup": [],
+    "test": [
+      "echo \\\\"
+    ]
+  },
+  {
+    "id": 1108,
+    "name": "Preserve spaces inside single quotes",
+    "setup": [],
+    "test": [
+      "echo 'This is a test with spaces'"
+    ]
+  },
+  {
+    "id": 1109,
+    "name": "Preserve spaces inside double quotes",
+    "setup": [],
+    "test": [
+      "echo \"This is a test with spaces\""
+    ]
+  },
+  {
+    "id": 1110,
+    "name": "Handle mixed quotes",
+    "setup": ["export VAR='mixed'"],
+    "test": [
+      "echo \"This is 'a' $VAR test\""
+    ]
+  },
+  {
+    "id": 1111,
+    "name": "Escape double quotes inside single quotes",
+    "setup": [],
+    "test": [
+      "echo 'This is a \"quoted\" string'"
+    ]
+  },
+  {
+    "id": 1112,
+    "name": "Escape single quotes inside single quotes using backslash",
+    "setup": [],
+    "test": [
+      "echo 'This is a \\'quoted\\' string'"
+    ]
+  },
+  {
+    "id": 1113,
+    "name": "Handle invalid escape sequences",
+    "setup": [],
+    "test": [
+      "echo \\q"
+    ]
+  },
+  {
+    "id": 1114,
+    "name": "Handle empty single quotes",
+    "setup": [],
+    "test": [
+      "echo ''"
+    ]
+  },
+  {
+    "id": 1115,
+    "name": "Handle empty double quotes",
+    "setup": [],
+    "test": [
+      "echo \"\""
+    ]
+  },
+  {
+    "id": 1116,
+    "name": "Escape newline with backslash",
+    "setup": [],
+    "test": [
+      "echo This is a backslash\\",
+      "newline"
+    ]
+  },
+  {
+    "id": 1117,
+    "name": "Escape special characters inside double quotes",
+    "setup": [],
+    "test": [
+      "echo \"This is a \\$special \\\"test\\\"\""
+    ]
+  },
+  {
+    "id": 1118,
+    "name": "Escape special characters inside single quotes",
+    "setup": [],
+    "test": [
+      "echo 'This is a \\$special \\\"test\\\"'"
+    ]
+  },
+  {
+    "id": 1119,
+    "name": "Handle nested quotes",
+    "setup": [],
+    "test": [
+      "echo \"This is 'nested' quotes\""
+    ]
+  },
+  {
+    "id": 1120,
+    "name": "Handle multiple escape sequences",
+    "setup": [],
+    "test": [
+      "echo \\$VAR \\\"test\\\""
+    ]
+  },
+  {
+    "id": 1121,
+    "name": "Handle escaped spaces",
+    "setup": [],
+    "test": [
+      "echo This\\ is\\ a\\ test"
+    ]
+  },
+  {
+    "id": 1122,
+    "name": "Handle escaped tabs",
+    "setup": [],
+    "test": [
+      "echo This\\\tis\\\ta\\\ttest"
+    ]
+  },
+  {
+    "id": 1123,
+    "name": "Handle escaped backticks",
+    "setup": [],
+    "test": [
+      "echo \\`This is a test\\`"
+    ]
+  },
+  {
+    "id": 1124,
+    "name": "Handle escaped parentheses",
+    "setup": [],
+    "test": [
+      "echo \\(This is a test\\)"
+    ]
+  }
+]

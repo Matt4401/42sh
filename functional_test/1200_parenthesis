@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1200,
+    "name": "Execute a simple command in a subshell",
+    "setup": [],
+    "test": [
+      "(echo 'Hello from subshell')"
+    ]
+  },
+  {
+    "id": 1201,
+    "name": "Change directory inside a subshell without affecting parent shell",
+    "setup": ["mkdir -p /tmp/test_dir"],
+    "teardown": ["rmdir /tmp/test_dir"],
+    "test": [
+      "(cd /tmp/test_dir && pwd)",
+      "pwd"
+    ]
+  },
+  {
+    "id": 1202,
+    "name": "Set a variable in a subshell without affecting parent shell",
+    "setup": [],
+    "test": [
+      "(VAR='subshell' && echo $VAR)",
+      "echo $VAR"
+    ]
+  },
+  {
+    "id": 1203,
+    "name": "Handle nested subshells",
+    "setup": [],
+    "test": [
+      "(echo $(pwd))"
+    ]
+  },
+  {
+    "id": 1204,
+    "name": "Redirect output of a subshell to a file",
+    "setup": [],
+    "teardown": ["rm -f output.txt"],
+    "test": [
+      "(echo 'Subshell output') > output.txt",
+      "cat output.txt"
+    ]
+  },
+  {
+    "id": 1205,
+    "name": "Pipe output of a subshell to another command",
+    "setup": [],
+    "test": [
+      "(echo 'Subshell output') | grep 'Subshell'"
+    ]
+  },
+  {
+    "id": 1206,
+    "name": "Handle multiple commands in a subshell",
+    "setup": [],
+    "test": [
+      "(echo 'First command'; echo 'Second command')"
+    ]
+  },
+  {
+    "id": 1207,
+    "name": "Handle unbalanced parentheses",
+    "setup": [],
+    "test": [
+      "(echo 'Unbalanced'"
+    ]
+  },
+  {
+    "id": 1208,
+    "name": "Handle empty parentheses",
+    "setup": [],
+    "test": [
+      "()"
+    ]
+  },
+  {
+    "id": 1209,
+    "name": "Execute a command with redirection inside a subshell",
+    "setup": [],
+    "teardown": ["rm -f subshell_output.txt"],
+    "test": [
+      "(ls > subshell_output.txt)",
+      "cat subshell_output.txt"
+    ]
+  },
+  {
+    "id": 1210,
+    "name": "Execute a pipeline inside a subshell",
+    "setup": [],
+    "test": [
+      "(echo 'line1\nline2' | grep 'line1')"
+    ]
+  },
+  {
+    "id": 1211,
+    "name": "Preserve parent shell environment after subshell execution",
+    "setup": ["export VAR='parent'"],
+    "test": [
+      "(export VAR='subshell')",
+      "echo $VAR"
+    ]
+  },
+  {
+    "id": 1212,
+    "name": "Handle subshell with no commands",
+    "setup": [],
+    "test": [
+      "( )"
+    ]
+  },
+  {
+    "id": 1213,
+    "name": "Execute a command with background process in a subshell",
+    "setup": [],
+    "test": [
+      "(sleep 1 & echo 'Background process')"
+    ]
+  },
+  {
+    "id": 1214,
+    "name": "Handle nested subshells with redirection",
+    "setup": [],
+    "teardown": ["rm -f nested_output.txt"],
+    "test": [
+      "(echo $(echo 'Nested subshell')) > nested_output.txt",
+      "cat nested_output.txt"
+    ]
+  }
+]

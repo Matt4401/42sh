@@ -1,0 +1,141 @@
+[
+  {
+    "id": 0,
+    "name": "Display all aliases when none are defined",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Define a simple alias",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias ll='ls -l'",
+      "alias"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Use a defined alias",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias ll='ls -l'",
+      "ll"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Remove an alias with unalias",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias ll='ls -l'",
+      "unalias ll",
+      "alias"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Handle undefined alias",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "unalias undefined_alias"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Alias chaining",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias l='ll'",
+      "alias ll='ls -l'",
+      "l"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Prevent infinite alias loop",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias loop='loop'",
+      "loop"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Alias with quotes in definition",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias greet='echo \"Hello, World!\"'",
+      "greet"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Alias built-in command aliasing",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias alias='echo \"Alias command overridden\"'",
+      "alias"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Alias removal of built-in alias",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias alias='echo \"Alias command overridden\"'",
+      "unalias alias",
+      "alias"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Alias with multiple commands",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias multi='echo first; echo second'",
+      "multi"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Alias with special characters",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias special='echo \"@#$%^&*()\"'",
+      "special"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Alias with spaces in definition",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias spaced='echo \"This is a test\"'",
+      "spaced"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Alias overwriting",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias test='echo first'",
+      "alias test='echo second'",
+      "test"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Alias with unalias and redefinition",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias test='echo first'",
+      "unalias test",
+      "alias test='echo second'",
+      "test"
+    ]
+  }
+]

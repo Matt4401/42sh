@@ -1,0 +1,256 @@
+[
+  {
+    "id": 900,
+    "name": "Match all files in the current directory",
+    "setup": ["touch file1 file2 file3"],
+    "teardown": ["rm -f file1 file2 file3"],
+    "test": [
+      "echo *"
+    ]
+  },
+  {
+    "id": 901,
+    "name": "Match files with a specific extension",
+    "setup": ["touch file1.txt file2.txt file3.c"],
+    "teardown": ["rm -f file1.txt file2.txt file3.c"],
+    "test": [
+      "echo *.txt"
+    ]
+  },
+  {
+    "id": 902,
+    "name": "Match files starting with a specific prefix",
+    "setup": ["touch test1 test2 example"],
+    "teardown": ["rm -f test1 test2 example"],
+    "test": [
+      "echo test*"
+    ]
+  },
+  {
+    "id": 903,
+    "name": "Match files ending with a specific suffix",
+    "setup": ["touch file1.c file2.c file3.h"],
+    "teardown": ["rm -f file1.c file2.c file3.h"],
+    "test": [
+      "echo *.c"
+    ]
+  },
+  {
+    "id": 904,
+    "name": "Match files with a single character wildcard",
+    "setup": ["touch file1 file2 fileA"],
+    "teardown": ["rm -f file1 file2 fileA"],
+    "test": [
+      "echo file?"
+    ]
+  },
+  {
+    "id": 905,
+    "name": "Match files with a range of characters",
+    "setup": ["touch file1 file2 fileA fileB"],
+    "teardown": ["rm -f file1 file2 fileA fileB"],
+    "test": [
+      "echo file[1-2]"
+    ]
+  },
+  {
+    "id": 906,
+    "name": "Match files with a negated range of characters",
+    "setup": ["touch file1 file2 fileA fileB"],
+    "teardown": ["rm -f file1 file2 fileA fileB"],
+    "test": [
+      "echo file[!1-2]"
+    ]
+  },
+  {
+    "id": 907,
+    "name": "Match files with multiple patterns",
+    "setup": ["touch file1 file2 fileA fileB"],
+    "teardown": ["rm -f file1 file2 fileA fileB"],
+    "test": [
+      "echo file{1,A}"
+    ]
+  },
+  {
+    "id": 908,
+    "name": "Match hidden files",
+    "setup": ["touch .hidden1 .hidden2 visible"],
+    "teardown": ["rm -f .hidden1 .hidden2 visible"],
+    "test": [
+      "echo .*"
+    ]
+  },
+  {
+    "id": 909,
+    "name": "Match files recursively",
+    "setup": [
+      "mkdir -p dir1/dir2",
+      "touch dir1/file1 dir1/dir2/file2"
+    ],
+    "teardown": ["rm -rf dir1"],
+    "test": [
+      "echo dir1/**/*"
+    ]
+  },
+  {
+    "id": 910,
+    "name": "Handle no matches gracefully",
+    "setup": ["rm -f nonexistent"],
+    "test": [
+      "echo nonexistent*"
+    ]
+  },
+  {
+    "id": 911,
+    "name": "Match files with escaped wildcard",
+    "setup": ["touch file*"],
+    "teardown": ["rm -f file*"],
+    "test": [
+      "echo file\\*"
+    ]
+  },
+  {
+    "id": 912,
+    "name": "Match files with a question mark in the name",
+    "setup": ["touch file?"],
+    "teardown": ["rm -f file?"],
+    "test": [
+      "echo file\\?"
+    ]
+  },
+  {
+    "id": 913,
+    "name": "Match files with brackets in the name",
+    "setup": ["touch file[1]"],
+    "teardown": ["rm -f file[1]"],
+    "test": [
+      "echo file\\[1\\]"
+    ]
+  },
+  {
+    "id": 914,
+    "name": "Match files with curly braces in the name",
+    "setup": ["touch file{1}"],
+    "teardown": ["rm -f file{1}"],
+    "test": [
+      "echo file\\{1\\}"
+    ]
+  },
+  {
+    "id": 915,
+    "name": "Match files with spaces in the name",
+    "setup": ["touch 'file with spaces'"],
+    "teardown": ["rm -f 'file with spaces'"],
+    "test": [
+      "echo file\\ with\\ spaces"
+    ]
+  },
+  {
+    "id": 916,
+    "name": "Match files with special characters",
+    "setup": ["touch file@#$%"],
+    "teardown": ["rm -f file@#$%"],
+    "test": [
+      "echo file@#$%"
+    ]
+  },
+  {
+    "id": 917,
+    "name": "Match files with a mix of patterns",
+    "setup": ["touch file1 file2 fileA fileB"],
+    "teardown": ["rm -f file1 file2 fileA fileB"],
+    "test": [
+      "echo file[1-2]*"
+    ]
+  },
+  {
+    "id": 918,
+    "name": "Match files with a directory prefix",
+    "setup": [
+      "mkdir dir",
+      "touch dir/file1 dir/file2"
+    ],
+    "teardown": ["rm -rf dir"],
+    "test": [
+      "echo dir/*"
+    ]
+  },
+  {
+    "id": 919,
+    "name": "Match files with a specific depth",
+    "setup": [
+      "mkdir -p dir1/dir2",
+      "touch dir1/file1 dir1/dir2/file2"
+    ],
+    "teardown": ["rm -rf dir1"],
+    "test": [
+      "echo dir1/*"
+    ]
+  },
+  {
+    "id": 920,
+    "name": "Match files with a combination of wildcards",
+    "setup": ["touch file1.txt file2.c file3.h"],
+    "teardown": ["rm -f file1.txt file2.c file3.h"],
+    "test": [
+      "echo file*.{txt,c}"
+    ]
+  },
+  {
+    "id": 921,
+    "name": "Match files with a trailing slash",
+    "setup": [
+      "mkdir dir",
+      "touch dir/file1"
+    ],
+    "teardown": ["rm -rf dir"],
+    "test": [
+      "echo dir/"
+    ]
+  },
+  {
+    "id": 922,
+    "name": "Match files with a single character wildcard in the middle",
+    "setup": ["touch file1 file2 fileA"],
+    "teardown": ["rm -f file1 file2 fileA"],
+    "test": [
+      "echo fil?1"
+    ]
+  },
+  {
+    "id": 923,
+    "name": "Match files with multiple single character wildcards",
+    "setup": ["touch file12 file34 file56"],
+    "teardown": ["rm -f file12 file34 file56"],
+    "test": [
+      "echo file??"
+    ]
+  },
+  {
+    "id": 924,
+    "name": "Match files with a single character wildcard at the end",
+    "setup": ["touch file1 file2 fileA"],
+    "teardown": ["rm -f file1 file2 fileA"],
+    "test": [
+      "echo file?"
+    ]
+  },
+  {
+    "id": 925,
+    "name": "Match files with a single character wildcard and a specific suffix",
+    "setup": ["touch file1.txt file2.txt fileA.c"],
+    "teardown": ["rm -f file1.txt file2.txt fileA.c"],
+    "test": [
+      "echo file?.txt"
+    ]
+  },
+  {
+    "id": 926,
+    "name": "Match files with a single character wildcard and a prefix",
+    "setup": ["touch test1 test2 testA"],
+    "teardown": ["rm -f test1 test2 testA"],
+    "test": [
+      "echo test?"
+    ]
+  }
+]

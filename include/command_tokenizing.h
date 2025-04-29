@@ -17,25 +17,42 @@ typedef enum {
     SINGLE_QUOTE,
     DOUBLE_QUOTE,
     NONE
-} delimiter_type_t;
+} inhibitor_type_t;
 
 typedef struct {
-    delimiter_type_t type;
-    char *opening;
-    char *closing;
-} delimiter_t;
+    inhibitor_type_t inhibitor_type;
+    int opening_idx;
+    int closing_idx;
+} inhibitor_interval_t;
 
 typedef struct {
     char *token;
-    delimiter_type_t delimiter;
+    inhibitor_interval_t *inhibitor_intervals;
+    int nb_intervals;
 } command_token_t;
 
-extern const delimiter_t delimiters[];
+typedef struct command_token_node {
+    command_token_t *command_token;
+    struct command_token_node *next;
+} command_token_node_t;
+
+
+typedef struct {
+    inhibitor_type_t type;
+    char *opening_str;
+    char *closing_str;
+    int len;
+} inhibitor_t;
+
+    #define NB_INHIBITORS 2
+
+    #define SINGLE_QUOTE_LEN 1
+    #define DOUBLE_QUOTE_LEN 1
+
+extern const inhibitor_t inhibitors[];
 
 int get_command_len(command_token_t **command);
 int count_command_tokens(const char *command);
-command_token_t **get_tokenized_command(const char *command,
-    const shell_context_t *shell_context);
 const operator_t *find_operator_reference(const char *str);
 const special_expr_t *find_special_expression_reference(const char *token);
 bool substitute_special_expression(char **og_token,
@@ -44,6 +61,15 @@ bool substitute_special_expression(char **og_token,
 bool translate_command(command_token_t **command,
     const shell_context_t *shell_context);
 char **command_into_string_array(command_token_t **command);
-void free_tokenized_command(command_token_t **command);
+
+const inhibitor_t *find_opening_inhibitor_reference(const char *str);
+int get_next_inhibitor_idx(const char *command, int len);
+void add_token_node(command_token_node_t **tokenized,
+    command_token_t *new_token);
+void free_command_token(command_token_t *command_token);
+void free_tokenized_command(command_token_node_t **command);
+command_token_node_t **get_tokenized_command(const char *command);
+bool add_inhibitor_interval(command_token_t *command_token,
+    inhibitor_type_t inhibitor_type, int opening_idx, int closing_idx);
 
 #endif //COMMAND_TOKENIZING_H

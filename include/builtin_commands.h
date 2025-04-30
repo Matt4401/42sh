@@ -8,7 +8,7 @@
 #ifndef BUILTIN_COMMANDS_H
     #define BUILTIN_COMMANDS_H
 
-    #define NB_BUILTIN_COMMANDS 5
+    #define NB_BUILTIN_COMMANDS 6
 
     #define MAX_PATH_LENGTH 4096
 
@@ -22,12 +22,13 @@ int set_env_var(char **command, int nb_args, environment_t *envp,
     history_t *history);
 int unset_env_var(char **command, int nb_args, environment_t *envp,
     history_t *history);
+int set_function(char **command, int nb_args, environment_t *envp,
+    history_t *history);
 
 typedef struct {
     char *command;
     int (*associated_function)(char **command, int nb_args,
         environment_t *envp, history_t *history);
-    float pipeable;
 } builtin_command_t;
 
 extern const builtin_command_t builtin_commands[];

@@ -17,6 +17,7 @@
     #define NB_DEFAULT_ENV_VAR 12
 
     #include <stdbool.h>
+    #include "locals_variables.h"
 
 typedef struct env_var {
     char *var;
@@ -27,6 +28,7 @@ typedef struct env_var {
 typedef struct {
     int nb_var;
     env_var_t **variables;
+    local_variable_t *local_variables;
 } environment_t;
 
 void add_env_var(environment_t *environment, const char *var,
@@ -42,4 +44,6 @@ env_var_t *get_env_var(const environment_t *env, const char *name);
 environment_t *build_default_env(environment_t *env);
 void get_basic_info(char *hostname, char *cwd,
     const char **user, const char **group);
+void add_or_update_var(environment_t *envp, const char *arg);
+
 #endif //MY_ENV_H

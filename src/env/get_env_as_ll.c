@@ -38,9 +38,11 @@ environment_t *get_env_as_ll(char **envp)
     if (envp == NULL || env == NULL || envp[0] == NULL) {
         if (envp[0] == NULL) {
             env = build_default_env(env);
+            env->local_variables = init_internal_variables(true);
             return env;
         }
         return NULL;
     }
+    env->local_variables = init_internal_variables(false);
     return build_env_from_envp(env, envp);
 }

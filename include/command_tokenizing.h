@@ -1,0 +1,74 @@
+/*
+** EPITECH PROJECT, 2025
+** minishell2
+** File description:
+** my env header
+*/
+
+
+#ifndef COMMAND_TOKENIZING_H
+    #define COMMAND_TOKENIZING_H
+
+    #include "operators.h"
+    #include "shell_context.h"
+    #include "special_expressions.h"
+
+typedef enum {
+    SINGLE_QUOTE,
+    DOUBLE_QUOTE,
+    NONE
+} inhibitor_type_t;
+
+typedef struct {
+    inhibitor_type_t inhibitor_type;
+    int opening_idx;
+    int closing_idx;
+} inhibitor_interval_t;
+
+typedef struct {
+    char *token;
+    inhibitor_interval_t *inhibitor_intervals;
+    int nb_intervals;
+} command_token_t;
+
+typedef struct command_token_node {
+    command_token_t *command_token;
+    struct command_token_node *next;
+} command_token_node_t;
+
+
+typedef struct {
+    inhibitor_type_t type;
+    char *opening_str;
+    char *closing_str;
+    int len;
+} inhibitor_t;
+
+    #define NB_INHIBITORS 2
+
+    #define SINGLE_QUOTE_LEN 1
+    #define DOUBLE_QUOTE_LEN 1
+
+extern const inhibitor_t inhibitors[];
+
+int get_command_len(command_token_node_t **command);
+const operator_t *find_operator_reference(const char *str);
+const special_expr_t *find_special_expression_reference(const char *token);
+bool substitute_special_expression(char **og_token,
+    const special_expr_t *special_expression,
+    const shell_context_t *shell_context);
+bool translate_command(command_token_t **command,
+    const shell_context_t *shell_context);
+char **command_into_string_array(command_token_node_t **command);
+
+const inhibitor_t *find_opening_inhibitor_reference(const char *str);
+void add_token_node(command_token_node_t **tokenized,
+    command_token_t *new_token);
+void free_command_token(command_token_t *command_token);
+void free_tokenized_command(command_token_node_t **command);
+command_token_node_t **get_tokenized_command(const char *command);
+bool add_inhibitor_interval(command_token_t *command_token,
+    inhibitor_type_t inhibitor_type, int opening_idx, int closing_idx);
+command_token_t *get_command_n_token(command_token_node_t **command, int n);
+
+#endif //COMMAND_TOKENIZING_H

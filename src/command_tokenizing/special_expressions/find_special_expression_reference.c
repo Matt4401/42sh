@@ -6,7 +6,6 @@
 */
 
 
-#include <stddef.h>
 #include <string.h>
 
 #include "special_expressions.h"

@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "command_formatting.h"
+#include "command_tokenizing.h"
 #include "execution_tree.h"
 #include "my.h"
 
@@ -76,7 +76,8 @@ static bool check_for_invalid_operator_relations(exec_tree_t *tree_node)
     return true;
 }
 
-static bool create_new_node(exec_tree_t **new_node, char **command)
+static bool create_new_node(exec_tree_t **new_node,
+    command_token_node_t **command)
 {
     *new_node = malloc(sizeof(exec_tree_t));
     if (*new_node == NULL)
@@ -87,7 +88,7 @@ static bool create_new_node(exec_tree_t **new_node, char **command)
     return true;
 }
 
-bool fill_execution_tree(exec_tree_t *tree, char **command)
+bool fill_execution_tree(exec_tree_t *tree, command_token_node_t **command)
 {
     const int operator_idx = get_highest_priority_operator_index(command);
     string_array_split_t *command_split;
@@ -95,36 +96,33 @@ bool fill_execution_tree(exec_tree_t *tree, char **command)
     tree->command = command;
     if (operator_idx == -1)
         return true;
-    tree->operator = find_operator_reference(command[operator_idx]);
-    command_split = split_string_array(command, operator_idx);
-    if (command_split->left != NULL &&
+    tree->operator = find_operator_reference(
+        get_command_n_token(command, operator_idx)->token);
+    command_split = split_command(command, operator_idx);
+    if (*command_split->left != NULL &&
         !create_new_node(&tree->left_child, command_split->left))
         return false;
-    if (command_split->right != NULL &&
+    if (*command_split->right != NULL &&
         !create_new_node(&tree->right_child, command_split->right))
         return false;
     free(command_split);
     return check_for_invalid_operator_relations(tree);
 }
 
-exec_tree_t *build_execution_tree(const char *command,
+exec_tree_t *build_execution_tree(command_token_node_t **tokenized_command,
     const shell_context_t *shell_context)
 {
-    char **formatted_command;
     exec_tree_t *tree;
 
-    if (command == NULL || shell_context == NULL)
-        return NULL;
-    formatted_command = get_formatted_command(command, shell_context);
-    if (formatted_command == NULL)
+    if (tokenized_command == NULL || shell_context == NULL)
         return NULL;
     tree = malloc(sizeof(exec_tree_t));
-    init_node(tree);
     if (tree == NULL) {
-        free_double_ptr((void **) formatted_command);
+        free_tokenized_command(tokenized_command);
         return NULL;
     }
-    if (!fill_execution_tree(tree, formatted_command))
+    init_node(tree);
+    if (!fill_execution_tree(tree, tokenized_command))
         return NULL;
     return tree;
 }

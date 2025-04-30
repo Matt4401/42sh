@@ -5,7 +5,6 @@
 ** get home directory
 */
 
-#include <stddef.h>
 #include <string.h>
 
 #include "shell_context.h"

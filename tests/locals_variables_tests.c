@@ -119,7 +119,7 @@ Test(insert_var_sorted, alphabetical_order)
 
 Test(add_or_update_var, add_and_update)
 {
-    environment_t env;
+    environment_t env = {0};
     add_or_update_var(&env, "KEY=first");
     cr_assert_str_eq(env.local_variables->name, "KEY");
     cr_assert_str_eq(env.local_variables->value, "first");
@@ -134,7 +134,7 @@ Test(add_or_update_var, add_and_update)
 
 Test(set_function, set_and_print)
 {
-    environment_t env;
+    environment_t env = {0};
     char *args[] = { "set", "FOO=bar", "HELLO=world" };
     int result = set_function(args, 3, &env, NULL);
 

@@ -7,12 +7,14 @@
 
 #include "command_tokenizing.h"
 
-int get_command_len(command_token_t **command)
+int get_command_len(command_token_node_t **command)
 {
+    const command_token_node_t *current = *command;
     int len = 0;
 
-    while (command[len] != NULL) {
+    while (current != NULL) {
         len++;
+        current = current->next;
     }
     return len;
 }

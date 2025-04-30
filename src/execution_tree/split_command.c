@@ -10,45 +10,38 @@
 
 #include "execution_tree.h"
 
-static void allocate_splits(string_array_split_t *split, const int array_len,
-    const int split_idx)
+static bool allocate_splits(string_array_split_t *split)
 {
-    if (split_idx == 0) {
-        split->left = NULL;
-    } else {
-        split->left = malloc(sizeof(command_token_t *) * (split_idx + 1));
-        split->left[split_idx] = NULL;
+    split->left = malloc(sizeof(command_token_node_t *));
+    if (split->left == NULL)
+        return false;
+    split->right = malloc(sizeof(command_token_node_t *));
+    if (split->right == NULL) {
+        free(split->left);
+        return false;
     }
-    if (split_idx >= array_len - 1) {
-        split->right = NULL;
-    } else {
-        split->right = malloc(sizeof(command_token_t *) *
-            (array_len - split_idx));
-        split->right[array_len - split_idx - 1] = NULL;
-    }
+    *split->left = NULL;
+    *split->right = NULL;
+    return true;
 }
 
-string_array_split_t *split_command(command_token_t **command,
+string_array_split_t *split_command(command_token_node_t **command,
     const int split_idx)
 {
-    const int array_len = get_command_len(command);
     string_array_split_t *split = malloc(sizeof(string_array_split_t));
-    int right_idx = 0;
-    int left_idx = 0;
+    int idx = 0;
+    command_token_node_t *current;
 
-    if (split == NULL)
+    if (split == NULL || !allocate_splits(split))
         return NULL;
-    allocate_splits(split, array_len, split_idx);
-    for (int i = 0; command[i] != NULL; i++) {
-        if (i == split_idx)
-            continue;
-        if (i < split_idx) {
-            split->left[left_idx] = command[i];
-            left_idx++;
-        } else {
-            split->right[right_idx] = command[i];
-            right_idx++;
-        }
+    current = *command;
+    while (current != NULL) {
+        if (idx < split_idx)
+            add_token_node(split->left, current->command_token);
+        if (idx > split_idx)
+            add_token_node(split->right, current->command_token);
+        idx++;
+        current = current->next;
     }
     return split;
 }

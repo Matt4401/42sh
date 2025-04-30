@@ -34,8 +34,8 @@ int handle_single_right_redirection(const exec_tree_t *left_child,
     pid_t pid;
     int status;
 
-    output_fd = open(right_child->command[0]->token, O_CREAT | O_WRONLY |
-        O_TRUNC, 0644);
+    output_fd = open((*right_child->command)->command_token->token,
+        O_CREAT | O_WRONLY | O_TRUNC, 0644);
     if (output_fd == -1)
         return EXIT_FAILURE;
     pid = execute_output_redirected_command(

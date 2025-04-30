@@ -47,8 +47,8 @@ static int execute_builtin_in_parent(char **command,
 int handle_default_execution(const exec_tree_t *tree,
     const shell_context_t *shell_context)
 {
-    command_info_t *command_info =
-        get_command_info(tree->command[0]->token, shell_context->env);
+    command_info_t *command_info = get_command_info(
+        (*tree->command)->command_token->token, shell_context->env);
     int ret_val;
     char **formatted_command;
 

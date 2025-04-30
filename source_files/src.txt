@@ -10,6 +10,7 @@ command_tokenizing/find_opening_inhibitor_reference.c
 command_tokenizing/find_operator_reference.c
 command_tokenizing/free_tokenized_command.c
 command_tokenizing/get_command_len.c
+command_tokenizing/get_command_n_token.c
 command_tokenizing/get_next_inhibitor_idx.c
 command_tokenizing/get_tokenized_command.c
 command_tokenizing/special_expressions/find_special_expression_reference.c

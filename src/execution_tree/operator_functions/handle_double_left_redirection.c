@@ -45,7 +45,7 @@ int handle_double_left_redirection(const exec_tree_t *left_child,
 
     if (pipe(fds) == -1)
         return EXIT_FAILURE;
-    handle_heredoc(fds, right_child->command[0]->token);
+    handle_heredoc(fds, (*right_child->command)->command_token->token);
     close(fds[1]);
     pid = execute_input_redirected_command(left_child, shell_context, fds[0]);
     close(fds[0]);

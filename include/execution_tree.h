@@ -18,15 +18,15 @@
     #include "shell_context.h"
 
 typedef struct exec_tree_s {
-    command_token_t **command;
+    command_token_node_t **command;
     const operator_t *operator;
     struct exec_tree_s *left_child;
     struct exec_tree_s *right_child;
 } exec_tree_t;
 
 typedef struct {
-    command_token_t **left;
-    command_token_t **right;
+    command_token_node_t **left;
+    command_token_node_t **right;
 } string_array_split_t;
 
 typedef enum {
@@ -39,14 +39,15 @@ typedef struct {
     char *binary_path;
 } command_info_t;
 
-bool fill_execution_tree(exec_tree_t *tree, command_token_t **command);
-exec_tree_t *build_execution_tree(command_token_t **tokenized_command,
+bool fill_execution_tree(exec_tree_t *tree, command_token_node_t **command);
+exec_tree_t *build_execution_tree(command_token_node_t **tokenized_command,
     const shell_context_t *shell_context);
 int execute_tree(const exec_tree_t *tree,
     const shell_context_t *shell_context);
 void free_execution_tree(exec_tree_t *tree);
-int get_highest_priority_operator_index(command_token_t **command);
-string_array_split_t *split_command(command_token_t **command, int split_idx);
+int get_highest_priority_operator_index(command_token_node_t **command);
+string_array_split_t *split_command(command_token_node_t **command,
+    int split_idx);
 
 
 //EXECUTION

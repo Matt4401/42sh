@@ -11,7 +11,6 @@
     #define HOME_ENV_VAR "HOME"
     #define HOST_NAME_MAX 255
     #define PATH_MAX 4096
-    #define DEFAULT_PATH "/usr/bin:/bin"
     #define UNKNOWN_INFO "unknown"
     #define ROOT_PATH "/"
     #define NB_DEFAULT_ENV_VAR 12

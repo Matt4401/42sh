@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <stdio.h>
 
 #include "env.h"
 #include "execution_tree.h"
@@ -42,15 +43,30 @@ char *parse_path(char *path, const char *command)
     return NULL;
 }
 
+static char *get_var_path(const environment_t *envp)
+{
+    local_variable_t *local_var = envp->local_variables;
+
+    while (local_var != NULL) {
+        if (strncmp(local_var->name, "path", 4) == 0)
+            return local_var->value;
+        local_var = local_var->next;
+    }
+    printf("pas de variable locale path\n");
+    return NULL;
+}
+
 char *get_binary(const char *command, const environment_t *envp)
 {
-    const env_var_t *path_var = get_env_var(envp, PATH_ENV_VAR);
-    char *path_value;
-    char *binary_path;
+    const env_var_t *path_var = NULL;
+    char *path_value = strdup(get_var_path(envp));
+    char *binary_path = NULL;
 
-    if (path_var == NULL)
-        return NULL;
-    path_value = strdup(path_var->value);
+    if (path_value == NULL) {
+        path_var = get_env_var(envp, PATH_ENV_VAR);
+        if (path_var == NULL)
+            path_value = strdup(DEFAULT_PATH);
+    }
     binary_path = parse_path(path_value, command);
     free(path_value);
     return binary_path;

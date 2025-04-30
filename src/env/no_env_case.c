@@ -12,6 +12,7 @@
 #include <stdio.h>
 
 #include "env.h"
+#include "execution_tree.h"
 
 const char *generic_vars[][2] = {
     {"NLSPATH", "/usr/share/locale/%L/LC_MESSAGES/%N."
@@ -53,7 +54,6 @@ environment_t *build_default_env(environment_t *env_s)
     add_env_var(env_s, "USER", user);
     add_env_var(env_s, "GROUP", group);
     add_env_var(env_s, "HOST", hostname);
-    add_env_var(env_s, "PATH", DEFAULT_PATH);
     env_s->nb_var = NB_DEFAULT_ENV_VAR;
     return env_s;
 }

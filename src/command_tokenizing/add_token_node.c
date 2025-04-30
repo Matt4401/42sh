@@ -25,7 +25,7 @@ static command_token_node_t *allocate_new_token(command_token_t *new_token)
     command_token_node_t *new_token_node =
         malloc(sizeof(command_token_node_t));
 
-    if (new_token == NULL)
+    if (new_token_node == NULL)
         return NULL;
     new_token_node->command_token = new_token;
     new_token_node->next = NULL;

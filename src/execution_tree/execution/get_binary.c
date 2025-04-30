@@ -48,11 +48,10 @@ static char *get_var_path(const environment_t *envp)
     local_variable_t *local_var = envp->local_variables;
 
     while (local_var != NULL) {
-        if (strncmp(local_var->name, "path", 4) == 0)
+        if (strncmp(local_var->name, LOCAL_PATH_VAR, 4) == 0)
             return local_var->value;
         local_var = local_var->next;
     }
-    printf("pas de variable locale path\n");
     return NULL;
 }
 

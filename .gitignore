@@ -4,3 +4,4 @@
 /42sh
 /unit_tests
 compile_flags.txt
+*.log

@@ -5,6 +5,7 @@
 ** cursor_move
 */
 
+#include "line_edition.h"
 #include <stdbool.h>
 #include <unistd.h>
 #include <termios.h>
@@ -13,7 +14,7 @@ static void move_cursor_left(int *cursor_pos)
 {
     if (*cursor_pos > 0) {
         (*cursor_pos)--;
-        write(1, "\x1b[D", 3);
+        write(1, MOVE_CURSOR_LEFT, 3);
     }
 }
 
@@ -21,7 +22,23 @@ static void move_cursor_right(int *cursor_pos, int length)
 {
     if (*cursor_pos < length) {
         (*cursor_pos)++;
-        write(1, "\x1b[C", 3);
+        write(1, MOVE_CURSOR_RIGHT, 3);
+    }
+}
+
+void move_cursor_to_start(int *cursor_pos)
+{
+    while (*cursor_pos > 0) {
+        (*cursor_pos)--;
+        write(1, MOVE_CURSOR_LEFT, 3);
+    }
+}
+
+void move_cursor_to_end(int *cursor_pos, int length)
+{
+    while (*cursor_pos < length) {
+        (*cursor_pos)++;
+        write(1, MOVE_CURSOR_RIGHT, 3);
     }
 }
 

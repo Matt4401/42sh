@@ -44,4 +44,6 @@ env_var_t *get_env_var(const environment_t *env, const char *name);
 environment_t *build_default_env(environment_t *env);
 void get_basic_info(char *hostname, char *cwd,
     const char **user, const char **group);
+void add_or_update_var(environment_t *envp, const char *arg);
+
 #endif //MY_ENV_H

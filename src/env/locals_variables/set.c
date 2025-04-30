@@ -12,32 +12,14 @@
 #include "env.h"
 #include "history.h"
 
-static char *extract_name(const char *arg)
-{
-    char *equal = strchr(arg, '=');
-
-    if (!equal)
-        return strdup(arg);
-    return strndup(arg, equal - arg);
-}
-
-static char *extract_value(const char *arg)
-{
-    char *equal = strchr(arg, '=');
-
-    if (!equal)
-        return NULL;
-    return strdup(equal + 1);
-}
-
-static void update_variable(local_variable_t *var, const char *new_value)
+void update_variable(local_variable_t *var, const char *new_value)
 {
     if (var->value)
         free(var->value);
     var->value = new_value ? strdup(new_value) : NULL;
 }
 
-static local_variable_t *find_variable(local_variable_t *head,
+local_variable_t *find_variable(local_variable_t *head,
     const char *name)
 {
     while (head) {
@@ -48,7 +30,7 @@ static local_variable_t *find_variable(local_variable_t *head,
     return NULL;
 }
 
-static void insert_var_sorted(local_variable_t **head,
+void insert_var_sorted(local_variable_t **head,
     local_variable_t *new_var)
 {
     local_variable_t *current = NULL;
@@ -65,7 +47,7 @@ static void insert_var_sorted(local_variable_t **head,
     current->next = new_var;
 }
 
-static void add_or_update_var(environment_t *envp, const char *arg)
+void add_or_update_var(environment_t *envp, const char *arg)
 {
     char *name = extract_name(arg);
     char *value = extract_value(arg);

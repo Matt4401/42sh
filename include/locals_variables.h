@@ -30,5 +30,12 @@ void add_intern_var(local_variable_t **head,
     const char *name, const char *value);
 local_variable_t *create_var(const char *name, const char *value);
 local_variable_t *init_internal_variables(bool is_default_env);
+char *extract_value(const char *arg);
+char *extract_name(const char *arg);
+void update_variable(local_variable_t *var, const char *new_value);
+local_variable_t *find_variable(local_variable_t *head,
+    const char *name);
+void insert_var_sorted(local_variable_t **head,
+    local_variable_t *new_var);
 
 #endif /* !LOCALS_VARIABLES_H_ */

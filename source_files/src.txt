@@ -5,13 +5,11 @@ builtin_commands/unset_env_var.c
 command_tokenizing/add_inhibitor_interval.c
 command_tokenizing/add_token_node.c
 command_tokenizing/command_into_string_array.c
-command_tokenizing/count_command_tokens.c
 command_tokenizing/find_opening_inhibitor_reference.c
 command_tokenizing/find_operator_reference.c
 command_tokenizing/free_tokenized_command.c
 command_tokenizing/get_command_len.c
 command_tokenizing/get_command_n_token.c
-command_tokenizing/get_next_inhibitor_idx.c
 command_tokenizing/get_tokenized_command.c
 command_tokenizing/special_expressions/find_special_expression_reference.c
 command_tokenizing/special_expressions/get_last_history_record.c
@@ -32,8 +30,6 @@ env/get_env_var.c
 env/no_env_case.c
 execution_tree/build_execution_tree.c
 execution_tree/execute_tree.c
-execution_tree/execution/check_for_builtin_commands.c
-execution_tree/execution/execute.c
 execution_tree/execution/execute_command.c
 execution_tree/execution/get_binary.c
 execution_tree/execution/get_builtin_reference.c

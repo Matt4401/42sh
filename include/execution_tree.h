@@ -51,16 +51,11 @@ string_array_split_t *split_command(command_token_node_t **command,
 
 
 //EXECUTION
-int check_for_builtin_commands(char **formatted_command, environment_t *envp,
-    history_t *history);
-int execute(const char *executable_path, char **args, const environment_t
-    *envp);
 char *get_binary(const char *command, const environment_t *envp);
 int handle_execution(const char *command,
     const shell_context_t *shell_context);
 bool is_path(const char *command);
 int get_nb_args(char **command);
-
 command_info_t *get_command_info(const char *command_name,
     const environment_t *env);
 int execute_command(const command_info_t *command_info, char **command,

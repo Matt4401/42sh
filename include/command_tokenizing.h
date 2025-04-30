@@ -52,7 +52,6 @@ typedef struct {
 extern const inhibitor_t inhibitors[];
 
 int get_command_len(command_token_node_t **command);
-int count_command_tokens(const char *command);
 const operator_t *find_operator_reference(const char *str);
 const special_expr_t *find_special_expression_reference(const char *token);
 bool substitute_special_expression(char **og_token,
@@ -63,7 +62,6 @@ bool translate_command(command_token_t **command,
 char **command_into_string_array(command_token_node_t **command);
 
 const inhibitor_t *find_opening_inhibitor_reference(const char *str);
-int get_next_inhibitor_idx(const char *command, int len);
 void add_token_node(command_token_node_t **tokenized,
     command_token_t *new_token);
 void free_command_token(command_token_t *command_token);

@@ -8,7 +8,7 @@
 #ifndef BUILTIN_COMMANDS_H
     #define BUILTIN_COMMANDS_H
 
-    #define NB_BUILTIN_COMMANDS 6
+    #define NB_BUILTIN_COMMANDS 7
 
     #define MAX_PATH_LENGTH 4096
 
@@ -23,6 +23,8 @@ int set_env_var(char **command, int nb_args, environment_t *envp,
 int unset_env_var(char **command, int nb_args, environment_t *envp,
     history_t *history);
 int set_function(char **command, int nb_args, environment_t *envp,
+    history_t *history);
+int unset_function(char **command, int nb_args, environment_t *envp,
     history_t *history);
 
 typedef struct {

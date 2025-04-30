@@ -19,7 +19,8 @@ const builtin_command_t builtin_commands[] = {
     {"setenv", &set_env_var},
     {"unsetenv", &unset_env_var},
     {"history", &print_history},
-    {"set", &set_function}
+    {"set", &set_function},
+    {"unset", &unset_function},
 };
 
 command_info_t *get_command_info(const char *command_name,

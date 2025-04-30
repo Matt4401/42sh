@@ -11,7 +11,7 @@
 
     #define PATH_ENV_VAR "PATH"
     #define LOCAL_PATH_VAR "path"
-    #define DEFAULT_PATH "(/usr/local/bin /usr/bsd /bin /usr/bin .)"
+    #define DEFAULT_PATH "/usr/local/bin:/usr/bsd:/bin:/usr/bin:."
 
     #include <sys/types.h>
 

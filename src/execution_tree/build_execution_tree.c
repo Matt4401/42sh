@@ -99,10 +99,10 @@ bool fill_execution_tree(exec_tree_t *tree, command_token_node_t **command)
     tree->operator = find_operator_reference(
         get_command_n_token(command, operator_idx)->token);
     command_split = split_command(command, operator_idx);
-    if (command_split->left != NULL &&
+    if (*command_split->left != NULL &&
         !create_new_node(&tree->left_child, command_split->left))
         return false;
-    if (command_split->right != NULL &&
+    if (*command_split->right != NULL &&
         !create_new_node(&tree->right_child, command_split->right))
         return false;
     free(command_split);

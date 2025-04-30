@@ -33,4 +33,5 @@ void free_tokenized_command(command_token_node_t **command)
         return;
     first_node = *command;
     free_each_nodes(first_node);
+    free(command);
 }

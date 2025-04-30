@@ -23,6 +23,7 @@ int handle_execution(const char *command, const shell_context_t *shell_context)
     if (execution_tree == NULL)
         return EXIT_FAILURE;
     exit_status = execute_tree(execution_tree, shell_context);
+    free_execution_tree(execution_tree);
     free_tokenized_command(tokenized_command);
     return exit_status;
 }

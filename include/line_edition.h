@@ -13,7 +13,6 @@
     #define CTRL_E '\x05'
     #define CTRL_D '\x04'
     #define CTRL_U '\x15'
-    #define CTRL_T '\x14'
     #define CTRL_W '\x17'
     #define MOVE_CURSOR_LEFT "\x1b[D"
     #define MOVE_CURSOR_RIGHT "\x1b[C"

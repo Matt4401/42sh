@@ -16,7 +16,7 @@ static void handle_glob_error(int glob_status, const char *command)
     }
 }
 
-static void free_result_array(char **result, int i)
+void free_result_array(char **result, int i)
 {
     for (int j = 0; j < i; j++) {
         free(result[j]);
@@ -45,7 +45,8 @@ static char **extract_glob_results(glob_t *globbuf)
     return result;
 }
 
-char **handle_globbings(const char *pattern, const char *command)
+char **handle_globbings(const char *pattern, const char *command,
+    bool show_error)
 {
     glob_t globbuf;
     char **result;
@@ -55,7 +56,8 @@ char **handle_globbings(const char *pattern, const char *command)
         return NULL;
     glob_status = glob(pattern, 0, NULL, &globbuf);
     if (glob_status != 0) {
-        handle_glob_error(glob_status, command);
+        if (show_error)
+            handle_glob_error(glob_status, command);
         return NULL;
     }
     result = extract_glob_results(&globbuf);

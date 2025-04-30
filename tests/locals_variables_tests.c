@@ -197,6 +197,8 @@ Test(unset_function, unset_nonexistent)
     }
 }
 
+#include <criterion/redirect.h>
+
 static void redirect_stderr(void)
 {
     cr_redirect_stderr();
@@ -208,7 +210,7 @@ Test(unset_function, too_few_args, .init = redirect_stderr)
     environment_t env = {0};
     history_t history = {0};
     int result = unset_function(args, 1, &env, &history);
-
+    
     cr_assert_eq(result, EXIT_FAILURE);
     cr_assert_stderr_eq_str("unset: Too few arguments.\n");
 }

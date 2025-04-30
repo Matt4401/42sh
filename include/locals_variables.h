@@ -8,6 +8,8 @@
 #ifndef LOCALS_VARIABLES_H_
     #define LOCALS_VARIABLES_H_
 
+    #define MAX_ID_LENGTH 10
+
     #include "env.h"
 
 typedef struct local_variable {
@@ -17,8 +19,8 @@ typedef struct local_variable {
 } local_variable_t;
 
 typedef struct user_info_s {
-    char uid_buf[20];
-    char gid_buf[20];
+    char uid_buf[MAX_ID_LENGTH];
+    char gid_buf[MAX_ID_LENGTH];
     const char *user;
     const char *group;
     const char *home;

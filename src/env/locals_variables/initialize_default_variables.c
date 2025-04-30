@@ -13,6 +13,7 @@
 #include <string.h>
 
 #include "env.h"
+#include "builtin_commands.h"
 
 static void init_basic_vars(local_variable_t **vars, bool is_default_env)
 {
@@ -31,7 +32,7 @@ static void init_basic_vars(local_variable_t **vars, bool is_default_env)
 
 static void init_path_vars(local_variable_t **vars, bool is_default_env)
 {
-    char cwd[4096] = {0};
+    char cwd[MAX_PATH_LENGTH] = {0};
 
     if (!getcwd(cwd, sizeof(cwd)))
         strcpy(cwd, "/");
@@ -87,22 +88,40 @@ static void init_prompt_vars(local_variable_t **vars, bool is_default_env)
     add_intern_var(vars, "prompt3", "CORRECT>%R (y|n|e|a)? ");
 }
 
-static void init_system_vars(local_variable_t **vars, bool is_default_env,
-    struct passwd *pw_uid)
+static int get_positive_int_length(int num)
+{
+    int length = 0;
+
+    while (num > 0) {
+        num /= 10;
+        length++;
+    }
+    return length + 1;
+}
+
+static void init_shell_vars(local_variable_t **vars)
 {
     char *shell = getenv("SHELL");
     char *shlvl = getenv("SHLVL");
     int lvl = shlvl ? atoi(shlvl) + 1 : 1;
-    char shlvl_buf[20];
+    char *shlvl_buf = malloc(sizeof(char) * get_positive_int_length(lvl));
+
+    add_intern_var(vars, "shell", shell ? shell : "/bin/tcsh");
+    if (shlvl_buf) {
+        snprintf(shlvl_buf, get_positive_int_length(lvl), "%d", lvl);
+        add_intern_var(vars, "shlvl", shlvl_buf);
+    }
+    add_intern_var(vars, "status", "0");
+    add_intern_var(vars, "tcsh", "6.24.10");
+}
+
+static void init_system_vars(local_variable_t **vars, bool is_default_env,
+    struct passwd *pw_uid)
+{
     char *term = getenv("TERM");
     char *tty_path = ttyname(STDIN_FILENO);
     const char *user = pw_uid ? pw_uid->pw_name : "unknown";
 
-    add_intern_var(vars, "shell", shell ? shell : "/bin/tcsh");
-    snprintf(shlvl_buf, sizeof(shlvl_buf), "%d", lvl);
-    add_intern_var(vars, "shlvl", shlvl_buf);
-    add_intern_var(vars, "status", "0");
-    add_intern_var(vars, "tcsh", "6.24.10");
     if (term && !is_default_env)
         add_intern_var(vars, "term", term);
     add_intern_var(vars, "tty", tty_path ? tty_path : "unknown");
@@ -122,6 +141,7 @@ local_variable_t *init_internal_variables(bool is_default_env)
     init_display_vars(&vars);
     init_user_vars(&vars, is_default_env);
     init_prompt_vars(&vars, is_default_env);
+    init_shell_vars(&vars);
     init_system_vars(&vars, is_default_env, pw_uid);
     return vars;
 }

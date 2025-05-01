@@ -8,9 +8,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <criterion/internal/ordered-set.h>
 
-#include "command_tokenizing.h"
+#include "command_formatting.h"
+#include "my.h"
 #include "operators.h"
 #include "special_expressions.h"
 
@@ -20,167 +20,62 @@ const special_expr_t special_expressions[] = {
     {"!!", LAST_CMD_OG_EXPRESSION_LEN, get_last_command, LAST_CMD_ERR}
 };
 
-const inhibitor_t inhibitors[] = {
-    {SINGLE_QUOTE, "'", "'", SINGLE_QUOTE_LEN},
-    {DOUBLE_QUOTE, "\"", "\"", DOUBLE_QUOTE_LEN},
-};
-
-static bool is_space(const char c)
+static int get_next_operator_index(const char *command)
 {
-    return c == ' ' || c == '\t';
-}
+    int i = 0;
 
-static command_token_t *init_command_token(void)
-{
-    command_token_t *command_token = malloc(sizeof(command_token_t));
-
-    if (command_token == NULL)
-        return NULL;
-    command_token->token = NULL;
-    command_token->inhibitor_intervals = NULL;
-    command_token->nb_intervals = 0;
-    return command_token;
-}
-
-static bool concatenate_with_final_token(char **final_token,
-    const char *command, const int len)
-{
-    char *tmp;
-
-    if (*final_token == NULL) {
-        *final_token = strndup(command, len);
-    } else {
-        tmp = realloc(*final_token,
-            strlen(*final_token) + sizeof(char) * (len + 1));
-        if (tmp == NULL)
-            return false;
-        *final_token = tmp;
-        strncat(*final_token, command, len);
+    while (command[i] != '\0') {
+        if (find_operator_reference(command + i) != NULL)
+            return i;
+        i++;
     }
-    return true;
+    return -1;
 }
 
-static int add_inhibitor_content(const inhibitor_t *inhibitor_ref,
-    const char *command, char **final_token)
+static void add_formatted_command_token(char **formatted_command,
+    const char *token, int *formatted_idx)
 {
-    int inhibitor_content_len = 0;
+    int i = 0;
+    int next_operator_idx;
+    const operator_t *operator;
+    int size;
 
-    for (int i = 0; command[i] != '\0' &&
-        strncmp(command + i, inhibitor_ref->closing_str,
-        inhibitor_ref->len) != 0; i++) {
-        inhibitor_content_len++;
-    }
-    if (command[inhibitor_content_len] == '\0') {
-        fprintf(stderr, "Unmatched '%s'\n", inhibitor_ref->opening_str);
-        return -1;
-    }
-    concatenate_with_final_token(final_token, command, inhibitor_content_len);
-    return inhibitor_content_len;
-}
-
-static bool handle_regular_character(command_token_t *next_token,
-    const char *command, int *idx, int *token_len)
-{
-    if (!concatenate_with_final_token(
-        &next_token->token, command + *idx, 1))
-        return false;
-    (*idx)++;
-    (*token_len)++;
-    return true;
-}
-
-static int handle_inhibitors(command_token_t *next_token, const char *command,
-    int *idx, int *token_len)
-{
-    const inhibitor_t *inhibitor_ref =
-        find_opening_inhibitor_reference(command + *idx);
-    int inhibitor_content_len;
-
-    if (inhibitor_ref == NULL)
-        return 1;
-    inhibitor_content_len = add_inhibitor_content(inhibitor_ref, command +
-        *idx + inhibitor_ref->len, &next_token->token);
-    if (inhibitor_content_len == -1) {
-        free_command_token(next_token);
-        return -1;
-    }
-    add_inhibitor_interval(next_token, inhibitor_ref->type,
-        *token_len, *token_len + inhibitor_content_len - 1);
-    *idx += inhibitor_content_len + inhibitor_ref->len * 2;
-    *token_len += inhibitor_content_len;
-    return 0;
-}
-
-static int handle_operators(command_token_t *command_token,
-    const char *command, int *idx, const bool accept_operator)
-{
-    const operator_t *operator_ref =
-        find_operator_reference(command + *idx);
-
-    if (operator_ref == NULL)
-        return 1;
-    if (accept_operator) {
-        if (!concatenate_with_final_token(&command_token->token,
-            command + *idx, operator_ref->len))
-            return -1;
-        *idx += operator_ref->len;
-    }
-    return 0;
-}
-
-static command_token_t *get_next_token(const char *command, int *idx)
-{
-    command_token_t *next_token = init_command_token();
-    int handler_result;
-    int token_len = 0;
-
-    if (next_token == NULL)
-        return NULL;
-    while (!is_space(command[*idx]) && command[*idx] != '\0') {
-        handler_result = handle_operators(next_token, command,
-            idx, token_len == 0);
-        if (handler_result <= 0)
-            return handler_result == 0 ? next_token : NULL;
-        handler_result = handle_inhibitors(next_token, command, idx,
-            &token_len);
-        if (handler_result == -1)
-            return NULL;
-        if (handler_result == 1 && !handle_regular_character(next_token,
-            command, idx, &token_len))
-            return NULL;
-    }
-    return next_token;
-}
-
-static bool add_next_token(command_token_node_t **tokenized_command,
-    const char *command, int *idx)
-{
-    command_token_t *next_token;
-
-    if (!is_space(command[*idx])) {
-        next_token = get_next_token(command, idx);
-        if (next_token == NULL) {
-            free_tokenized_command(tokenized_command);
-            return false;
+    while (token[i] != '\0') {
+        operator = find_operator_reference(token + i);
+        if (operator != NULL) {
+            size = operator->len;
+        } else {
+            next_operator_idx = get_next_operator_index(token + i);
+            size = next_operator_idx == -1 ? my_strlen(token + i) :
+                next_operator_idx;
         }
-        add_token_node(tokenized_command, next_token);
-    } else
-        (*idx)++;
-    return true;
+        formatted_command[*formatted_idx] = my_strndup(token + i, size);
+        i += size;
+        (*formatted_idx)++;
+    }
 }
 
-command_token_node_t **get_tokenized_command(const char *command)
+char **get_formatted_command(const char *command,
+    const shell_context_t *shell_context)
 {
-    command_token_node_t **tokenized_command =
-        malloc(sizeof(command_token_node_t *));
-    int idx = 0;
+    const int nb_command_tokens = count_command_tokens(command);
+    char **formatted;
+    int formatted_idx = 0;
+    char *token;
+    char *command_cpy = my_strdup(command);
 
-    if (tokenized_command == NULL)
+    if (command_cpy == NULL || nb_command_tokens == 0)
         return NULL;
-    *tokenized_command = NULL;
-    while (command[idx] != '\0') {
-        if (!add_next_token(tokenized_command, command, &idx))
-            return NULL;
+    formatted = malloc(sizeof(char *) * (nb_command_tokens + 1));
+    if (formatted == NULL)
+        return NULL;
+    token = strtok(command_cpy, " \t");
+    while (token != NULL) {
+        add_formatted_command_token(formatted, token, &formatted_idx);
+        token = strtok(NULL, " \t");
     }
-    return tokenized_command;
+    formatted[formatted_idx] = NULL;
+    free(command_cpy);
+    translate_command(formatted, shell_context);
+    return formatted;
 }

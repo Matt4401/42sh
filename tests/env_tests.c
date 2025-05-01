@@ -338,7 +338,7 @@ Test(env, free_with_null_env)
 
 Test(env_tests, get_basic_info_validates_basic_info)
 {
-    char hostname[HOST_NAME_MAX + 1];
+    char hostname[MAX_HOST_NAME + 1];
     char cwd[PATH_MAX];
     const char *user = NULL;
     const char *group = NULL;

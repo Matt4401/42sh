@@ -12,7 +12,6 @@
 #include <unistd.h>
 
 #include "execution_tree.h"
-#include "globbings.h"
 #include "my.h"
 
 static int execute_in_child(const command_info_t *command_info, char **command,
@@ -48,22 +47,24 @@ static int execute_builtin_in_parent(char **command,
 int handle_default_execution(const exec_tree_t *tree,
     const shell_context_t *shell_context)
 {
-    char **expanded_cmd = substitute_globbings_in_args(tree->command, true);
-    command_info_t *command_info;
-    int return_value;
+    command_info_t *command_info = get_command_info(
+        (*tree->command)->command_token->token, shell_context->env);
+    int ret_val;
+    char **formatted_command;
 
-    if (expanded_cmd == NULL)
-        return EXIT_FAILURE;
-    command_info = get_command_info(expanded_cmd[0], shell_context->env);
     if (command_info == NULL)
         return EXIT_FAILURE;
+    formatted_command = command_into_string_array(tree->command);
+    if (formatted_command == NULL)
+        return EXIT_FAILURE;
     if (command_info->command_type == BUILTIN) {
-        return_value = execute_builtin_in_parent(expanded_cmd, shell_context);
+        ret_val = execute_builtin_in_parent(formatted_command, shell_context);
     } else {
-        return_value =
-            execute_in_child(command_info, expanded_cmd, shell_context);
+        ret_val =
+            execute_in_child(command_info, formatted_command, shell_context);
     }
     free(command_info->binary_path);
     free(command_info);
-    return return_value;
+    free(formatted_command);
+    return ret_val;
 }

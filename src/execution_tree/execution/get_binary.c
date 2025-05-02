@@ -57,20 +57,13 @@ static char *get_var_path(const environment_t *envp)
 
 char *get_binary(const char *command, const environment_t *envp)
 {
-    const env_var_t *path_var = NULL;
     char *path_value = NULL;
     char *binary_path = NULL;
     char *local_path = get_var_path(envp);
 
-    if (local_path != NULL) {
-        path_value = strdup(local_path);
-    } else {
-        path_var = get_env_var(envp, PATH_ENV_VAR);
-        if (path_var == NULL) {
-            path_value = strdup(DEFAULT_PATH);
-        } else
-            path_value = strdup(path_var->value);
-    }
+    if (local_path == NULL)
+        return NULL;
+    path_value = convert_path_format(local_path);
     if (path_value == NULL)
         return NULL;
     binary_path = parse_path(path_value, command);

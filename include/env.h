@@ -14,6 +14,7 @@
     #define UNKNOWN_INFO "unknown"
     #define ROOT_PATH "/"
     #define NB_DEFAULT_ENV_VAR 12
+    #define PARENTHESIS_SIZE 2
 
     #include <stdbool.h>
     #include "locals_variables.h"
@@ -44,5 +45,8 @@ environment_t *build_default_env(environment_t *env);
 void get_basic_info(char *hostname, char *cwd,
     const char **user, const char **group);
 void add_or_update_var(environment_t *envp, const char *arg);
+char *convert_path_format(char *input);
+char *env_to_tcsh_path(char *env_input);
+char *tcsh_to_env_path(char *tcsh_input);
 
 #endif //MY_ENV_H

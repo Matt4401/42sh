@@ -44,6 +44,7 @@ typedef struct autocomplete_context {
 
 // Autocomplete
 char **get_paths_from_env(int *path_count);
+void print_suggestions_in_columns(char **matches, int match_count);
 void autocomplete(autocomplete_context_t *ctx);
 
 // Input edition

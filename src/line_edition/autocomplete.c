@@ -5,50 +5,13 @@
 ** autocomplete
 */
 
-#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <termios.h>
 #include <string.h>
 #include <dirent.h>
-#include <sys/ioctl.h>
 
 #include "line_edition.h"
-
-static void print_matches_with_padding(char **matches,
-    int match_count, int columns_per_row)
-{
-    int current_column = 0;
-    const int column_width = COLUMN_WIDTH;
-    int padding;
-
-    for (int i = 0; i < match_count; i++) {
-        write(1, matches[i], strlen(matches[i]));
-        padding = column_width - strlen(matches[i]);
-        for (int j = 0; j < padding; j++)
-            write(1, " ", 1);
-        current_column++;
-        if (current_column == columns_per_row) {
-            write(1, "\n", 1);
-            current_column = 0;
-        }
-    }
-    if (current_column != 0)
-        write(1, "\n", 1);
-}
-
-static void print_suggestions_in_columns(char **matches, int match_count)
-{
-    struct winsize w;
-    int columns_per_row;
-
-    ioctl(STDOUT_FILENO, TIOCGWINSZ, &w);
-    columns_per_row = w.ws_col / COLUMN_WIDTH;
-    if (columns_per_row == 0)
-        columns_per_row = 1;
-    print_matches_with_padding(matches, match_count, columns_per_row);
-}
 
 static bool match_exists(char **matches,
     int match_count, const char *new_match)

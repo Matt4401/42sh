@@ -366,3 +366,47 @@ Test(env_tests, add_env_var_adds_variable_to_env)
     add_env_var(env, "TEST_VAR", "test_value");
     cr_assert_eq(env->nb_var, 1);
 }
+
+Test(path_conversion, tcsh_to_env_path_valid) {
+    char *result = tcsh_to_env_path("(/bin /usr/bin)");
+    cr_assert_str_eq(result, "/bin:/usr/bin");
+    free(result);
+}
+
+Test(path_conversion, tcsh_to_env_path_invalid_format) {
+    char *result = tcsh_to_env_path("/bin /usr/bin");
+    cr_assert_null(result);
+}
+
+Test(path_conversion, tcsh_to_env_path_empty_string) {
+    char *result = tcsh_to_env_path("");
+    cr_assert_null(result);
+}
+
+Test(path_conversion, env_to_tcsh_path_single_path) {
+    char *result = env_to_tcsh_path("/usr/local/bin");
+    cr_assert_str_eq(result, "(/usr/local/bin)");
+    free(result);
+}
+
+Test(path_conversion, convert_path_format_from_tcsh) {
+    char *result = convert_path_format("(/opt/bin /bin)");
+    cr_assert_str_eq(result, "/opt/bin:/bin");
+    free(result);
+}
+
+Test(path_conversion, convert_path_format_from_env) {
+    char *result = convert_path_format("/opt/bin:/bin");
+    cr_assert_str_eq(result, "(/opt/bin /bin)");
+    free(result);
+}
+
+Test(path_conversion, convert_path_format_empty_input) {
+    char *result = convert_path_format("");
+    cr_assert_null(result);
+}
+
+Test(path_conversion, convert_path_format_null_input) {
+    char *result = convert_path_format(NULL);
+    cr_assert_null(result);
+}

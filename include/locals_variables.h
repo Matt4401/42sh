@@ -24,7 +24,7 @@ typedef struct user_info_s {
     const char *user;
     const char *group;
     const char *home;
-    const char *path;
+    char *path;
 } user_info_t;
 
 void free_locals_variables(local_variable_t *local_var);

@@ -6,6 +6,7 @@
 */
 
 #include <stdbool.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <termios.h>
@@ -19,7 +20,7 @@ static void print_matches_with_padding(char **matches,
     int match_count, int columns_per_row)
 {
     int current_column = 0;
-    const int column_width = 20;
+    const int column_width = COLUMN_WIDTH;
     int padding;
 
     for (int i = 0; i < match_count; i++) {
@@ -43,7 +44,7 @@ static void print_suggestions_in_columns(char **matches, int match_count)
     int columns_per_row;
 
     ioctl(STDOUT_FILENO, TIOCGWINSZ, &w);
-    columns_per_row = w.ws_col / 20;
+    columns_per_row = w.ws_col / COLUMN_WIDTH;
     if (columns_per_row == 0)
         columns_per_row = 1;
     print_matches_with_padding(matches, match_count, columns_per_row);
@@ -130,6 +131,17 @@ static void handle_single_match(autocomplete_context_t *ctx,
 
 static void handle_multiple_matches(autocomplete_context_t *ctx)
 {
+    char response;
+
+    if (ctx->match_count >= 100) {
+        printf("\n%d matches found. Display all ? (y/n)", ctx->match_count);
+        fflush(stdout);
+        if (read(STDIN_FILENO, &response, 1) != 1 ||
+            (response != 'y' && response != 'Y')) {
+            write(1, "\n", 1);
+            return;
+        }
+    }
     write(1, "\n", 1);
     print_suggestions_in_columns(ctx->matches, ctx->match_count);
     write(1, "$> ", 3);
@@ -140,7 +152,7 @@ static void handle_multiple_matches(autocomplete_context_t *ctx)
 
 void autocomplete(autocomplete_context_t *ctx)
 {
-    char current_word[256] = {0};
+    char current_word[MAX_CURRENT_WORD_LENGTH] = {0};
     int word_start;
 
     ctx->paths = get_paths_from_env(&ctx->path_count);

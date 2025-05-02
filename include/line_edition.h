@@ -18,6 +18,8 @@
     #define MOVE_CURSOR_RIGHT "\x1b[C"
     #define CLEAR_LINE "\x1b[2K\r"
     #define CLEAR_LINE_END "\x1b[K"
+    #define COLUMN_WIDTH 20
+    #define MAX_CURRENT_WORD_LENGTH 256
 
     #include <stdbool.h>
 

@@ -17,6 +17,7 @@ int handle_execution(const char *command, const shell_context_t *shell_context)
     exec_tree_t *execution_tree;
     int exit_status;
 
+    add_history_record(shell_context->history, command);
     if (tokenized_command == NULL)
         return EXIT_FAILURE;
     execution_tree = build_execution_tree(tokenized_command, shell_context);

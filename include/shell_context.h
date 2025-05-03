@@ -15,6 +15,7 @@
 typedef struct {
     environment_t *env;
     history_t *history;
+    int last_exit_status;
 } shell_context_t;
 
 shell_context_t *create_shell_context(char **envp);

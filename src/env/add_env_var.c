@@ -23,21 +23,22 @@ static env_var_t *create_new_var(const char *var, const char *value)
     return new_var;
 }
 
-void add_env_var(environment_t *environment, const char *var,
+int add_env_var(environment_t *environment, const char *var,
     const char *value)
 {
     env_var_t *current;
 
     if (environment == NULL || var == NULL || value == NULL)
-        return;
+        return EXIT_FAILURE;
     current = *environment->variables;
     if (current == NULL) {
         *environment->variables = create_new_var(var, value);
         environment->nb_var++;
-        return;
+        return EXIT_FAILURE;
     }
     while (current->next != NULL)
         current = current->next;
     current->next = create_new_var(var, value);
     environment->nb_var++;
+    return 0;
 }

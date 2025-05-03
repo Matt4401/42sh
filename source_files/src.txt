@@ -61,10 +61,10 @@ history/create_history.c
 history/free_history.c
 history/print_history.c
 line_edition/autocomplete_display.c
+line_edition/autocomplete_utils.c
 line_edition/autocomplete.c
 line_edition/edit_input.c
 line_edition/move_cursor.c
-line_edition/path_utils.c
 line_edition/process_input.c
 main.c
 shell_context/create_shell_context.c

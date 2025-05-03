@@ -13,26 +13,6 @@
 
 #include "line_edition.h"
 
-static bool match_exists(char **matches,
-    int match_count, const char *new_match)
-{
-    for (int i = 0; i < match_count; i++) {
-        if (strcmp(matches[i], new_match) == 0)
-            return true;
-    }
-    return false;
-}
-
-static void free_autocomplete_resources(autocomplete_context_t *ctx)
-{
-    for (int i = 0; i < ctx->path_count; i++)
-        free(ctx->paths[i]);
-    free(ctx->paths);
-    for (int i = 0; i < ctx->match_count; i++)
-        free(ctx->matches[i]);
-    free(ctx->matches);
-}
-
 static void extract_current_word(char *input, int cursor_pos,
     char *current_word, int *word_start)
 {
@@ -44,15 +24,30 @@ static void extract_current_word(char *input, int cursor_pos,
     strncpy(current_word, &input[*word_start], cursor_pos - *word_start);
 }
 
+static void add_new_match(autocomplete_context_t *ctx, const char *entry_name)
+{
+    char **new_matches = realloc(ctx->matches,
+        sizeof(char *) * (ctx->match_count + 1));
+
+    if (!new_matches)
+        return;
+    ctx->matches = new_matches;
+    ctx->matches[ctx->match_count] = strdup(entry_name);
+    if (!ctx->matches[ctx->match_count])
+        return;
+    ctx->match_count++;
+}
+
 static void add_match_if_valid(autocomplete_context_t *ctx,
     const char *current_word, const char *entry_name)
 {
-    if (strncmp(entry_name, current_word, strlen(current_word)) == 0) {
+    const char *adjusted_word = current_word;
+
+    if (strncmp(current_word, "./", 2) == 0)
+        adjusted_word = current_word + 2;
+    if (strncmp(entry_name, adjusted_word, strlen(adjusted_word)) == 0) {
         if (!match_exists(ctx->matches, ctx->match_count, entry_name)) {
-            ctx->matches = realloc(ctx->matches,
-                sizeof(char *) * (ctx->match_count + 1));
-            ctx->matches[ctx->match_count] = strdup(entry_name);
-            ctx->match_count++;
+            add_new_match(ctx, entry_name);
         }
     }
 }
@@ -78,39 +73,67 @@ static void find_matches_in_paths(autocomplete_context_t *ctx,
     }
 }
 
-static void handle_single_match(autocomplete_context_t *ctx,
-    char *match, int word_start)
+static void extract_path_and_prefix(const char *word, char *path, char *prefix)
 {
-    int match_length = strlen(match);
-    int current_word_length = *ctx->cursor_pos - word_start;
+    const char *last_slash = strrchr(word, '/');
+    size_t path_length;
 
-    strncpy(&ctx->input[*ctx->cursor_pos],
-        &match[current_word_length], match_length - current_word_length);
-    *ctx->length += match_length - current_word_length;
-    *ctx->cursor_pos += match_length - current_word_length;
-    ctx->input[*ctx->length] = '\0';
-    write(1, &match[current_word_length], match_length - current_word_length);
-}
-
-static void handle_multiple_matches(autocomplete_context_t *ctx)
-{
-    char response;
-
-    if (ctx->match_count >= 100) {
-        printf("\n%d matches found. Display all ? (y/n)", ctx->match_count);
-        fflush(stdout);
-        if (read(STDIN_FILENO, &response, 1) != 1 ||
-            (response != 'y' && response != 'Y')) {
-            write(1, "\n", 1);
-            return;
+    if (last_slash) {
+        path_length = last_slash - word + 1;
+        strncpy(path, word, path_length);
+        path[path_length] = '\0';
+        strcpy(prefix, last_slash + 1);
+    } else {
+        if (strncmp(word, "./", 2) == 0) {
+            strcpy(path, ".");
+            strcpy(prefix, word + 2);
+        } else {
+            strcpy(path, ".");
+            strcpy(prefix, word);
         }
     }
-    write(1, "\n", 1);
-    print_suggestions_in_columns(ctx->matches, ctx->match_count);
-    write(1, "$> ", 3);
-    write(1, ctx->input, *ctx->length);
-    for (int i = *ctx->length; i > *ctx->cursor_pos; i--)
-        write(1, "\b", 1);
+}
+
+static void find_file_matches(const char *path,
+    const char *prefix, autocomplete_context_t *ctx)
+{
+    struct dirent *entry;
+    DIR *dir = opendir(path);
+
+    if (!dir)
+        return;
+    entry = readdir(dir);
+    while (entry != NULL) {
+        if (strncmp(entry->d_name, prefix, strlen(prefix)) == 0) {
+            add_match_if_valid(ctx, prefix, entry->d_name);
+        }
+        entry = readdir(dir);
+    }
+    closedir(dir);
+}
+
+static void process_word_with_slash(autocomplete_context_t *ctx,
+    char *current_word, int word_start)
+{
+    char path[MAX_CURRENT_WORD_LENGTH] = {0};
+    char prefix[MAX_CURRENT_WORD_LENGTH] = {0};
+
+    extract_path_and_prefix(current_word, path, prefix);
+    find_file_matches(path, prefix, ctx);
+    if (ctx->match_count == 1)
+        handle_single_match(ctx, ctx->matches[0], word_start);
+    else if (ctx->match_count > 1)
+        handle_multiple_matches(ctx);
+}
+
+static void process_word_without_slash(autocomplete_context_t *ctx,
+    char *current_word, int word_start)
+{
+    find_matches_in_paths(ctx, current_word);
+    if (ctx->match_count == 1)
+        handle_single_match(ctx, ctx->matches[0], word_start);
+    else if (ctx->match_count > 1)
+        handle_multiple_matches(ctx);
 }
 
 void autocomplete(autocomplete_context_t *ctx)
@@ -123,11 +146,11 @@ void autocomplete(autocomplete_context_t *ctx)
         return;
     extract_current_word(ctx->input,
         *ctx->cursor_pos, current_word, &word_start);
-    find_matches_in_paths(ctx, current_word);
-    if (ctx->match_count == 1)
-        handle_single_match(ctx, ctx->matches[0], word_start);
-    else if (ctx->match_count > 1)
-        handle_multiple_matches(ctx);
+    if (strchr(current_word, '/') != NULL) {
+        process_word_with_slash(ctx, current_word, word_start);
+    } else {
+        process_word_without_slash(ctx, current_word, word_start);
+    }
     free_autocomplete_resources(ctx);
     *ctx->last_was_tab = false;
 }

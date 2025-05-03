@@ -69,6 +69,7 @@ line_edition/process_input.c
 main.c
 shell_context/create_shell_context.c
 shell_context/free_shell_context.c
+shell_loop/prompt.c
 shell_loop/shell_loop.c
 signal_messages/get_signal_message.c
 env/locals_variables/free_variables.c

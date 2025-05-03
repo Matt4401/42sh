@@ -36,12 +36,6 @@ static void enable_raw_mode(void)
     atexit(disable_raw_mode);
 }
 
-static void print_prompt(void)
-{
-    if (isatty(0))
-        write(1, "$> ", 3);
-}
-
 static void handle_sigint([[maybe_unused]] int signal)
 {
     write(1, "\n", 1);

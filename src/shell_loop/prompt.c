@@ -35,7 +35,7 @@ static void display_prompt(const char *username,
     }
 }
 
-void print_prompt(void)
+void generate_command_prompt(void)
 {
     char hostname[HOST_NAME_MAX + 1];
     char cwd[PATH_MAX];

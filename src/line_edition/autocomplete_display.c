@@ -123,13 +123,13 @@ void handle_multiple_matches(autocomplete_context_t *ctx)
         if (read(STDIN_FILENO, &response, 1) != 1 ||
             (response != 'y' && response != 'Y')) {
             write(1, "\n", 1);
-            print_prompt();
+            generate_command_prompt();
             return;
         }
     }
     write(1, "\n", 1);
     print_suggestions_in_columns(ctx->matches, ctx->match_count);
-    print_prompt();
+    generate_command_prompt();
     write(1, ctx->input, *ctx->length);
     for (int i = *ctx->length; i > *ctx->cursor_pos; i--)
         write(1, "\b", 1);

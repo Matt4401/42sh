@@ -16,7 +16,7 @@
 
     #include "shell_context.h"
 
-void print_prompt(void);
+void generate_command_prompt(void);
 int shell_loop(shell_context_t *shell_context);
 void process_input(char *input, int *length, int *cursor_pos);
 

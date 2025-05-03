@@ -76,7 +76,7 @@ Test(extract_value, without_equal)
 Test(update_variable, change_value)
 {
     local_variable_t *var = create_var("X", "old");
-    update_variable(var, "new");
+    update_variable(var, "new", NULL);
     cr_assert_str_eq(var->value, "new");
     free(var->name);
     free(var->value);
@@ -150,4 +150,122 @@ Test(set_function, set_and_print)
         free(tmp);
         tmp = next;
     }
+}
+
+Test(unset_function, unset_and_check)
+{
+    environment_t env = {0};
+    char *args[] = { "set", "FOO=bar", "HELLO=world" };
+    set_function(args, 3, &env, NULL);
+
+    char *unset_args[] = { "unset", "FOO" };
+    int result = unset_function(unset_args, 2, &env, NULL);
+
+    cr_assert_eq(result, 0);
+    cr_assert_null(find_variable(env.local_variables, "FOO"));
+    cr_assert_not_null(find_variable(env.local_variables, "HELLO"));
+
+    local_variable_t *tmp = env.local_variables;
+    while (tmp) {
+        local_variable_t *next = tmp->next;
+        free(tmp->name);
+        free(tmp->value);
+        free(tmp);
+        tmp = next;
+    }
+}
+
+Test(unset_function, unset_nonexistent)
+{
+    environment_t env = {0};
+    char *args[] = { "set", "FOO=bar" };
+    set_function(args, 2, &env, NULL);
+
+    char *unset_args[] = { "unset", "NONEXISTENT" };
+    int result = unset_function(unset_args, 2, &env, NULL);
+
+    cr_assert_eq(result, 0);
+    cr_assert_not_null(find_variable(env.local_variables, "FOO"));
+
+    local_variable_t *tmp = env.local_variables;
+    while (tmp) {
+        local_variable_t *next = tmp->next;
+        free(tmp->name);
+        free(tmp->value);
+        free(tmp);
+        tmp = next;
+    }
+}
+
+#include <criterion/redirect.h>
+
+static void redirect_stderr(void)
+{
+    cr_redirect_stderr();
+}
+
+Test(unset_function, too_few_args, .init = redirect_stderr)
+{
+    char *args[] = {"unset", NULL};
+    environment_t env = {0};
+    history_t history = {0};
+    int result = unset_function(args, 1, &env, &history);
+    
+    cr_assert_eq(result, EXIT_FAILURE);
+    cr_assert_stderr_eq_str("unset: Too few arguments.\n");
+}
+
+Test(unset_function, delete_non_existent_var)
+{
+    char *args[] = {"unset", "non_existent", NULL};
+    environment_t env = {0};
+    history_t history = {0};
+    int result = unset_function(args, 2, &env, &history);
+
+    cr_assert_eq(result, EXIT_SUCCESS);
+}
+
+Test(unset_function, delete_first_var)
+{
+    char *args[] = {"unset", "TEST_VAR", NULL};
+    environment_t env = {0};
+    history_t history = {0};
+    local_variable_t *var = malloc(sizeof(local_variable_t));
+
+    var->name = strdup("TEST_VAR");
+    var->value = strdup("test_value");
+    var->next = NULL;
+    env.local_variables = var;
+
+    int result = unset_function(args, 2, &env, &history);
+
+    cr_assert_eq(result, EXIT_SUCCESS);
+    cr_assert_null(env.local_variables);
+}
+
+Test(unset_function, delete_middle_var)
+{
+    char *args[] = {"unset", "VAR2", NULL};
+    environment_t env = {0};
+    history_t history = {0};
+    local_variable_t *var1 = malloc(sizeof(local_variable_t));
+    local_variable_t *var2 = malloc(sizeof(local_variable_t));
+    local_variable_t *var3 = malloc(sizeof(local_variable_t));
+
+    var1->name = strdup("VAR1");
+    var1->value = strdup("val1");
+    var2->name = strdup("VAR2");
+    var2->value = strdup("val2");
+    var3->name = strdup("VAR3");
+    var3->value = strdup("val3");
+    var1->next = var2;
+    var2->next = var3;
+    var3->next = NULL;
+    env.local_variables = var1;
+
+    int result = unset_function(args, 2, &env, &history);
+
+    cr_assert_eq(result, EXIT_SUCCESS);
+    cr_assert_str_eq(env.local_variables->name, "VAR1");
+    cr_assert_str_eq(env.local_variables->next->name, "VAR3");
 }

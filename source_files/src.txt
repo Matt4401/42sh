@@ -73,3 +73,7 @@ env/locals_variables/set.c
 env/locals_variables/add_variable_in_list.c
 env/locals_variables/initialize_default_variables.c
 env/locals_variables/extract_data.c
+env/locals_variables/unset.c
+env/path_converstions.c
+env/update_env_path.c
+env/update_local_path.c

@@ -12,6 +12,7 @@
 
 #include "builtin_commands.h"
 #include "env.h"
+#include "execution_tree.h"
 
 static int add_var(environment_t *envp, const char *var, const char *value)
 {
@@ -25,6 +26,9 @@ static int add_var(environment_t *envp, const char *var, const char *value)
     }
     free(target_var->value);
     target_var->value = strdup(value == NULL ? "" : value);
+    if (strcmp(var, PATH_ENV_VAR) == 0) {
+        update_local_path(envp->local_variables, target_var->value);
+    }
     return 0;
 }
 

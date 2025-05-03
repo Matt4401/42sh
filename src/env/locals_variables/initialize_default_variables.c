@@ -52,11 +52,13 @@ static void fetch_user_info(user_info_t *info)
 {
     struct passwd *pw_uid = getpwuid(getuid());
     struct passwd *pw_gid = getpwuid(getgid());
+    char *converted = NULL;
 
     info->user = pw_uid ? pw_uid->pw_name : "unknown";
     info->group = pw_gid ? pw_gid->pw_name : "unknown";
     info->home = getenv("HOME");
-    info->path = getenv("PATH");
+    converted = convert_path_format(getenv("PATH"));
+    info->path = converted;
     snprintf(info->uid_buf, sizeof(info->uid_buf), "%d", getuid());
     snprintf(info->gid_buf, sizeof(info->gid_buf), "%d", getgid());
 }
@@ -76,6 +78,7 @@ static void init_user_vars(local_variable_t **vars, bool is_default_env)
     add_intern_var(vars, "killring", "30");
     add_intern_var(vars, "owd", NULL);
     add_intern_var(vars, "path", info.path ? info.path : "(/usr/bin /bin)");
+    free(info.path);
 }
 
 static void init_prompt_vars(local_variable_t **vars, bool is_default_env)
@@ -110,6 +113,7 @@ static void init_shell_vars(local_variable_t **vars)
     if (shlvl_buf) {
         snprintf(shlvl_buf, get_positive_int_length(lvl), "%d", lvl);
         add_intern_var(vars, "shlvl", shlvl_buf);
+        free(shlvl_buf);
     }
     add_intern_var(vars, "status", "0");
     add_intern_var(vars, "tcsh", "6.24.10");

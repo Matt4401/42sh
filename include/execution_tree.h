@@ -10,6 +10,7 @@
     #define EXECUTION_TREE_H
 
     #define PATH_ENV_VAR "PATH"
+    #define LOCAL_PATH_VAR "path"
 
     #include <sys/types.h>
 

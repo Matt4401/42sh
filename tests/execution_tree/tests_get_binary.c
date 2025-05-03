@@ -16,6 +16,8 @@ static void init_env(void)
 {
     env = create_env();
     add_env_var(env, "PATH", "/usr/local/sbin:/usr/local/bin:/usr/bin");
+    add_intern_var(&env->local_variables, "path", convert_path_format("/usr/local/sbin:/usr/local/bin:/usr/bin"));
+
 }
 
 TestSuite(get_binary, .init=init_env);

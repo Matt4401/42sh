@@ -15,6 +15,7 @@ static void init_env(void)
 {
     env = create_env();
     add_env_var(env, "PATH", "/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/bin:/opt/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl");
+    add_intern_var(&env->local_variables, "path", convert_path_format("/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/bin:/opt/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl"));
 }
 
 TestSuite(get_command_info, .init=init_env);

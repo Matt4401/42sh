@@ -14,6 +14,27 @@
 
 #include "shell_loop.h"
 
+static void format_cwd(char *cwd, const char *home_dir)
+{
+    char temp[PATH_MAX];
+
+    if (home_dir && strncmp(cwd, home_dir, strlen(home_dir)) == 0) {
+        snprintf(temp, sizeof(temp), "~%s", cwd + strlen(home_dir));
+        strcpy(cwd, temp);
+    }
+}
+
+static void display_prompt(const char *username,
+    const char *hostname, const char *cwd)
+{
+    if (isatty(0)) {
+        printf("%s42sh%s - %s%s@%s%s:%s%s%s%s ", YELLOW, RESET, GREEN,
+            username, hostname, RESET, BLUE, cwd,
+            RESET, (getuid() == 0) ? "#" : "$>");
+        fflush(stdout);
+    }
+}
+
 void print_prompt(void)
 {
     char hostname[HOST_NAME_MAX + 1];
@@ -26,13 +47,6 @@ void print_prompt(void)
         strcpy(hostname, "unknown");
     if (getcwd(cwd, sizeof(cwd)) == NULL)
         strcpy(cwd, "unknown");
-    if (home_dir && strncmp(cwd, home_dir, strlen(home_dir)) == 0) {
-        char temp[PATH_MAX];
-        snprintf(temp, sizeof(temp), "~%s", cwd + strlen(home_dir));
-        strcpy(cwd, temp);
-    }
-    if (isatty(0)) {
-        printf("%s42sh%s - %s%s@%s%s:%s%s%s%s ", YELLOW, RESET, GREEN, username, hostname, RESET, BLUE, cwd, RESET, (getuid() == 0) ? "#" : "$>");
-        fflush(stdout);
-    }
+    format_cwd(cwd, home_dir);
+    display_prompt(username, hostname, cwd);
 }

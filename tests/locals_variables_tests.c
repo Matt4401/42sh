@@ -76,7 +76,7 @@ Test(extract_value, without_equal)
 Test(update_variable, change_value)
 {
     local_variable_t *var = create_var("X", "old");
-    update_variable(var, "new");
+    update_variable(var, "new", NULL);
     cr_assert_str_eq(var->value, "new");
     free(var->name);
     free(var->value);

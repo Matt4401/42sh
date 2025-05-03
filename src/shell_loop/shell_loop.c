@@ -14,7 +14,6 @@
 
 #include "shell_loop.h"
 #include "execution_tree.h"
-#include "history.h"
 
 static struct termios old_termios;
 

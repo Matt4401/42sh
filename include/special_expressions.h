@@ -18,6 +18,8 @@
     #define LAST_EXIT_OG_EXPRESSION_LEN 2
     #define LAST_CMD_OG_EXPRESSION_LEN 2
 
+    #define MAX_INT_LEN 12
+
 
 
     #include "history.h"

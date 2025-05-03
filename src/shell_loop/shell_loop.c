@@ -67,13 +67,6 @@ static bool is_empty_command(const char *command)
     return true;
 }
 
-static int obtain_exit_value(shell_context_t *shell_context)
-{
-    if (*shell_context->history->records == NULL)
-        return 0;
-    return (*shell_context->history->records)->exit_status;
-}
-
 static int handle_non_interactive_mode(shell_context_t *shell_context)
 {
     char *input = NULL;
@@ -84,11 +77,11 @@ static int handle_non_interactive_mode(shell_context_t *shell_context)
             continue;
         if (input[strlen(input) - 1] == '\n' && strlen(input) > 1)
             input[strlen(input) - 1] = '\0';
-        add_history_record(shell_context->history, input,
-            handle_execution(input, shell_context));
+        shell_context->last_exit_status =
+            handle_execution(input, shell_context);
     }
     free(input);
-    return obtain_exit_value(shell_context);
+    return shell_context->last_exit_status;
 }
 
 int shell_loop(shell_context_t *shell_context)
@@ -104,11 +97,11 @@ int shell_loop(shell_context_t *shell_context)
             input = get_input();
             continue;
         }
-        add_history_record(shell_context->history, input,
-            handle_execution(input, shell_context));
+        shell_context->last_exit_status =
+            handle_execution(input, shell_context);
         free(input);
         input = get_input();
     }
     free(input);
-    return obtain_exit_value(shell_context);
+    return shell_context->last_exit_status;
 }

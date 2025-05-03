@@ -20,6 +20,7 @@ static history_record_t *create_new_record(const char *command, const int
     record->line = strdup(command);
     record->exit_status = return_value;
     record->execution_time = time(NULL);
+    record->previous = NULL;
     record->next = NULL;
     return record;
 }
@@ -39,4 +40,6 @@ void add_history_record(history_t *history, const char *command,
     new_record->next = previous_record;
     *history->records = new_record;
     history->nb_records++;
+    if (previous_record != NULL)
+        previous_record->previous = new_record;
 }

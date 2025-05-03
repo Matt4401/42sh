@@ -11,6 +11,7 @@
 #include <sys/ioctl.h>
 
 #include "line_edition.h"
+#include "shell_loop.h"
 
 static void print_matches_with_padding(char **matches,
     int match_count, int columns_per_row, int column_width)
@@ -121,13 +122,14 @@ void handle_multiple_matches(autocomplete_context_t *ctx)
         fflush(stdout);
         if (read(STDIN_FILENO, &response, 1) != 1 ||
             (response != 'y' && response != 'Y')) {
-            write(1, "\n$> ", 4);
+            write(1, "\n", 1);
+            generate_command_prompt();
             return;
         }
     }
     write(1, "\n", 1);
     print_suggestions_in_columns(ctx->matches, ctx->match_count);
-    write(1, "$> ", 3);
+    generate_command_prompt();
     write(1, ctx->input, *ctx->length);
     for (int i = *ctx->length; i > *ctx->cursor_pos; i--)
         write(1, "\b", 1);

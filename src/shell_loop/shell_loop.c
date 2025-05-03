@@ -36,16 +36,10 @@ static void enable_raw_mode(void)
     atexit(disable_raw_mode);
 }
 
-static void print_prompt(void)
-{
-    if (isatty(0))
-        write(1, "$> ", 3);
-}
-
 static void handle_sigint([[maybe_unused]] int signal)
 {
     write(1, "\n", 1);
-    print_prompt();
+    generate_command_prompt();
 }
 
 static char *get_input(void)
@@ -59,7 +53,7 @@ static char *get_input(void)
     memset(input, 0, MAX_INPUT_LENGTH);
     signal(SIGINT, handle_sigint);
     enable_raw_mode();
-    print_prompt();
+    generate_command_prompt();
     process_input(input, &length, &cursor_pos);
     disable_raw_mode();
     return input;

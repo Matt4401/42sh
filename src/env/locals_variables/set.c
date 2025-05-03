@@ -11,12 +11,17 @@
 
 #include "env.h"
 #include "history.h"
+#include "execution_tree.h"
 
-void update_variable(local_variable_t *var, const char *new_value)
+void update_variable(local_variable_t *var, const char *new_value,
+    environment_t *env)
 {
     if (var->value)
         free(var->value);
     var->value = new_value ? strdup(new_value) : NULL;
+    if (strcmp(var->name, LOCAL_PATH_VAR) == 0) {
+        update_env_path(var, env);
+    }
 }
 
 local_variable_t *find_variable(local_variable_t *head,
@@ -60,7 +65,7 @@ void add_or_update_var(environment_t *envp, const char *arg)
     }
     var = find_variable(envp->local_variables, name);
     if (var) {
-        update_variable(var, value);
+        update_variable(var, value, envp);
     } else {
         new_var = create_var(name, value);
         if (new_var)

@@ -31,7 +31,9 @@ typedef struct {
     local_variable_t *local_variables;
 } environment_t;
 
-void add_env_var(environment_t *environment, const char *var,
+void update_variable(local_variable_t *var, const char *new_value,
+    environment_t *env);
+int add_env_var(environment_t *environment, const char *var,
     const char *value);
 bool check_env_var_syntax(const char *var);
 environment_t *create_env(void);
@@ -48,5 +50,6 @@ void add_or_update_var(environment_t *envp, const char *arg);
 char *convert_path_format(char *input);
 char *env_to_tcsh_path(char *env_input);
 char *tcsh_to_env_path(char *tcsh_input);
+void update_env_path(local_variable_t *path_var, environment_t *env);
 
 #endif //MY_ENV_H

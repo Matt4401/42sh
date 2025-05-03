@@ -9,7 +9,7 @@
     #define MY_ENV_H
 
     #define HOME_ENV_VAR "HOME"
-    #define HOST_NAME_MAX 255
+    #define MAX_HOST_NAME 255
     #define PATH_MAX 4096
     #define UNKNOWN_INFO "unknown"
     #define ROOT_PATH "/"

@@ -10,7 +10,7 @@
 
     #define MAX_ID_LENGTH 10
 
-    #include "env.h"
+    #include <stdbool.h>
 
 typedef struct local_variable {
     char *name;

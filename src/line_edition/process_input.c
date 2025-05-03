@@ -8,7 +8,6 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <termios.h>
 
 #include "line_edition.h"
 #include "shell_loop.h"
@@ -116,20 +115,39 @@ static void handle_control_keys(char *input, int *length,
         move_cursor_to_end(cursor_pos, *length);
 }
 
+static void handle_special_character(autocomplete_context_t *ctx, char c)
+{
+    if (c == '\t') {
+        if (*ctx->last_was_tab)
+            autocomplete(ctx);
+        else
+            *ctx->last_was_tab = true;
+    } else {
+        *ctx->last_was_tab = false;
+        handle_control_keys(ctx->input, ctx->length, ctx->cursor_pos, c);
+    }
+}
+
 void process_input(char *input, int *length, int *cursor_pos)
 {
     char c;
+    static bool last_was_tab = false;
+    autocomplete_context_t ctx = {input, length, cursor_pos, &last_was_tab,
+        NULL, 0, NULL, 0};
 
     while (read(0, &c, 1) == 1) {
-        if (handle_newline(input, length, c))
+        if (handle_newline(ctx.input, ctx.length, c))
             break;
         if (c == 127)
-            delete_character(input, length, cursor_pos);
+            delete_character(ctx.input, ctx.length, ctx.cursor_pos);
         if (c == 27)
-            handle_escape_sequence(cursor_pos, *length);
+            handle_escape_sequence(ctx.cursor_pos, *ctx.length);
         if (c < 32)
-            handle_control_keys(input, length, cursor_pos, c);
-        if (c >= 32 && c <= 126)
-            handle_printable_character(input, length, cursor_pos, c);
+            handle_special_character(&ctx, c);
+        if (c >= 32 && c <= 126) {
+            *ctx.last_was_tab = false;
+            handle_printable_character(ctx.input,
+                ctx.length, ctx.cursor_pos, c);
+        }
     }
 }

@@ -30,7 +30,7 @@ void get_basic_info(char *hostname, char *cwd,
 {
     struct passwd *pw = getpwuid(getuid());
 
-    gethostname(hostname, HOST_NAME_MAX + 1);
+    gethostname(hostname, MAX_HOST_NAME + 1);
     if (!getcwd(cwd, PATH_MAX)) {
         strcpy(cwd, ROOT_PATH);
     }
@@ -40,7 +40,7 @@ void get_basic_info(char *hostname, char *cwd,
 
 environment_t *build_default_env(environment_t *env_s)
 {
-    char hostname[HOST_NAME_MAX + 1];
+    char hostname[MAX_HOST_NAME + 1];
     char cwd[PATH_MAX];
     const char *user = NULL;
     const char *group = NULL;

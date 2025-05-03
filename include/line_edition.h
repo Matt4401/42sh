@@ -18,6 +18,10 @@
     #define MOVE_CURSOR_RIGHT "\x1b[C"
     #define CLEAR_LINE "\x1b[2K\r"
     #define CLEAR_LINE_END "\x1b[K"
+    #define COLUMN_WIDTH 20
+    #define MAX_CURRENT_WORD_LENGTH 256
+
+    #include <stdbool.h>
 
 typedef void (*control_key_handler_t)(char *input,
     int *length, int *cursor_pos);
@@ -26,6 +30,27 @@ typedef struct {
     char key;
     control_key_handler_t handler;
 } control_key_handler_entry_t;
+
+typedef struct autocomplete_context {
+    char *input;
+    int *length;
+    int *cursor_pos;
+    bool *last_was_tab;
+    char **paths;
+    int path_count;
+    char **matches;
+    int match_count;
+} autocomplete_context_t;
+
+// Autocomplete
+char **get_paths_from_env(int *path_count);
+bool match_exists(char **matches,
+    int match_count, const char *new_match);
+void free_autocomplete_resources(autocomplete_context_t *ctx);
+void handle_single_match(autocomplete_context_t *ctx,
+    char *match, int word_start);
+void handle_multiple_matches(autocomplete_context_t *ctx);
+void autocomplete(autocomplete_context_t *ctx);
 
 // Input edition
 void delete_character(char *input, int *length, int *cursor_pos);

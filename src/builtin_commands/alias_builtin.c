@@ -9,6 +9,7 @@
 #include <string.h>
 #include "alias.h"
 #include "builtin_commands.h"
+#include "shell_context.h"
 
 #include <stdlib.h>
 
@@ -50,7 +51,7 @@ static void handle_alias_lookup(alias_t *alias_list, const char *command)
 }
 
 int alias_builtin(char **command, int nb_args,
-    [[maybe_unused]] environment_t *envp, [[maybe_unused]] history_t *history)
+    shell_context_t *shell_context)
 {
     static alias_t *alias_list = NULL;
 

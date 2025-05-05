@@ -66,78 +66,40 @@ static bool handle_regular_character(command_token_t *next_token,
     return true;
 }
 
-static command_token_t *initialize_token(const char *command)
-{
-    command_token_t *next_token = init_command_token();
-    if (next_token == NULL)
-        return NULL;
-    return next_token;
-}
-
-static int process_special_tokens(const char *command, int *idx, command_token_t *next_token, int *token_len)
-{
-    int handler_result = 0;
-
-    if (command[*idx] == OPENING_PARENTHESIS) {
-        handler_result = handle_parentheses(next_token, command, idx, token_len);
-        if (handler_result == -1)
-            return -1;
-        if (handler_result == 0)
-            return 1;
-    }
-    if (command[*idx] == BACKTICKS_CHAR) {
-        handler_result = handle_backticks(next_token, command, idx, token_len);
-        if (handler_result == -1)
-            return -1;
-        if (handler_result == 0)
-            return 1;
-    }
-    return handler_result;
-}
-
-static int process_other_tokens(const char *command, int *idx, command_token_t *next_token, int *token_len)
-{
-    int handler_result;
-
-    handler_result = handle_operators(next_token, command, idx, *token_len == 0);
-    if (handler_result <= 0)
-        return handler_result;
-    handler_result = handle_inhibitors(next_token, command, idx, token_len);
-    if (handler_result == -1)
-        return -1;
-    if (handler_result == 1 && !handle_regular_character(next_token, command, idx, token_len))
-        return -1;
-    return 1;
-}
-
-static int process_token(const char *command, int *idx, command_token_t *next_token, int *token_len)
-{
-    int handler_result;
-
-    handler_result = process_special_tokens(command, idx, next_token, token_len);
-    if (handler_result != 0) { 
-        return handler_result;
-    }
-    return process_other_tokens(command, idx, next_token, token_len);
-}
-
 static command_token_t *get_next_token(const char *command, int *idx)
 {
-    command_token_t *next_token = initialize_token(command);
-    int token_len = 0;
+    command_token_t *next_token = init_command_token();
     int handler_result;
+    int token_len = 0;
 
     if (next_token == NULL)
         return NULL;
     while (!is_space(command[*idx]) && command[*idx] != '\0') {
-        handler_result = process_token(command, idx, next_token, &token_len);
-        if (handler_result == -1) {
-            // printf("%s\n", next_token->token);
-            // free_command_token(next_token);
-            return NULL;
+        if (command[*idx] == OPENING_PARENTHESIS) {
+            handler_result = handle_parentheses(next_token, command, idx, &token_len);
+            if (handler_result == -1)
+                return NULL;
+            if (handler_result == 0)
+                continue;
         }
-        if (handler_result == 0)
-            continue;
+        if (command[*idx] == BACKTICKS_CHAR) {
+            handler_result = handle_backticks(next_token, command, idx, &token_len);
+            if (handler_result == -1)
+                return NULL;
+            if (handler_result == 0)
+                continue;
+        }
+        handler_result = handle_operators(next_token, command,
+            idx, token_len == 0);
+        if (handler_result <= 0)
+            return handler_result == 0 ? next_token : NULL;
+        handler_result = handle_inhibitors(next_token, command, idx,
+            &token_len);
+        if (handler_result == -1)
+            return NULL;
+        if (handler_result == 1 && !handle_regular_character(next_token,
+            command, idx, &token_len))
+            return NULL;
     }
     return next_token;
 }
@@ -210,7 +172,6 @@ static bool add_next_token(command_token_node_t **tokenized_command,
         free_tokenized_command(tokenized_command);
         return false;
     }
-    printf("token: %s\n", token->token);
     add_token_node(tokenized_command, token);
     return true;
 }

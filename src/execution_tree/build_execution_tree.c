@@ -15,16 +15,16 @@
 const operator_t operators[] = {
     {";", SEMICOLON, 0.0f, SEMICOLON_LEN, handle_semicolon,
         tolerant_null_operand_checker},
-    {"&&", AND, 1.0f, AND_LEN, handle_and, and_operator_null_operand_checker},
     {"||", OR, 1.0f, OR_LEN, handle_or, intolerant_null_operand_checker},
-    {"|", PIPE, 2.0f, PIPE_LEN, handle_pipe, intolerant_null_operand_checker},
-    {">>", DOUBLE_RIGHT_REDIRECTION, 3.0f, DOUBLE_REDIRECTION_LEN,
+    {"&&", AND, 2.0f, AND_LEN, handle_and, and_operator_null_operand_checker},
+    {"|", PIPE, 3.0f, PIPE_LEN, handle_pipe, intolerant_null_operand_checker},
+    {">>", DOUBLE_RIGHT_REDIRECTION, 4.0f, DOUBLE_REDIRECTION_LEN,
         handle_double_right_redirection, redirection_null_operand_checker},
-    {">", SINGLE_RIGHT_REDIRECTION, 3.0f, SINGLE_REDIRECTION_LEN,
+    {">", SINGLE_RIGHT_REDIRECTION, 4.0f, SINGLE_REDIRECTION_LEN,
         handle_single_right_redirection, redirection_null_operand_checker},
-    {"<<", DOUBLE_LEFT_REDIRECTION, 3.0f, DOUBLE_REDIRECTION_LEN,
+    {"<<", DOUBLE_LEFT_REDIRECTION, 4.0f, DOUBLE_REDIRECTION_LEN,
         handle_double_left_redirection, redirection_null_operand_checker},
-    {"<", SINGLE_LEFT_REDIRECTION, 3.0f, SINGLE_REDIRECTION_LEN,
+    {"<", SINGLE_LEFT_REDIRECTION, 4.0f, SINGLE_REDIRECTION_LEN,
         handle_single_left_redirection, redirection_null_operand_checker}
 };
 

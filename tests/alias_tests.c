@@ -64,7 +64,7 @@ Test(alias, list_aliases, .init = redirect_all_stdout)
     add_alias(&alias_list, "name1", "value1");
     add_alias(&alias_list, "name2", "value2");
     list_aliases(alias_list);
-    cr_assert_stdout_eq_str("name2='value2'\nname1='value1'\n");
+    cr_assert_stdout_eq_str("name2\tvalue2\nname1\tvalue1\n");
 
     while (alias_list) {
         alias_t *temp = alias_list;

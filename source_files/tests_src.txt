@@ -1,3 +1,4 @@
+alias_tests.c
 command_tokenizing/tests_starts_with_operator.c
 execution_tree/tests_get_binary.c
 execution_tree/tests_get_builtin_reference.c

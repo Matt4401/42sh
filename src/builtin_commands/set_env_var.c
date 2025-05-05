@@ -13,6 +13,7 @@
 #include "builtin_commands.h"
 #include "env.h"
 #include "execution_tree.h"
+#include "shell_context.h"
 
 static int add_var(environment_t *envp, const char *var, const char *value)
 {
@@ -32,18 +33,20 @@ static int add_var(environment_t *envp, const char *var, const char *value)
     return 0;
 }
 
-int set_env_var(char **command, const int nb_args, environment_t *envp,
-    history_t *history)
+int set_env_var(char **command, const int nb_args,
+    shell_context_t *shell_context)
 {
-    if (command == NULL || envp == NULL || nb_args == 0 || history == NULL)
+    if (command == NULL || shell_context->env == NULL ||
+        nb_args == 0 || shell_context->history == NULL)
         return EXIT_FAILURE;
     if (nb_args == 1) {
-        display_env(command, nb_args, envp, history);
+        display_env(command, nb_args, shell_context);
         return 0;
     }
     if (nb_args > 3) {
         fprintf(stderr, "setenv: Too many arguments.\n");
         return EXIT_FAILURE;
     }
-    return add_var(envp, command[1], nb_args > 2 ? command[2] : NULL);
+    return add_var(shell_context->env, command[1],
+        nb_args > 2 ? command[2] : NULL);
 }

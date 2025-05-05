@@ -53,19 +53,17 @@ static void handle_alias_lookup(alias_t *alias_list, const char *command)
 int alias_builtin(char **command, int nb_args,
     shell_context_t *shell_context)
 {
-    static alias_t *alias_list = NULL;
-
     if (nb_args == 1) {
-        list_aliases(alias_list);
+        list_aliases(shell_context->alias_list);
         return 0;
     }
     for (int i = 1; i < nb_args; i++) {
         if (i + 1 < nb_args) {
-            handle_alias_assignment(&alias_list, command[i],
+            handle_alias_assignment(&shell_context->alias_list, command[i],
                 &command[i + 1], nb_args - i - 1);
             break;
         } else {
-            handle_alias_lookup(alias_list, command[i]);
+            handle_alias_lookup(shell_context->alias_list, command[i]);
         }
     }
     return 0;

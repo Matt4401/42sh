@@ -8,7 +8,7 @@
 #ifndef BUILTIN_COMMANDS_H
     #define BUILTIN_COMMANDS_H
 
-    #define NB_BUILTIN_COMMANDS 7
+    #define NB_BUILTIN_COMMANDS 8
 
     #define MAX_PATH_LENGTH 4096
 
@@ -25,6 +25,8 @@ int unset_env_var(char **command, int nb_args, environment_t *envp,
 int set_function(char **command, int nb_args, environment_t *envp,
     history_t *history);
 int unset_function(char **command, int nb_args, environment_t *envp,
+    history_t *history);
+int alias_builtin(char **command, int nb_args, environment_t *envp,
     history_t *history);
 
 typedef struct {

@@ -19,8 +19,10 @@
     #define SINGLE_REDIRECTION_LEN 1
 
     #define SEMICOLON_PRIORITY 0.0
-    #define PIPE_PRIORITY 1.0
-    #define REDIRECTION_PRIORITY 2.0
+    #define OR_PRIORITY 1.0
+    #define AND_PRIORITY 2.0
+    #define PIPE_PRIORITY 3.0
+    #define REDIRECTION_PRIORITY 4.0
 
     #define HIGHEST_PRIORITY 0.0
     #define LOWEST_PRIORITY 10.0

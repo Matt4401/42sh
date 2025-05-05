@@ -13,19 +13,26 @@
 #include "my.h"
 
 const operator_t operators[] = {
-    {";", SEMICOLON, 0.0f, SEMICOLON_LEN, handle_semicolon,
+    {";", SEMICOLON, SEMICOLON_PRIORITY, SEMICOLON_LEN, handle_semicolon,
         tolerant_null_operand_checker},
-    {"&&", AND, 1.0f, AND_LEN, handle_and, and_operator_null_operand_checker},
-    {"||", OR, 1.0f, OR_LEN, handle_or, intolerant_null_operand_checker},
-    {"|", PIPE, 2.0f, PIPE_LEN, handle_pipe, intolerant_null_operand_checker},
-    {">>", DOUBLE_RIGHT_REDIRECTION, 3.0f, DOUBLE_REDIRECTION_LEN,
-        handle_double_right_redirection, redirection_null_operand_checker},
-    {">", SINGLE_RIGHT_REDIRECTION, 3.0f, SINGLE_REDIRECTION_LEN,
-        handle_single_right_redirection, redirection_null_operand_checker},
-    {"<<", DOUBLE_LEFT_REDIRECTION, 3.0f, DOUBLE_REDIRECTION_LEN,
-        handle_double_left_redirection, redirection_null_operand_checker},
-    {"<", SINGLE_LEFT_REDIRECTION, 3.0f, SINGLE_REDIRECTION_LEN,
-        handle_single_left_redirection, redirection_null_operand_checker}
+    {"||", OR, OR_PRIORITY, OR_LEN, handle_or,
+        intolerant_null_operand_checker},
+    {"&&", AND, AND_PRIORITY, AND_LEN, handle_and,
+        and_operator_null_operand_checker},
+    {"|", PIPE, PIPE_PRIORITY, PIPE_LEN, handle_pipe,
+        intolerant_null_operand_checker},
+    {">>", DOUBLE_RIGHT_REDIRECTION, REDIRECTION_PRIORITY,
+        DOUBLE_REDIRECTION_LEN, handle_double_right_redirection,
+        redirection_null_operand_checker},
+    {">", SINGLE_RIGHT_REDIRECTION, REDIRECTION_PRIORITY,
+        SINGLE_REDIRECTION_LEN, handle_single_right_redirection,
+        redirection_null_operand_checker},
+    {"<<", DOUBLE_LEFT_REDIRECTION, REDIRECTION_PRIORITY,
+        DOUBLE_REDIRECTION_LEN, handle_double_left_redirection,
+        redirection_null_operand_checker},
+    {"<", SINGLE_LEFT_REDIRECTION, REDIRECTION_PRIORITY,
+        SINGLE_REDIRECTION_LEN, handle_single_left_redirection,
+        redirection_null_operand_checker}
 };
 
 static void init_node(exec_tree_t *node)

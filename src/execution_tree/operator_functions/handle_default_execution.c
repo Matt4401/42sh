@@ -13,6 +13,7 @@
 
 #include "execution_tree.h"
 #include "my.h"
+#include "globbings.h"
 
 static int execute_in_child(const command_info_t *command_info, char **command,
     const shell_context_t *shell_context)
@@ -44,6 +45,22 @@ static int execute_builtin_in_parent(char **command,
         shell_context->env, shell_context->history);
 }
 
+static char **get_expanded_command(const exec_tree_t *tree)
+{
+    char **formatted = command_into_string_array(tree->command);
+    char **expanded;
+
+    if (formatted == NULL) {
+        return NULL;
+    }
+    expanded = substitute_globbings_in_args(formatted, true);
+    if (expanded == NULL) {
+        return formatted;
+    }
+    free(formatted);
+    return expanded;
+}
+
 int handle_default_execution(const exec_tree_t *tree,
     const shell_context_t *shell_context)
 {
@@ -54,7 +71,7 @@ int handle_default_execution(const exec_tree_t *tree,
 
     if (command_info == NULL)
         return EXIT_FAILURE;
-    formatted_command = command_into_string_array(tree->command);
+    formatted_command = get_expanded_command(tree);
     if (formatted_command == NULL)
         return EXIT_FAILURE;
     if (command_info->command_type == BUILTIN) {

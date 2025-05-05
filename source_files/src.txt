@@ -20,6 +20,8 @@ command_tokenizing/special_expressions/substitution_getters/get_home_directory.c
 command_tokenizing/special_expressions/substitution_getters/get_last_exit_status.c
 command_tokenizing/special_expressions/substitution_getters/get_last_history_record.c
 command_tokenizing/special_expressions/translate_command.c
+command_tokenizing/special_expressions/globbings/globbing.c
+command_tokenizing/special_expressions/globbings/substitute_globbings.c
 env/add_env_var.c
 env/check_env_var_syntax.c
 env/create_env.c

@@ -117,7 +117,7 @@
     ]
   },
   {
-    "id": 414,
+    "id": 413,
     "name": "Re-execute last command after history clear",
     "setup": [
       "export TERM=xterm ; PATH='/bin:/usr/bin'",

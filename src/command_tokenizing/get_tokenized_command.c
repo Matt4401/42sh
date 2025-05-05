@@ -128,6 +128,44 @@ static int handle_operators(command_token_t *command_token,
     return 0;
 }
 
+static int handle_parentheses(command_token_t *next_token,
+    const char *command, int *idx, int *token_len)
+{
+    int depth = 1;
+    int i = *idx + 1;
+    int content_len = 0;
+
+    while (command[i] != '\0') {
+        if (command[i] == OPENING_PARENTHESIS)
+            depth++;
+        else if (command[i] == CLOSING_PARENTHESIS)
+            depth--;
+        i++;
+        if (depth == 0)
+            break;
+        if (depth < 0) {
+            fprintf(stderr, "Too many '%c's.\n", CLOSING_PARENTHESIS);
+            return -1;
+        }
+    }
+    if (depth > 0) {
+        fprintf(stderr, "Unmatched '%c'\n", OPENING_PARENTHESIS);
+        return -1;
+    }
+    content_len = i - *idx;
+    if (command[i] == CLOSING_PARENTHESIS) {
+        fprintf(stderr, "Too many '%c's.\n", CLOSING_PARENTHESIS);
+        return -1;
+    }
+    if (!concatenate_with_final_token(&next_token->token, command + *idx,
+        content_len))
+        return -1;
+
+    *idx += content_len;
+    *token_len += content_len;
+    return 0;
+}
+
 static command_token_t *get_next_token(const char *command, int *idx)
 {
     command_token_t *next_token = init_command_token();
@@ -137,6 +175,13 @@ static command_token_t *get_next_token(const char *command, int *idx)
     if (next_token == NULL)
         return NULL;
     while (!is_space(command[*idx]) && command[*idx] != '\0') {
+        // if (command[*idx] == OPENING_PARENTHESIS) {
+        //     handler_result = handle_parentheses(next_token, command, idx, &token_len);
+        //     if (handler_result == -1)
+        //         return NULL;
+        //     if (handler_result == 0)
+        //         continue;
+        // }
         handler_result = handle_operators(next_token, command,
             idx, token_len == 0);
         if (handler_result <= 0)
@@ -163,6 +208,7 @@ static bool add_next_token(command_token_node_t **tokenized_command,
             free_tokenized_command(tokenized_command);
             return false;
         }
+        printf("%s\n", next_token->token);
         add_token_node(tokenized_command, next_token);
     } else
         (*idx)++;

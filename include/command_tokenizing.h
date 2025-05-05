@@ -13,6 +13,9 @@
     #include "shell_context.h"
     #include "special_expressions.h"
 
+    #define OPENING_PARENTHESIS '('
+    #define CLOSING_PARENTHESIS ')'
+
 typedef enum {
     SINGLE_QUOTE,
     DOUBLE_QUOTE,

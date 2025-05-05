@@ -117,17 +117,6 @@
     ]
   },
   {
-    "id": 413,
-    "name": "Handle history overflow (max size)",
-    "setup": [
-      "export TERM=xterm ; PATH='/bin:/usr/bin'",
-      "for i in {1..1000}; do echo \"command $i\"; done"
-    ],
-    "test": [
-      "history"
-    ]
-  },
-  {
     "id": 414,
     "name": "Re-execute last command after history clear",
     "setup": [

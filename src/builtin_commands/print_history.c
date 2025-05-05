@@ -20,12 +20,14 @@ void print_each_records(const history_record_t *current_record,
     printf("  %d  %s\n", record_index, current_record->line);
 }
 
-int print_history(char **command, const int nb_args, shell_context_t *shell_context)
+int print_history(char **command, const int nb_args,
+    shell_context_t *shell_context)
 {
     history_record_t *current;
 
     if (command == NULL || nb_args == 0 || shell_context->env == NULL ||
-        shell_context->history == NULL || shell_context->history->records == NULL) {
+        shell_context->history == NULL ||
+        shell_context->history->records == NULL) {
         return EXIT_FAILURE;
     }
     current = *shell_context->history->records;

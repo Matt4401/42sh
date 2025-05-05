@@ -10,9 +10,11 @@
 
 #include "shell_context.h"
 
-int unset_env_var(char **command, const int nb_args, shell_context_t *shell_context)
+int unset_env_var(char **command, const int nb_args,
+    shell_context_t *shell_context)
 {
-    if (command == NULL || nb_args == 0 || shell_context->env == NULL || shell_context->history == NULL)
+    if (command == NULL || nb_args == 0 ||
+        shell_context->env == NULL || shell_context->history == NULL)
         return EXIT_FAILURE;
     if (nb_args < 2) {
         fprintf(stderr, "unsetenv: Too few arguments.\n");

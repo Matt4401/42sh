@@ -11,11 +11,13 @@
 #include "env.h"
 #include "shell_context.h"
 
-int display_env(char **command, const int nb_args, shell_context_t *shell_context)
+int display_env(char **command, const int nb_args,
+    shell_context_t *shell_context)
 {
     const env_var_t *current;
 
-    if (command == NULL || nb_args == 0 || shell_context->env == NULL || shell_context->history == NULL)
+    if (command == NULL || nb_args == 0 ||
+        shell_context->env == NULL || shell_context->history == NULL)
         return EXIT_FAILURE;
     current = *shell_context->env->variables;
     while (current != NULL) {

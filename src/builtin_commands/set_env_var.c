@@ -33,9 +33,11 @@ static int add_var(environment_t *envp, const char *var, const char *value)
     return 0;
 }
 
-int set_env_var(char **command, const int nb_args, shell_context_t *shell_context)
+int set_env_var(char **command, const int nb_args,
+    shell_context_t *shell_context)
 {
-    if (command == NULL || shell_context->env == NULL || nb_args == 0 || shell_context->history == NULL)
+    if (command == NULL || shell_context->env == NULL ||
+        nb_args == 0 || shell_context->history == NULL)
         return EXIT_FAILURE;
     if (nb_args == 1) {
         display_env(command, nb_args, shell_context);
@@ -45,5 +47,6 @@ int set_env_var(char **command, const int nb_args, shell_context_t *shell_contex
         fprintf(stderr, "setenv: Too many arguments.\n");
         return EXIT_FAILURE;
     }
-    return add_var(shell_context->env, command[1], nb_args > 2 ? command[2] : NULL);
+    return add_var(shell_context->env, command[1],
+        nb_args > 2 ? command[2] : NULL);
 }

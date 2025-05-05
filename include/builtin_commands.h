@@ -13,14 +13,22 @@
     #define NB_BUILTIN_COMMANDS 8
     #define MAX_PATH_LENGTH 4096
 
-int my_cd(char **command, int nb_args, shell_context_t *shell_context);
-int display_env(char **command, int nb_args, shell_context_t *shell_context);
-int set_env_var(char **command, int nb_args, shell_context_t *shell_context);
-int unset_env_var(char **command, int nb_args, shell_context_t *shell_context);
-int set_function(char **command, int nb_args, shell_context_t *shell_context);
-int unset_function(char **command, int nb_args, shell_context_t *shell_context);
-int alias_builtin(char **command, int nb_args, shell_context_t *shell_context);
-int print_history(char **command, const int nb_args, shell_context_t *shell_context);
+int my_cd(char **command, int nb_args,
+    shell_context_t *shell_context);
+int display_env(char **command, int nb_args,
+    shell_context_t *shell_context);
+int set_env_var(char **command, int nb_args,
+    shell_context_t *shell_context);
+int unset_env_var(char **command, int nb_args,
+    shell_context_t *shell_context);
+int set_function(char **command, int nb_args,
+    shell_context_t *shell_context);
+int unset_function(char **command, int nb_args,
+    shell_context_t *shell_context);
+int alias_builtin(char **command, int nb_args,
+    shell_context_t *shell_context);
+int print_history(char **command, const int nb_args,
+    shell_context_t *shell_context);
 
 typedef struct {
     char *command;

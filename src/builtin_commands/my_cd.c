@@ -42,20 +42,21 @@ static char *get_target_file(char **command, int nb_args, char *old_pwd,
     return command[1];
 }
 
-int my_cd(char **command, const int nb_args, shell_context_t *shell_context)
+int my_cd(char **command, const int nb_args, shell_context_t *sh_ctx)
 {
     static char old_pwd[MAX_PATH_LENGTH];
     char tmp[MAX_PATH_LENGTH];
     char *target_file;
 
-    if (command == NULL || shell_context->env == NULL || shell_context->history == NULL)
+    if (command == NULL || sh_ctx->env == NULL || sh_ctx->history == NULL)
         return EXIT_FAILURE;
     if (nb_args > 2) {
         fprintf(stderr, "cd: Too many arguments.\n");
         return EXIT_FAILURE;
     }
     getcwd(tmp, sizeof(old_pwd));
-    target_file = get_target_file(command, nb_args, old_pwd, shell_context->env);
+    target_file = get_target_file(command, nb_args,
+        old_pwd, sh_ctx->env);
     if (target_file == NULL)
         return EXIT_FAILURE;
     if (change_dir(target_file) == EXIT_SUCCESS) {

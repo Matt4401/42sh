@@ -22,6 +22,7 @@ const builtin_command_t builtin_commands[] = {
     {"set", &set_function},
     {"unset", &unset_function},
     {"alias", &alias_builtin},
+    {"unalias", &unalias_builtin},
 };
 
 command_info_t *get_command_info(const char *command_name,

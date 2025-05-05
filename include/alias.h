@@ -21,4 +21,7 @@ void add_alias(alias_t **head, const char *name, const char *value);
 void list_aliases(const alias_t *head);
 const char *get_alias_value(const alias_t *head, const char *name);
 
+// Unalias
+void remove_alias(alias_t **head, const char *name);
+
 #endif /* !ALIAS_H_ */

@@ -6,3 +6,4 @@ env_tests.c
 execution_tests.c
 history_tests.c
 globbings/tests_question_mark.c
+unalias_tests.c

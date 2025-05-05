@@ -15,16 +15,19 @@
 #include "alias.h"
 #include "shell_context.h"
 
-int unalias_builtin(char **command, int nb_args, shell_context_t *shell_context)
+int unalias_builtin(char **command, int nb_args,
+    shell_context_t *shell_context)
 {
+    size_t len;
+    char *alias_name;
+
     if (nb_args < 2) {
         fprintf(stderr, "unalias: usage: unalias name [name ...]\n");
         return 1;
     }
-
     for (int i = 1; i < nb_args; i++) {
-        char *alias_name = command[i];
-        size_t len = strlen(alias_name);
+        alias_name = command[i];
+        len = strlen(alias_name);
         if (len >= 2 && alias_name[0] == '"' && alias_name[len - 1] == '"') {
             alias_name[len - 1] = '\0';
             alias_name++;

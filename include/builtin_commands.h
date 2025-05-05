@@ -30,7 +30,7 @@ int alias_builtin(char **command, int nb_args,
 int print_history(char **command, const int nb_args,
     shell_context_t *shell_context);
 int unalias_builtin(char **command, int nb_args,
-        shell_context_t *shell_context);
+    shell_context_t *shell_context);
 
 typedef struct {
     char *command;

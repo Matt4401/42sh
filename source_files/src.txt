@@ -83,3 +83,7 @@ env/locals_variables/unset.c
 env/path_converstions.c
 env/update_env_path.c
 env/update_local_path.c
+command_tokenizing/specials_tokenizations/tokenized_parenthesis.c
+command_tokenizing/specials_tokenizations/tokenized_backticks.c
+command_tokenizing/specials_tokenizations/tokenized_inhibitors.c
+command_tokenizing/specials_tokenizations/tokenized_operators.c

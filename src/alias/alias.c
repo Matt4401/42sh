@@ -43,7 +43,10 @@ void add_alias(alias_t **head, const char *name, const char *value)
 void list_aliases(const alias_t *head)
 {
     while (head) {
-        printf("alias %s %s\n", head->name, head->value);
+        if (strchr(head->value, ' '))
+            printf("%s\t(%s)\n", head->name, head->value);
+        else
+            printf("%s\t%s\n", head->name, head->value);
         head = head->next;
     }
     fflush(stdout);

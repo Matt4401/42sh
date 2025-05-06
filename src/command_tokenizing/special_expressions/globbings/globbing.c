@@ -54,7 +54,7 @@ char **handle_globbings(const char *pattern, const char *command,
 
     if (strcmp(pattern, "$?") == 0)
         return NULL;
-    glob_status = glob(pattern, 0, NULL, &globbuf);
+    glob_status = glob(pattern, GLOB_BRACE, NULL, &globbuf);
     if (glob_status != 0) {
         if (show_error)
             handle_glob_error(glob_status, command);

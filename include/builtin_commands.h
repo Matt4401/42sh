@@ -10,7 +10,7 @@
 
     #include "shell_context.h"
 
-    #define NB_BUILTIN_COMMANDS 8
+    #define NB_BUILTIN_COMMANDS 9
     #define MAX_PATH_LENGTH 4096
 
 int my_cd(char **command, int nb_args,
@@ -28,6 +28,8 @@ int unset_function(char **command, int nb_args,
 int alias_builtin(char **command, int nb_args,
     shell_context_t *shell_context);
 int print_history(char **command, const int nb_args,
+    shell_context_t *shell_context);
+int unalias_builtin(char **command, int nb_args,
     shell_context_t *shell_context);
 
 typedef struct {

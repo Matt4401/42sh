@@ -1,8 +1,11 @@
 alias/alias.c
+alias/subsitute_aliases.c
+alias/unalias.c
 builtin_commands/alias_builtin.c
 builtin_commands/display_env.c
 builtin_commands/my_cd.c
 builtin_commands/set_env_var.c
+builtin_commands/unalias_builtin.c
 builtin_commands/unset_env_var.c
 command_tokenizing/add_inhibitor_interval.c
 command_tokenizing/add_token_node.c

@@ -252,5 +252,28 @@
     "test": [
       "echo test?"
     ]
+  },
+  {
+    "id": 927,
+    "name": "Match files with another command",
+    "setup": ["touch test1 test2 testA"],
+    "teardown": ["rm -f test1 test2 testA"],
+    "test": [
+      "ls test?; cat test1"
+    ]
+  },
+  {
+    "id": 928,
+    "name": "Verif error message when no files match",
+    "test": [
+      "ls sdf??"
+    ]
+  },
+  {
+    "id": 929,
+    "name": "Verif error message with complex command",
+    "test": [
+      "echo coucou; ls zqsaf??"
+    ]
   }
 ]

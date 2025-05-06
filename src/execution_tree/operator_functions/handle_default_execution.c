@@ -56,7 +56,7 @@ static char **get_expanded_command(const exec_tree_t *tree)
     }
     expanded = substitute_globbings_in_args(formatted, true);
     if (expanded == NULL) {
-        return formatted;
+        return NULL;
     }
     free(formatted);
     return expanded;

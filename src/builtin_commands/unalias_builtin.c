@@ -6,7 +6,6 @@
 */
 
 #include <stdio.h>
-#include <string.h>
 #include "alias.h"
 #include "shell_context.h"
 

@@ -10,11 +10,6 @@
 #include "alias.h"
 #include "shell_context.h"
 
-#include <stdio.h>
-#include <string.h>
-#include "alias.h"
-#include "shell_context.h"
-
 int unalias_builtin(char **command, int nb_args,
     shell_context_t *shell_context)
 {

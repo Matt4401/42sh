@@ -40,7 +40,7 @@ static int count_expanded(char **expanded)
     return count;
 }
 
-static int count_expanded_args(char **args, bool show_error)
+static int count_expanded_args(char **args)
 {
     int count = 0;
     char **expanded;
@@ -71,7 +71,7 @@ static int copy_expanded_to_result(char **expanded, char **result, int index)
 
 char **substitute_globbings_in_args(char **args, bool show_error)
 {
-    int new_size = count_expanded_args(args, show_error);
+    int new_size = count_expanded_args(args);
     char **result = malloc(sizeof(char *) * (new_size + 1));
     char **expanded;
     int index = 0;

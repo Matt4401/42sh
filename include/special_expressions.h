@@ -20,6 +20,17 @@
 
     #define MAX_INT_LEN 12
 
+    #define BS_NEWLINE        '\n'
+    #define BS_TAB            '\t'
+    #define BS_CARRIAGERETURN '\r'
+    #define BS_BACKSPACE      '\b'
+    #define BS_BELL           '\a'
+    #define BS_FORMFEED       '\f'
+    #define BS_VERTICALTAB    '\v'
+    #define BS_BACKSLASH      '\\'
+    #define BS_DOUBLEQUOTE    '"'
+    #define BS_SINGLEQUOTE    '\''
+    #define BS_NULL           '\0'
 
 
     #include "history.h"
@@ -40,7 +51,7 @@ special_expr_t **get_special_expr(const environment_t *envp,
 int get_translated_string_size(char *command,
     special_expr_t **special_expressions);
 char *handle_special_expr(char *command, special_expr_t **special_expressions);
-
+char *manage_backslashs(const char *input);
 
 
 history_record_t *get_last_history_record(const history_t *history);

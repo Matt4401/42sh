@@ -46,20 +46,43 @@ static int execute_builtin_in_parent(char **command,
         (shell_context_t *)shell_context);
 }
 
-static char **get_expanded_command(const exec_tree_t *tree)
+static char **expand_command(const exec_tree_t *tree)
 {
     char **formatted = command_into_string_array(tree->command);
     char **expanded;
 
-    if (formatted == NULL) {
+    if (formatted == NULL)
         return NULL;
-    }
     expanded = substitute_globbings_in_args(formatted, true);
     if (expanded == NULL) {
-        return formatted;
-    }
-    free(formatted);
+        expanded = formatted;
+    } else
+        free(formatted);
     return expanded;
+}
+
+static char **unescape_command_arguments(char **expanded)
+{
+    char *unescaped = NULL;
+
+    for (int i = 0; expanded[i] != NULL; i++) {
+        unescaped = NULL;
+        unescaped = manage_backslashs(expanded[i]);
+        if (unescaped) {
+            free(expanded[i]);
+            expanded[i] = unescaped;
+        }
+    }
+    return expanded;
+}
+
+static char **get_expanded_command(const exec_tree_t *tree)
+{
+    char **expanded = expand_command(tree);
+
+    if (expanded == NULL)
+        return NULL;
+    return unescape_command_arguments(expanded);
 }
 
 int handle_default_execution(const exec_tree_t *tree,

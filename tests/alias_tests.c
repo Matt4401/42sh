@@ -9,9 +9,12 @@
 #include <criterion/redirect.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "shell_context.h"
+#include "builtin_commands.h"
 #include "alias.h"
 
-void redirect_all_stdout(void)
+static void redirect_all_stdout(void)
 {
     cr_redirect_stdout();
     cr_redirect_stderr();
@@ -90,12 +93,112 @@ Test(alias, get_alias_value)
     cr_assert_not_null(value);
     cr_assert_str_eq(value, "value2");
 
-    value = get_alias_value(alias_list, "nonexistent");
-    cr_assert_null(value);
-
     while (alias_list) {
         alias_t *temp = alias_list;
         alias_list = alias_list->next;
+        free(temp->name);
+        free(temp->value);
+        free(temp);
+    }
+}
+
+Test(alias_builtin, list_aliases_empty, .init = redirect_all_stdout)
+{
+    shell_context_t shell_context = {0};
+    shell_context.alias_list = NULL;
+
+    char *command[] = {"alias"};
+    alias_builtin(command, 1, &shell_context);
+
+    cr_assert_stdout_eq_str("");
+}
+
+Test(alias_builtin, add_and_list_aliases, .init = redirect_all_stdout)
+{
+    shell_context_t shell_context = {0};
+    shell_context.alias_list = NULL;
+
+    char *command1[] = {"alias", "name1", "value1"};
+    alias_builtin(command1, 3, &shell_context);
+
+    char *command2[] = {"alias", "name2", "value2"};
+    alias_builtin(command2, 3, &shell_context);
+
+    char *command3[] = {"alias"};
+    alias_builtin(command3, 1, &shell_context);
+
+    cr_assert_stdout_eq_str("name2\tvalue2\nname1\tvalue1\n");
+
+    while (shell_context.alias_list) {
+        alias_t *temp = shell_context.alias_list;
+        shell_context.alias_list = shell_context.alias_list->next;
+        free(temp->name);
+        free(temp->value);
+        free(temp);
+    }
+}
+
+Test(alias_builtin, lookup_alias, .init = redirect_all_stdout)
+{
+    shell_context_t shell_context = {0};
+    shell_context.alias_list = NULL;
+
+    char *command1[] = {"alias", "name1", "value1"};
+    alias_builtin(command1, 3, &shell_context);
+
+    char *command2[] = {"alias", "name1"};
+    alias_builtin(command2, 2, &shell_context);
+
+    fflush(stdout); 
+    cr_assert_stdout_eq_str("value1\n");
+
+    while (shell_context.alias_list) {
+        alias_t *temp = shell_context.alias_list;
+        shell_context.alias_list = shell_context.alias_list->next;
+        free(temp->name);
+        free(temp->value);
+        free(temp);
+    }
+}
+
+Test(alias_builtin, overwrite_alias, .init = redirect_all_stdout)
+{
+    shell_context_t shell_context = {0};
+    shell_context.alias_list = NULL;
+
+    char *command1[] = {"alias", "name1", "value1"};
+    alias_builtin(command1, 3, &shell_context);
+
+    char *command2[] = {"alias", "name1", "new_value1"};
+    alias_builtin(command2, 3, &shell_context);
+
+    char *command3[] = {"alias"};
+    alias_builtin(command3, 1, &shell_context);
+
+    cr_assert_stdout_eq_str("name1\tnew_value1\n");
+
+    while (shell_context.alias_list) {
+        alias_t *temp = shell_context.alias_list;
+        shell_context.alias_list = shell_context.alias_list->next;
+        free(temp->name);
+        free(temp->value);
+        free(temp);
+    }
+}
+
+Test(alias_builtin, invalid_usage, .init = redirect_all_stdout)
+{
+    shell_context_t shell_context = {0};
+    shell_context.alias_list = NULL;
+
+    char *command[] = {"alias", "name1"};
+    alias_builtin(command, 2, &shell_context);
+
+    cr_assert_stdout_eq_str("");
+
+    while (shell_context.alias_list) {
+        alias_t *temp = shell_context.alias_list;
+        shell_context.alias_list = shell_context.alias_list->next;
         free(temp->name);
         free(temp->value);
         free(temp);

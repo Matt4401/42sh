@@ -61,7 +61,7 @@ static char **expand_command(const exec_tree_t *tree)
     return expanded;
 }
 
-static bool command_in_quotes(command_token_t *token)
+bool command_in_quotes(command_token_t *token)
 {
     inhibitor_interval_t interval;
 
@@ -77,7 +77,7 @@ static bool command_in_quotes(command_token_t *token)
     return false;
 }
 
-static char **replace_expanded(int i, char **expanded)
+char **replace_expanded(int i, char **expanded)
 {
     char *unescaped = NULL;
 
@@ -89,7 +89,7 @@ static char **replace_expanded(int i, char **expanded)
     return expanded;
 }
 
-static char **unescape_command_arguments(char **expanded,
+char **unescape_command_arguments(char **expanded,
     command_token_node_t *head)
 {
     command_token_node_t *current = head;

@@ -65,6 +65,9 @@ int get_translated_string_size(char *command,
     special_expr_t **special_expressions);
 char *handle_special_expr(char *command, special_expr_t **special_expressions);
 char *manage_backslashs(const char *input);
+char get_backslashs_replacement(char c);
+void process_backslash_sequence(backslash_ctx_t *ctx);
+backslash_ctx_t init_ctx_struct(char *input, int len, char *result);
 
 
 history_record_t *get_last_history_record(const history_t *history);

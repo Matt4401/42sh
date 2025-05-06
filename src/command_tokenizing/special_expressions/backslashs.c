@@ -24,7 +24,7 @@ const backslashs_t backslashs_table[] = {
     { '0', BS_NULL },
 };
 
-static char get_backslashs_replacement(char c)
+char get_backslashs_replacement(char c)
 {
     size_t table_size = sizeof(backslashs_table) / sizeof(backslashs_t);
 
@@ -35,7 +35,7 @@ static char get_backslashs_replacement(char c)
     return 0;
 }
 
-static void process_backslash_sequence(backslash_ctx_t *ctx)
+void process_backslash_sequence(backslash_ctx_t *ctx)
 {
     char mapped;
 
@@ -58,7 +58,7 @@ static void process_backslash_sequence(backslash_ctx_t *ctx)
     }
 }
 
-static backslash_ctx_t init_ctx_struct(char *input, int len, char *result)
+backslash_ctx_t init_ctx_struct(char *input, int len, char *result)
 {
     backslash_ctx_t ctx = {
         .input = input,

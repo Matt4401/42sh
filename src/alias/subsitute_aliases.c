@@ -27,8 +27,11 @@ static char *replace_aliases_in_token(const char *token, alias_t *alias_list)
 
 static void append_token_to_result(char *result, const char *token)
 {
-    strcat(result, token);
-    strcat(result, " ");
+    size_t remaining_space = MAX_INPUT_LENGTH - strlen(result) - 1;
+
+    strncat(result, token, remaining_space);
+    remaining_space = MAX_INPUT_LENGTH - strlen(result) - 1;
+    strncat(result, " ", remaining_space);
 }
 
 static void process_tokens(char *input, alias_t *alias_list, char *result)

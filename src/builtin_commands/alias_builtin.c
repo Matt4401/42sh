@@ -29,6 +29,10 @@ static void handle_alias_assignment(alias_t **alias_list,
     size_t total_length = 0;
     char *value = NULL;
 
+    if (strcmp(name, "alias") == 0) {
+        fprintf(stderr, "alias: Too dangerous to alias that.\n");
+        return;
+    }
     if (name && value_parts && value_count > 0) {
         for (int i = 0; i < value_count; i++)
             total_length += strlen(value_parts[i]) + 1;

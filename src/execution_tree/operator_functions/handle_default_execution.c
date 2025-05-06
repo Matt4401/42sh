@@ -14,6 +14,7 @@
 #include "execution_tree.h"
 #include "my.h"
 #include "globbings.h"
+#include "shell_context.h"
 
 static int execute_in_child(const command_info_t *command_info, char **command,
     const shell_context_t *shell_context)
@@ -42,7 +43,7 @@ static int execute_builtin_in_parent(char **command,
     if (builtin_ref == NULL)
         return EXIT_FAILURE;
     return builtin_ref->associated_function(command, get_nb_args(command),
-        shell_context->env, shell_context->history);
+        (shell_context_t *)shell_context);
 }
 
 static char **get_expanded_command(const exec_tree_t *tree)

@@ -109,14 +109,14 @@ static void init_shell_vars(local_variable_t **vars)
     int lvl = shlvl ? atoi(shlvl) + 1 : 1;
     char *shlvl_buf = malloc(sizeof(char) * get_positive_int_length(lvl));
 
-    add_intern_var(vars, "shell", shell ? shell : "/bin/tcsh");
+    add_intern_var(vars, "shell", shell ? shell : "/bin/42sh");
     if (shlvl_buf) {
         snprintf(shlvl_buf, get_positive_int_length(lvl), "%d", lvl);
         add_intern_var(vars, "shlvl", shlvl_buf);
         free(shlvl_buf);
     }
     add_intern_var(vars, "status", "0");
-    add_intern_var(vars, "tcsh", "6.24.10");
+    add_intern_var(vars, "42sh", "6.24.10");
 }
 
 static void init_system_vars(local_variable_t **vars, bool is_default_env,
@@ -131,7 +131,7 @@ static void init_system_vars(local_variable_t **vars, bool is_default_env,
     add_intern_var(vars, "tty", tty_path ? tty_path : "unknown");
     add_intern_var(vars, "uid", getenv("UID") ? getenv("UID") : "1000");
     add_intern_var(vars, "user", user);
-    add_intern_var(vars, "version", "tcsh 6.24.10 (Astron) 2023-04-14 (x86_6"
+    add_intern_var(vars, "version", "42sh 6.24.10 (Astron) 2023-04-14 (x86_6"
         "4-unknown-linux) options wide,nls,dl,al,kan,sm,rh,nd,color,filec");
 }
 

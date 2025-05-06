@@ -1,9 +1,8 @@
-command_tokenizing/tests_starts_with_operator.c
+alias_tests.c
 execution_tree/tests_get_binary.c
 execution_tree/tests_get_builtin_reference.c
 execution_tree/tests_get_command_info.c
 env_tests.c
 execution_tests.c
 history_tests.c
-locals_variables_tests.c
 globbings/tests_question_mark.c

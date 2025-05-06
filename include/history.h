@@ -12,8 +12,6 @@
 
     #include <time.h>
 
-    #include "env.h"
-
 typedef struct history_record {
     char *line;
     time_t execution_time;
@@ -29,6 +27,5 @@ typedef struct {
 history_t *create_history(void);
 void add_history_record(history_t *history, const char *command);
 void free_history(history_t *history);
-int print_history(char **command, int nb_args, environment_t *envp,
-    history_t *history);
+
 #endif //HISTORY_H

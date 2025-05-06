@@ -11,7 +11,7 @@
 char **expand_globbing(const char *token, const char *command, bool show_error)
 {
     for (int i = 0; token[i] != '\0'; i++) {
-        if (token[i] == '?' || token[i] == '[') {
+        if (token[i] == '?' || token[i] == '[' || token[i] == '*') {
             return handle_globbings(token, command, show_error);
         }
     }

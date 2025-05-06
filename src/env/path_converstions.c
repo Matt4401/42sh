@@ -10,14 +10,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-char *tcsh_to_env_path(char *tcsh_input)
+char *local_to_env_path_format(char *local_path)
 {
-    size_t len = strlen(tcsh_input);
+    size_t len = strlen(local_path);
     char *converted = NULL;
 
-    if (len < 2 || tcsh_input[0] != '(' || tcsh_input[len - 1] != ')')
+    if (len < 2 || local_path[0] != '(' || local_path[len - 1] != ')')
         return NULL;
-    converted = strndup(tcsh_input + 1, len - 2);
+    converted = strndup(local_path + 1, len - 2);
     if (!converted)
         return NULL;
     for (int i = 0; converted[i]; i++)
@@ -26,9 +26,9 @@ char *tcsh_to_env_path(char *tcsh_input)
     return converted;
 }
 
-char *env_to_tcsh_path(char *env_input)
+char *env_to_local_path_format(char *env_path)
 {
-    size_t len = strlen(env_input);
+    size_t len = strlen(env_path);
     char *converted = malloc(len + PARENTHESIS_SIZE + 1);
     int j = 1;
 
@@ -36,10 +36,10 @@ char *env_to_tcsh_path(char *env_input)
         return NULL;
     converted[0] = '(';
     for (int i = 0; i < (int)len; i++) {
-        if (env_input[i] == ':')
+        if (env_path[i] == ':')
             converted[j] = ' ';
         else
-            converted[j] = env_input[i];
+            converted[j] = env_path[i];
         j++;
     }
     converted[j] = ')';
@@ -53,7 +53,7 @@ char *convert_path_format(char *input)
     if (!input || strlen(input) == 0)
         return NULL;
     if (input[0] == '(' && input[strlen(input) - 1] == ')')
-        return tcsh_to_env_path(input);
+        return local_to_env_path_format(input);
     else
-        return env_to_tcsh_path(input);
+        return env_to_local_path_format(input);
 }

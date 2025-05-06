@@ -9,16 +9,17 @@
 #include <stdlib.h>
 
 #include "env.h"
-#include "history.h"
+#include "shell_context.h"
 
-int display_env(char **command, const int nb_args, const environment_t *envp,
-    const history_t *history)
+int display_env(char **command, const int nb_args,
+    shell_context_t *shell_context)
 {
     const env_var_t *current;
 
-    if (command == NULL || nb_args == 0 || envp == NULL || history == NULL)
+    if (command == NULL || nb_args == 0 ||
+        shell_context->env == NULL || shell_context->history == NULL)
         return EXIT_FAILURE;
-    current = *envp->variables;
+    current = *shell_context->env->variables;
     while (current != NULL) {
         printf("%s=%s\n", current->var, current->value);
         current = current->next;

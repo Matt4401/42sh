@@ -46,20 +46,72 @@ static int execute_builtin_in_parent(char **command,
         (shell_context_t *)shell_context);
 }
 
-static char **get_expanded_command(const exec_tree_t *tree)
+static char **expand_command(const exec_tree_t *tree)
 {
     char **formatted = command_into_string_array(tree->command);
     char **expanded;
 
-    if (formatted == NULL) {
+    if (formatted == NULL)
         return NULL;
-    }
     expanded = substitute_globbings_in_args(formatted, true);
     if (expanded == NULL) {
         return NULL;
     }
     free(formatted);
     return expanded;
+}
+
+bool command_in_quotes(command_token_t *token)
+{
+    inhibitor_interval_t interval;
+
+    if (!token || !token->inhibitor_intervals)
+        return false;
+    for (int i = 0; i < token->nb_intervals; i++) {
+        interval = token->inhibitor_intervals[i];
+        if (interval.opening_idx == 0 &&
+            interval.closing_idx == (int)(strlen(token->token) - 1)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+char **replace_expanded(int i, char **expanded)
+{
+    char *unescaped = NULL;
+
+    unescaped = manage_backslashs(expanded[i]);
+    if (unescaped) {
+        free(expanded[i]);
+        expanded[i] = unescaped;
+    }
+    return expanded;
+}
+
+char **unescape_command_arguments(char **expanded,
+    command_token_node_t *head)
+{
+    command_token_node_t *current = head;
+    int i = 0;
+
+    while (expanded[i] && current) {
+        if (command_in_quotes(current->command_token)) {
+            expanded = replace_expanded(i, expanded);
+        }
+        current = current->next;
+        i++;
+    }
+    return expanded;
+}
+
+static char **get_expanded_command(const exec_tree_t *tree)
+{
+    char **expanded = expand_command(tree);
+
+    if (expanded == NULL)
+        return NULL;
+    return unescape_command_arguments(expanded, *tree->command);
 }
 
 int handle_default_execution(const exec_tree_t *tree,

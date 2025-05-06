@@ -120,38 +120,38 @@
   },
   {
     "id": 913,
-    "name": "Match files with brackets in the name",
-    "setup": ["touch file[1]"],
-    "teardown": ["rm -f file[1]"],
+    "name": "Multiple escape sequences mixed",
+    "setup": [],
+    "teardown": [],
     "test": [
-      "echo file\\[1\\]"
+      "echo line1\\nline2\\t\\cut\b\\"
     ]
   },
   {
     "id": 914,
-    "name": "Match files with curly braces in the name",
-    "setup": ["touch file{1}"],
-    "teardown": ["rm -f file{1}"],
+    "name": "Backslash and escaped quotes together",
+    "setup": [],
+    "teardown": [],
     "test": [
-      "echo file\\{1\\}"
+      "echo \\\"\\\\path\\\\to\\\\file\\\""
     ]
   },
   {
     "id": 915,
-    "name": "Match files with spaces in the name",
-    "setup": ["touch 'file with spaces'"],
-    "teardown": ["rm -f 'file with spaces'"],
+    "name": "Backspace and bell inside string",
+    "setup": [],
+    "teardown": [],
     "test": [
-      "echo file\\ with\\ spaces"
+      "echo abc\\b\\aXYZ"
     ]
   },
   {
     "id": 916,
-    "name": "Match files with special characters",
-    "setup": ["touch file@#$%"],
-    "teardown": ["rm -f file@#$%"],
+    "name": "Embedded escape with tab and newline",
+    "setup": [],
+    "teardown": [],
     "test": [
-      "echo file@#$%"
+      "echo \"\\tTabbed line\\nNext line\""
     ]
   },
   {

@@ -29,7 +29,7 @@ char get_backslashs_replacement(char c)
     size_t table_size = sizeof(backslashs_table) / sizeof(backslashs_t);
 
     for (size_t i = 0; i < table_size; i++) {
-        if (backslashs_table[i].patern == c)
+        if (backslashs_table[i].pattern == c)
             return backslashs_table[i].replacement;
     }
     return 0;

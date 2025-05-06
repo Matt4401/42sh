@@ -44,7 +44,7 @@ typedef struct {
 } special_expr_t;
 
 typedef struct {
-    char patern;
+    char pattern;
     char replacement;
 } backslashs_t;
 

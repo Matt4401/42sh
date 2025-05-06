@@ -137,5 +137,16 @@
       "alias test echo second",
       "test"
     ]
+  },
+  {
+    "id": 15,
+    "name": "Remove multiple aliases with same name",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "alias test1 echo first",
+      "alias test1 echo second",
+      "unalias test1",
+      "alias"
+    ]
   }
 ]

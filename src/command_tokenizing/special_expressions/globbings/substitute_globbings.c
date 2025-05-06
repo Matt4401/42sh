@@ -49,7 +49,7 @@ static int count_expanded_args(char **args, bool show_error)
         return 0;
     }
     for (int i = 0; args[i] != NULL; i++) {
-        expanded = expand_globbing(args[i], args[i], show_error);
+        expanded = expand_globbing(args[i], args[i], false);
         if (expanded != NULL) {
             count += count_expanded(expanded);
             free_expanded(expanded);
@@ -79,7 +79,7 @@ char **substitute_globbings_in_args(char **args, bool show_error)
     if (result == NULL || args == NULL)
         return NULL;
     for (int i = 0; args[i] != NULL; i++) {
-        expanded = expand_globbing(args[i], args[i], false);
+        expanded = expand_globbing(args[i], args[0], show_error);
         if (expanded != NULL) {
             index = copy_expanded_to_result(expanded, result, index);
             free_expanded(expanded);

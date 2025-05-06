@@ -71,7 +71,7 @@ static int add_inhibitor_content(const inhibitor_t *inhibitor_ref,
         inhibitor_content_len++;
     }
     if (command[inhibitor_content_len] == '\0') {
-        fprintf(stderr, "Unmatched '%s'\n", inhibitor_ref->opening_str);
+        fprintf(stderr, "Unmatched '%s'.\n", inhibitor_ref->opening_str);
         return -1;
     }
     concatenate_with_final_token(final_token, command, inhibitor_content_len);

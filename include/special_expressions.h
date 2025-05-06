@@ -43,6 +43,19 @@ typedef struct {
     char *error_message;
 } special_expr_t;
 
+typedef struct {
+    char patern;
+    char replacement;
+} backslashs_t;
+
+typedef struct {
+    char *input;
+    char *result;
+    size_t len;
+    size_t i;
+    size_t j;
+} backslash_ctx_t;
+
 special_expr_t *find_special_expr(const char *expression,
     special_expr_t **special_expressions);
 void free_special_expr(special_expr_t **special_expressions);

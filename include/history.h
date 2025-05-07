@@ -11,6 +11,7 @@
     #define NB_RECORDS_TO_PRINT 100
 
     #include <time.h>
+    #include <ctype.h>
 
 typedef struct history_record {
     char *line;

@@ -128,10 +128,12 @@ static void handle_special_character(autocomplete_context_t *ctx, char c)
     }
 }
 
-void process_input(char *input, int *length, int *cursor_pos)
+void process_input(char *input, int *length,
+    int *cursor_pos, history_t *history)
 {
     char c;
     static bool last_was_tab = false;
+    history_record_t *current_history_record = NULL;
     autocomplete_context_t ctx = {input, length, cursor_pos, &last_was_tab,
         NULL, 0, NULL, 0};
 
@@ -141,7 +143,7 @@ void process_input(char *input, int *length, int *cursor_pos)
         if (c == 127)
             delete_character(ctx.input, ctx.length, ctx.cursor_pos);
         if (c == 27)
-            handle_escape_sequence(ctx.cursor_pos, *ctx.length);
+            handle_escape_sequence(&ctx, history, &current_history_record);
         if (c < 32)
             handle_special_character(&ctx, c);
         if (c >= 32 && c <= 126) {

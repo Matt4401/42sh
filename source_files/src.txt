@@ -66,6 +66,7 @@ execution_tree/split_command.c
 history/add_history_record.c
 history/create_history.c
 history/free_history.c
+history/navigate_history.c
 history/print_history.c
 line_edition/autocomplete_display.c
 line_edition/autocomplete_utils.c

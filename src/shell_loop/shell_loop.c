@@ -41,7 +41,7 @@ static void handle_sigint([[maybe_unused]] int signal)
     generate_command_prompt();
 }
 
-static char *get_input(void)
+static char *get_input(history_t *history)
 {
     char *input = malloc(MAX_INPUT_LENGTH);
     int length = 0;
@@ -53,7 +53,7 @@ static char *get_input(void)
     signal(SIGINT, handle_sigint);
     enable_raw_mode();
     generate_command_prompt();
-    process_input(input, &length, &cursor_pos);
+    process_input(input, &length, &cursor_pos, history);
     disable_raw_mode();
     return input;
 }
@@ -89,18 +89,18 @@ int shell_loop(shell_context_t *shell_context)
 
     if (!isatty(STDIN_FILENO))
         return handle_non_interactive_mode(shell_context);
-    input = get_input();
+    input = get_input(shell_context->history);
     while (input != NULL && strcmp(input, "exit") != 0) {
         if (strlen(input) == 0 || is_empty_command(input)) {
             free(input);
-            input = get_input();
+            input = get_input(shell_context->history);
             continue;
         }
         subsitute_aliases(input, shell_context->alias_list);
         shell_context->last_exit_status =
             handle_execution(input, shell_context);
         free(input);
-        input = get_input();
+        input = get_input(shell_context->history);
     }
     free(input);
     return shell_context->last_exit_status;

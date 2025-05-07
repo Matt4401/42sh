@@ -5,8 +5,12 @@
 ** cursor_move
 */
 
+
+#include "history.h"
 #include "line_edition.h"
+
 #include <stdbool.h>
+#include <string.h>
 #include <unistd.h>
 #include <termios.h>
 
@@ -42,14 +46,37 @@ void move_cursor_to_end(int *cursor_pos, int length)
     }
 }
 
-void handle_escape_sequence(int *cursor_pos, int length)
+static void handle_history_navigation(autocomplete_context_t *ctx,
+    history_record_t **current_history_record,
+    history_record_t *(*navigate)(history_record_t *), history_t *history)
+{
+    if (history && current_history_record) {
+        *current_history_record = navigate(*current_history_record);
+        if (*current_history_record) {
+            strcpy(ctx->input, (*current_history_record)->line);
+            *ctx->length = strlen(ctx->input);
+            *ctx->cursor_pos = *ctx->length;
+            write(1, CLEAR_LINE, 4);
+            write(1, ctx->input, *ctx->length);
+        }
+    }
+}
+
+void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history,
+    history_record_t **current_history_record)
 {
     char seq[2];
 
     if (read(0, seq, 2) == 2 && seq[0] == '[') {
         if (seq[1] == 'D')
-            move_cursor_left(cursor_pos);
+            move_cursor_left(ctx->cursor_pos);
         if (seq[1] == 'C')
-            move_cursor_right(cursor_pos, length);
+            move_cursor_right(ctx->cursor_pos, *ctx->length);
+        if (seq[1] == 'A')
+            handle_history_navigation(ctx, current_history_record,
+            get_previous_history_record, history);
+        if (seq[1] == 'B')
+            handle_history_navigation(ctx, current_history_record,
+            get_next_history_record, history);
     }
 }

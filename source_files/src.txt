@@ -7,6 +7,7 @@ builtin_commands/my_cd.c
 builtin_commands/set_env_var.c
 builtin_commands/unalias_builtin.c
 builtin_commands/unset_env_var.c
+builtin_commands/where_builtin.c
 command_tokenizing/add_inhibitor_interval.c
 command_tokenizing/add_token_node.c
 command_tokenizing/command_into_string_array.c

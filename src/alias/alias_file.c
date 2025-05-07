@@ -54,8 +54,10 @@ static void parse_alias_line(const char *line, alias_t **alias_list)
         return;
     if (strncmp(line_copy, "alias ", 6) == 0) {
         extract_alias_name_value(line_copy, &name, &value);
-        if (name && value)
+        if (name && *name != '\0' && value && *value != '\0')
             add_alias(alias_list, name, value);
+        else
+            fprintf(stderr, "Error: Invalid alias definition: '%s'\n", line);
     }
     free(line_copy);
 }

@@ -8,7 +8,13 @@
 
 static int error_message(const char *pattern)
 {
-    printf("%s: Event not found.\n", pattern);
+    if (pattern[0] == '!' && pattern[1] == '!') {
+        printf("0: Event not found.\n");
+    } else if (pattern[0] == '!' && pattern[1] != ' ') {
+        printf("%s: Event not found.\n", pattern + 1);
+    } else {
+        printf("%s: Command not found.\n", pattern);
+    }
     return EXIT_FAILURE;
 }
 

@@ -56,7 +56,8 @@ static void handle_history_navigation(autocomplete_context_t *ctx,
             strcpy(ctx->input, (*current_history_record)->line);
             *ctx->length = strlen(ctx->input);
             *ctx->cursor_pos = *ctx->length;
-            write(1, CLEAR_LINE, 4);
+            for (int i = 0; i < *ctx->length; i++)
+                write(1, "\b \b", 3);
             write(1, ctx->input, *ctx->length);
         }
     }

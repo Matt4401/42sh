@@ -11,6 +11,7 @@
 
     #define PATH_ENV_VAR "PATH"
     #define LOCAL_PATH_VAR "path"
+    #define MAX_CMD_RESULT 4096
 
     #include <sys/types.h>
 

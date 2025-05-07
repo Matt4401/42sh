@@ -1,0 +1,128 @@
+[
+  {
+    "id": 400,
+    "name": "Test where for an existing command (ls)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "where ls"
+    ]
+  },
+  {
+    "id": 401,
+    "name": "Test which for an existing command (ls)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "which ls"
+    ]
+  },
+  {
+    "id": 402,
+    "name": "Test where for a non-existent command",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "where nonexistentcmd"
+    ]
+  },
+  {
+    "id": 403,
+    "name": "Test which for a non-existent command",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "which nonexistentcmd"
+    ]
+  },
+  {
+    "id": 404,
+    "name": "Test where for a built-in shell command (cd)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "where cd"
+    ]
+  },
+  {
+    "id": 405,
+    "name": "Test which for a built-in shell command (cd)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "which cd"
+    ]
+  },
+  {
+    "id": 406,
+    "name": "Test where for a command with multiple paths (echo)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "where cat"
+    ]
+  },
+  {
+    "id": 407,
+    "name": "Test which for a command with multiple paths (echo)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "which echo"
+    ]
+  },
+  {
+    "id": 408,
+    "name": "Test where for an alias (alias ll='ls -l')",
+    "setup": [
+      "alias ll='ls -l'; export TERM=xterm ; PATH='/bin:/usr/bin'"
+    ],
+    "test": [
+      "where ll"
+    ]
+  },
+  {
+    "id": 409,
+    "name": "Test which for an alias (alias ll='ls -l')",
+    "setup": [
+      "alias ll='ls -l'; export TERM=xterm ; PATH='/bin:/usr/bin'"
+    ],
+    "test": [
+      "which ll"
+    ]
+  },
+  {
+    "id": 410,
+    "name": "Test where for a command with invalid characters",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "where invalid@cmd"
+    ]
+  },
+  {
+    "id": 411,
+    "name": "Test which for a command with invalid characters",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "which invalid@cmd"
+    ]
+  },
+  {
+    "id": 412,
+    "name": "Test where for an empty input",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "where"
+    ]
+  },
+  {
+    "id": 413,
+    "name": "Test which for an empty input",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "which"
+    ]
+  },
+  {
+    "id": 414,
+    "name": "Test where for a command in a custom PATH",
+    "setup": [
+      "PATH=/custom/path:$PATH"
+    ],
+    "test": [
+      "where customcmd"
+    ]
+  }
+]

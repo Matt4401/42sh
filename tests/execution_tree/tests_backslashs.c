@@ -91,7 +91,7 @@ Test(get_backslashs_replacement, returns_correct_escape)
     cr_assert_eq(get_backslashs_replacement('n'), '\n');
     cr_assert_eq(get_backslashs_replacement('t'), '\t');
     cr_assert_eq(get_backslashs_replacement('\\'), '\\');
-    cr_assert_eq(get_backslashs_replacement('"'), '"');
+    cr_assert_eq(get_backslashs_replacement('f'), '\f');
 }
 
 Test(get_backslashs_replacement, returns_zero_if_unknown)

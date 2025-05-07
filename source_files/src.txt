@@ -1,3 +1,4 @@
+alias/alias_file.c
 alias/alias.c
 alias/subsitute_aliases.c
 alias/unalias.c

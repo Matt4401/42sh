@@ -55,9 +55,9 @@ static char **expand_command(const exec_tree_t *tree)
         return NULL;
     expanded = substitute_globbings_in_args(formatted, true);
     if (expanded == NULL) {
-        expanded = formatted;
-    } else
-        free(formatted);
+        return NULL;
+    }
+    free(formatted);
     return expanded;
 }
 

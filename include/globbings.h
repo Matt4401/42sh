@@ -13,6 +13,13 @@
     #include <stdbool.h>
     #include <glob.h>
 
+typedef struct globbing_s {
+    char **result;
+    int index;
+    char **args;
+    bool show_error;
+} globbing_t;
+
 char **handle_globbings(const char *pattern, const char *command,
     bool show_error);
 void free_result_array(char **result, int i);

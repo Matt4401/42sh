@@ -7,7 +7,7 @@
 
 #include "globbings.h"
 
-static bool is_globbing(const char *token)
+char **expand_globbing(const char *token, const char *command, bool show_error)
 {
     for (int i = 0; token[i] != '\0'; i++) {
         if (token[i] == '?' || token[i] == '[' || token[i] == '*' ||
@@ -15,7 +15,7 @@ static bool is_globbing(const char *token)
             return handle_globbings(token, command, show_error);
         }
     }
-    return false;
+    return NULL;
 }
 
 static void free_expanded(char **expanded)
@@ -39,7 +39,7 @@ static int count_expanded(char **expanded)
     return count;
 }
 
-static int count_expanded_args(char **args)
+static int count_expanded_args(char **args, bool show_error)
 {
     int count = 0;
     char **expanded;
@@ -48,7 +48,7 @@ static int count_expanded_args(char **args)
         return 0;
     }
     for (int i = 0; args[i] != NULL; i++) {
-        expanded = handle_globbings(args[i], args[i], false);
+        expanded = expand_globbing(args[i], args[i], show_error);
         if (expanded != NULL) {
             count += count_expanded(expanded);
             free_expanded(expanded);
@@ -68,41 +68,25 @@ static int copy_expanded_to_result(char **expanded, char **result, int index)
     return index;
 }
 
-static int handle_expanded(globbing_t *globbing, int i)
-{
-    char **expanded = NULL;
-
-    if (is_globbing(globbing->args[i])) {
-        expanded = handle_globbings(globbing->args[i],
-            globbing->args[0], globbing->show_error);
-        if (expanded == NULL) {
-            free_result_array(globbing->result, globbing->index);
-            return -1;
-        }
-        globbing->index = copy_expanded_to_result(expanded,
-            globbing->result, globbing->index);
-        free_expanded(expanded);
-    } else {
-        globbing->result[globbing->index] = strdup(globbing->args[i]);
-        globbing->index++;
-    }
-    return globbing->index;
-}
-
 char **substitute_globbings_in_args(char **args, bool show_error)
 {
-    int new_size = count_expanded_args(args);
+    int new_size = count_expanded_args(args, show_error);
     char **result = malloc(sizeof(char *) * (new_size + 1));
-    globbing_t globbing = {result, 0, args, show_error};
-    int status = 0;
+    char **expanded;
+    int index = 0;
 
     if (result == NULL || args == NULL)
         return NULL;
     for (int i = 0; args[i] != NULL; i++) {
-        status = handle_expanded(&globbing, i);
-        if (status == -1)
-            return NULL;
+        expanded = expand_globbing(args[i], args[i], false);
+        if (expanded != NULL) {
+            index = copy_expanded_to_result(expanded, result, index);
+            free_expanded(expanded);
+        } else {
+            result[index] = strdup(args[i]);
+            index++;
+        }
     }
-    result[globbing.index] = NULL;
+    result[index] = NULL;
     return result;
 }

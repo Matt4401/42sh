@@ -1,4 +1,6 @@
-alias_tests.c
+alias/alias_tests.c
+alias/alias_file_tests.c
+alias/unalias_tests.c
 execution_tree/tests_get_binary.c
 execution_tree/tests_get_builtin_reference.c
 execution_tree/tests_get_command_info.c
@@ -7,4 +9,3 @@ execution_tests.c
 history_tests.c
 globbings/tests_question_mark.c
 execution_tree/tests_backslashs.c
-unalias_tests.c

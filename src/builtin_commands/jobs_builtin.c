@@ -9,8 +9,8 @@
 #include "builtin_commands.h"
 
 int jobs_builtin([[maybe_unused]] char **command, [[maybe_unused]] int nb_args,
-    [[maybe_unused]] shell_context_t *shell_context)
+    shell_context_t *shell_context)
 {
-    print_jobs();
+    print_jobs(shell_context->background_tasks);
     return 0;
 }

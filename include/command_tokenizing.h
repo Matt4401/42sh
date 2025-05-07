@@ -48,6 +48,13 @@ typedef struct {
     int len;
 } inhibitor_t;
 
+typedef struct {
+    const char *command;
+    int idx;
+    int token_len;
+    command_token_t *token;
+} tokenized_parenthesis_t;
+
     #define NB_INHIBITORS 2
 
     #define SINGLE_QUOTE_LEN 1
@@ -64,6 +71,8 @@ bool substitute_special_expression(char **og_token,
 bool translate_command(command_token_t **command,
     const shell_context_t *shell_context);
 char **command_into_string_array(command_token_node_t **command);
+command_token_t *get_next_token(const char *command, int *idx);
+bool is_space(const char c);
 
 const inhibitor_t *find_opening_inhibitor_reference(const char *str);
 void add_token_node(command_token_node_t **tokenized,

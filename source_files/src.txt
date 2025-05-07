@@ -87,3 +87,4 @@ command_tokenizing/specials_tokenizations/tokenized_parenthesis.c
 command_tokenizing/specials_tokenizations/tokenized_backticks.c
 command_tokenizing/specials_tokenizations/tokenized_inhibitors.c
 command_tokenizing/specials_tokenizations/tokenized_operators.c
+command_tokenizing/get_next_token.c

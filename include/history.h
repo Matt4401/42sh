@@ -28,7 +28,4 @@ history_t *create_history(void);
 void add_history_record(history_t *history, const char *command);
 void free_history(history_t *history);
 
-history_record_t *get_previous_history_record(history_record_t *current);
-history_record_t *get_next_history_record(history_record_t *current);
-
 #endif //HISTORY_H

@@ -18,7 +18,6 @@
 
 void generate_command_prompt(void);
 int shell_loop(shell_context_t *shell_context);
-void process_input(char *input, int *length,
-    int *cursor_pos, history_t *history);
+void process_input(char *input, int *length, int *cursor_pos);
 
 #endif //SHELL_LOOP_H

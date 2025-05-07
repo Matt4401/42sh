@@ -37,7 +37,7 @@ char *get_history_line_by_index(history_t *history, const char *pattern)
     history_record_t *current_record;
     int index = 0;
 
-    if (history == NULL || pattern == NULL|| history->nb_records == 0)
+    if (history == NULL || pattern == NULL || history->nb_records == 0)
         return NULL;
     index = atoi(pattern + 1);
     if (index <= 0 || index > history->nb_records)
@@ -60,7 +60,7 @@ char *get_history_line_by_string(history_t *history, const char *pattern)
     int len = 0;
     const char *prefix;
 
-    if (history == NULL || pattern == NULL|| history->nb_records == 0)
+    if (history == NULL || pattern == NULL || history->nb_records == 0)
         return NULL;
     prefix = pattern + 1;
     len = strlen(prefix);
@@ -92,17 +92,15 @@ static char *find_history_substitution(const char *pattern, history_t *history)
 
 char *handle_history_substitution(const char *command, history_t *history)
 {
-    const char *pattern;
     char *result;
 
-    if (command == NULL|| history == NULL)
+    if (command == NULL || history == NULL)
         return NULL;
-    pattern = strchr(command, '!');
-    if (pattern == NULL)
+    if (command[0] != '!')
         return strdup(command);
-    result = find_history_substitution(pattern, history);
+    result = find_history_substitution(command, history);
     if (result == NULL) {
-        error_message(pattern);
+        error_message(command);
         return NULL;
     }
     printf("%s\n", result);

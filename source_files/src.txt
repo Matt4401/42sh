@@ -5,6 +5,7 @@ builtin_commands/alias_builtin.c
 builtin_commands/display_env.c
 builtin_commands/fg_builtin.c
 builtin_commands/jobs_builtin.c
+builtin_commands/kill_builtin.c
 builtin_commands/my_cd.c
 builtin_commands/set_env_var.c
 builtin_commands/unalias_builtin.c

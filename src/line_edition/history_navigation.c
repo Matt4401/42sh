@@ -86,7 +86,7 @@ void handle_history_navigation(autocomplete_context_t *ctx,
     static int svd_crsr_pos = 0;
     static bool navigating = false;
 
-    if (!navigating && history && history->records) {
+    if (!navigating && history && history->records && *history->records) {
         save_current_input_state(ctx, &svd_crsr_pos, svd_ipt);
         if (navigate == get_previous_history_record) {
             current_position = *history->records;

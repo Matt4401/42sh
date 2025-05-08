@@ -30,7 +30,7 @@ void delete_character_at_cursor(char *input, int *length, int *cursor_pos)
 {
     if (*cursor_pos >= *length)
         return;
-    memmove(&input[*cursor_pos], 
+    memmove(&input[*cursor_pos],
         &input[*cursor_pos + 1], *length - *cursor_pos - 1);
     (*length)--;
     write(1, &input[*cursor_pos], *length - *cursor_pos);

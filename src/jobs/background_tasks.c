@@ -99,7 +99,7 @@ void check_background_tasks(background_task_list_t *task_list)
 
 void print_jobs(background_task_list_t *task_list)
 {
-    char priority;
+    char priority = ' ';
 
     for (int i = 0; i < task_list->task_count; i++) {
         if (task_list->tasks[i].is_last == 1)

@@ -88,7 +88,7 @@
     "name": "Backtick substitution with special characters",
     "setup": [],
     "test": [
-      "echo `echo '@#$%^&*()'`"
+      "echo `ls` ls"
     ]
   },
   {

@@ -77,7 +77,10 @@ static bool add_next_token(command_token_node_t **tokenized_command,
     if (skip_spaces_and_check_end(command, idx))
         return true;
     previous_token = get_previous_token(*tokenized_command);
+    // printf("idx: %d\n", *idx);
     token = get_next_token(command, idx);
+    // printf("idx after: %d\n", *idx);
+    // printf("token :'%s' previous token: '%s'\n", token->token, previous_token);
     if (!token) {
         free_tokenized_command(tokenized_command);
         return false;
@@ -88,12 +91,14 @@ static bool add_next_token(command_token_node_t **tokenized_command,
         free_tokenized_command(tokenized_command);
         return false;
     }
+    // printf("token: '%s'\n", token->token);
     add_token_node(tokenized_command, token);
     return true;
 }
 
 command_token_node_t **get_tokenized_command(const char *command)
 {
+    // printf("commande recu: %s\n", command);
     command_token_node_t **tokenized_command =
         malloc(sizeof(command_token_node_t *));
     int idx = 0;

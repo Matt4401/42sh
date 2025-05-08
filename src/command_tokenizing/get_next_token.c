@@ -9,6 +9,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 bool is_space(const char c)
 {
@@ -61,18 +62,17 @@ static int handle_group_expressions(command_token_t *token,
 {
     int result;
 
-    while (command[*idx] == OPENING_PARENTHESIS ||
+    if (command[*idx] == OPENING_PARENTHESIS ||
             command[*idx] == BACKTICKS_CHAR) {
         if (command[*idx] == OPENING_PARENTHESIS) {
             result = handle_parentheses(token, command, idx, token_len);
+            // printf("idx: %d\n", *idx);
+            // printf("token en sortant de parenthesis: %s et result: %d\n", token->token, result);
         } else {
             result = handle_backticks(token, command, idx, token_len);
         }
         if (result == -1)
             return -1;
-        if (result == 0)
-            continue;
-        break;
     }
     return 0;
 }
@@ -104,13 +104,22 @@ command_token_t *get_next_token(const char *command, int *idx)
     if (token == NULL)
         return NULL;
     while (!is_space(command[*idx]) && command[*idx] != '\0') {
-        if (handle_group_expressions(token, command, idx, &token_len) == -1)
+        comp_result = handle_group_expressions(token, command, idx, &token_len);
+        if (comp_result == -1) {
             return NULL;
+        }
+        // if (comp_result == 0 && token_len > 0) {
+        //     // printf("token en sortant de get next: %s\n", token->token);
+        //     return token;
+        // }
+        // printf("token apres handle group expressions: %s\n", token->token);
         comp_result = handle_token_components(token, command, idx, &token_len);
+        // printf("token apres handle token components: %s\n", token->token);
         if (comp_result == -1)
             return NULL;
         if (comp_result == 0)
             return token;
     }
+    // printf("token en sortant de get next: %s\n", token->token);
     return token;
 }

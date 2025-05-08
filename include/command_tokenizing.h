@@ -15,7 +15,10 @@
 
     #define OPENING_PARENTHESIS '('
     #define CLOSING_PARENTHESIS ')'
+    #define OPENING_BRACES '{'
+    #define CLOSING_BRACES '}'
     #define BACKTICKS_CHAR '`'
+    #define DOLLAR_SIGN '$'
 
 typedef enum {
     SINGLE_QUOTE,
@@ -82,15 +85,19 @@ bool substitute_special_expression(char **og_token,
 bool translate_command(command_token_t **command,
     const shell_context_t *shell_context);
 char **command_into_string_array(command_token_node_t **command);
-command_token_t *get_next_token(const char *command, int *idx);
+command_token_t *get_next_token(const char *command, int *idx,
+    environment_t *env);
 bool is_space(const char c);
+command_token_t *expand_token_with_vars(environment_t *env,
+    command_token_t *next_token, int *idx);
 
 const inhibitor_t *find_opening_inhibitor_reference(const char *str);
 void add_token_node(command_token_node_t **tokenized,
     command_token_t *new_token);
 void free_command_token(command_token_t *command_token);
 void free_tokenized_command(command_token_node_t **command);
-command_token_node_t **get_tokenized_command(const char *command);
+command_token_node_t **get_tokenized_command(const char *command,
+    const shell_context_t *shell_context);
 bool add_inhibitor_interval(command_token_t *command_token,
     inhibitor_type_t inhibitor_type, int opening_idx, int closing_idx);
 command_token_t *get_command_n_token(command_token_node_t **command, int n);

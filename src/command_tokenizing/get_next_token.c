@@ -6,10 +6,12 @@
 */
 
 #include "command_tokenizing.h"
+#include "execution_tree.h"
 
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <ctype.h>
 
 bool is_space(const char c)
 {
@@ -110,7 +112,8 @@ static int process_token(const char *command, int *idx,
     return process_other_tokens(command, idx, next_token, token_len);
 }
 
-command_token_t *get_next_token(const char *command, int *idx)
+command_token_t *get_next_token(const char *command, int *idx,
+    environment_t *env)
 {
     command_token_t *next_token = init_command_token();
     int token_len = 0;
@@ -120,11 +123,10 @@ command_token_t *get_next_token(const char *command, int *idx)
         return NULL;
     while (!is_space(command[*idx]) && command[*idx] != '\0') {
         handler_res = process_token(command, idx, next_token, &token_len);
-        if (handler_res == -1) {
+        if (handler_res == -1)
             return NULL;
-        }
         if (handler_res == 0)
             return next_token;
     }
-    return next_token;
+    return expand_token_with_vars(env, next_token, idx);
 }

@@ -14,7 +14,6 @@
 #include "execution_tree.h"
 #include "my.h"
 #include "globbings.h"
-#include "shell_loop.h"
 #include "shell_context.h"
 
 static int execute_in_child(const command_info_t *command_info, char **command,
@@ -153,6 +152,6 @@ int handle_default_execution(const exec_tree_t *tree,
         }
     }
     ret = execute_final_command(formatted_command, shell_context);
-    free(formatted_command);
+    free_result_array(formatted_command, get_nb_args(formatted_command));
     return ret;
 }

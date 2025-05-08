@@ -14,6 +14,7 @@
 
 #include "shell_loop.h"
 #include "execution_tree.h"
+#include "background.h"
 
 static struct termios old_termios;
 
@@ -91,6 +92,7 @@ int shell_loop(shell_context_t *shell_context)
         return handle_non_interactive_mode(shell_context);
     input = get_input();
     while (input != NULL && strcmp(input, "exit") != 0) {
+        check_background_tasks(shell_context->background_tasks);
         if (strlen(input) == 0 || is_empty_command(input)) {
             free(input);
             input = get_input();

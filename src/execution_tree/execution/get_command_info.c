@@ -25,6 +25,9 @@ const builtin_command_t builtin_commands[] = {
     {"unalias", &unalias_builtin},
     {"where", &where_builtin},
     {"which", &which_builtin},
+    {"jobs", &jobs_builtin},
+    {"fg", &fg_builtin},
+    {"kill", &kill_builtin},
 };
 
 command_info_t *get_command_info(const char *command_name,

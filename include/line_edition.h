@@ -56,10 +56,13 @@ void autocomplete(autocomplete_context_t *ctx);
 // Input edition
 void delete_character(char *input, int *length, int *cursor_pos);
 void insert_character(char *input, int *length, int *cursor_pos, char c);
+void delete_character_at_cursor(char *input, int *length, int *cursor_pos);
 
 // Cursor movement
 void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history);
 void move_cursor_to_start(int *cursor_pos);
 void move_cursor_to_end(int *cursor_pos, int length);
+void handle_history_navigation(autocomplete_context_t *ctx,
+    history_record_t *(*navigate)(history_record_t *), history_t *history);
 
 #endif /* !LINE_EDITION_H_ */

@@ -69,7 +69,7 @@ char *get_history_line_by_string(history_t *history, const char *pattern)
     current_record = *history->records;
     while (current_record != NULL) {
         if (current_record->line != NULL &&
-            strncmp(current_record->line, prefix, len) == 0) {
+            strstr(current_record->line, prefix) != NULL) {
             return strdup(current_record->line);
         }
         current_record = current_record->next;

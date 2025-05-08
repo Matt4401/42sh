@@ -8,6 +8,7 @@
 #include "env.h"
 #include "history.h"
 #include "my.h"
+#include "shell_context.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -55,13 +56,13 @@ static void remove_single_variable(char *var_name, environment_t *envp)
     }
 }
 
-int unset_function(char **command, int nb_args, environment_t *envp,
-    history_t *history)
+int unset_function(char **command, int nb_args, shell_context_t *shell_context)
 {
+    if (!shell_context)
+        return EXIT_FAILURE;
     if (check_unset_args(nb_args) == EXIT_FAILURE)
         return EXIT_FAILURE;
     for (int i = 1; i < nb_args; i++)
-        remove_single_variable(command[i], envp);
-    (void) history;
+        remove_single_variable(command[i], shell_context->env);
     return 0;
 }

@@ -86,18 +86,16 @@ static void print_all_local_vars(local_variable_t *head)
     }
 }
 
-int set_function(char **command, int nb_args, environment_t *envp,
-    history_t *history)
+int set_function(char **command, int nb_args, shell_context_t *shell_context)
 {
-    if (!envp)
+    if (!shell_context)
         return EXIT_FAILURE;
     if (nb_args == 1) {
-        print_all_local_vars(envp->local_variables);
+        print_all_local_vars(shell_context->env->local_variables);
     } else {
         for (int i = 1; i < nb_args; i++) {
-            add_or_update_var(envp, command[i]);
+            add_or_update_var(shell_context->env, command[i]);
         }
     }
-    (void)history;
     return 0;
 }

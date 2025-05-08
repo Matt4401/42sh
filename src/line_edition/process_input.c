@@ -128,7 +128,7 @@ static void handle_special_character(autocomplete_context_t *ctx, char c)
     }
 }
 
-void process_input(char *input, int *length, int *cursor_pos)
+void process_input(char *input, int *length, int *cursor_pos, history_t *history)
 {
     char c;
     static bool last_was_tab = false;

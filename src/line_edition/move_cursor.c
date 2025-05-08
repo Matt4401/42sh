@@ -9,6 +9,7 @@
 #include "shell_loop.h"
 
 #include <stdbool.h>
+#include <string.h>
 #include <unistd.h>
 #include <termios.h>
 
@@ -66,6 +67,7 @@ static void restore_saved_input_state(autocomplete_context_t *ctx,
     cursor_diff = *ctx->length - saved_cursor_pos;
     for (int i = 0; i < cursor_diff; i++)
         write(1, "\b", 1);
+    write(1, CLEAR_LINE_END, 3);
     *ctx->cursor_pos = saved_cursor_pos;
     *navigating = false;
 }
@@ -138,7 +140,7 @@ void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history)
 
     if (read(0, seq, 2) == 2 && seq[0] == '[') {
         if (seq[1] == 'D')
-            move_cursor_left(cursor_pos);
+            move_cursor_left(ctx->cursor_pos);
         if (seq[1] == 'C')
             move_cursor_right(ctx->cursor_pos, *ctx->length);
         if (seq[1] == 'A')

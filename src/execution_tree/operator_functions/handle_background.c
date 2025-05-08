@@ -4,21 +4,7 @@
 ** File description:
 ** handle_background
 */
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <unistd.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include "execution_tree.h"
 
-#include "background.h"
-
-/*
-** EPITECH PROJECT, 2025
-** 42sh
-** File description:
-** handle_background
-*/
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>

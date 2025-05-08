@@ -11,15 +11,9 @@
 #include <string.h>
 #include <sys/wait.h>
 
-void add_background_task(background_task_list_t *task_list, pid_t pid, const char *command)
+static void initialize_new_task(background_task_t *new_task,
+    pid_t pid, const char *command)
 {
-    if (task_list->task_count >= MAX_TASKS) {
-        fprintf(stderr, "Too many background tasks\n");
-        return;
-    }
-
-    // Ajouter la nouvelle tâche
-    background_task_t *new_task = &task_list->tasks[task_list->task_count];
     new_task->pid = pid;
     new_task->command = strdup(command);
     if (!new_task->command) {
@@ -28,24 +22,40 @@ void add_background_task(background_task_list_t *task_list, pid_t pid, const cha
     }
     new_task->status = 0;
     new_task->is_last = 0;
-    task_list->task_count++;
+}
 
+static void update_task_priorities(background_task_list_t *task_list)
+{
+    for (int i = 0; i < task_list->task_count; i++)
+        task_list->tasks[i].is_last = 0;
+    task_list->tasks[0].is_last = 1;
+    if (task_list->task_count > 1)
+        task_list->tasks[1].is_last = 2;
+}
+
+void add_background_task(background_task_list_t *task_list,
+    pid_t pid, const char *command)
+{
+    background_task_t *new_task;
+
+    if (task_list->task_count >= MAX_TASKS) {
+        fprintf(stderr, "Too many background tasks\n");
+        return;
+    }
+    new_task = &task_list->tasks[task_list->task_count];
+    initialize_new_task(new_task, pid, command);
+    if (!new_task->command)
+        return;
+    task_list->task_count++;
     if (task_list->task_count == 1) {
         task_list->tasks[0].is_last = 1;
     } else {
-        for (int i = 0; i < task_list->task_count; i++) {
-            task_list->tasks[i].is_last = 0;
-        }
-        task_list->tasks[0].is_last = 1;
-        if (task_list->task_count > 1) {
-            task_list->tasks[1].is_last = 2;
-        }
+        update_task_priorities(task_list);
     }
-
     printf("[%d] %d\n", task_list->task_count, pid);
 }
 
-static void handle_completed_task(background_task_list_t *task_list, int index)
+void handle_completed_task(background_task_list_t *task_list, int index)
 {
     printf("[%d]\tDone\t\t%s\n", index + 1, task_list->tasks[index].command);
     free(task_list->tasks[index].command);

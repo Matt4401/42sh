@@ -511,11 +511,7 @@ are automatically available in every session.
   alias gs='git status'
   ```
 
-  To load the file, place it in the home directory or source it manually:
-
-  ```sh
-  source ~/.42alias
-  ```
+  To load the file, place it into your home directory
 
 This system enhances efficiency by reducing the need to type repetitive
 commands.

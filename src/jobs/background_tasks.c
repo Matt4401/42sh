@@ -57,6 +57,7 @@ void add_background_task(background_task_list_t *task_list,
 
 void handle_completed_task(background_task_list_t *task_list, int index)
 {
+    printf(CLEAR_PREVIOUS_LINE);
     printf("[%d]\tDone\t\t%s\n", index + 1, task_list->tasks[index].command);
     free(task_list->tasks[index].command);
     for (int j = index; j < task_list->task_count - 1; j++) {

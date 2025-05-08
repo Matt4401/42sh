@@ -9,6 +9,7 @@
     #define BACKGROUND_TASKS_H
 
     #define MAX_TASKS 128
+    #define CLEAR_PREVIOUS_LINE "\033[1A\033[2K"
 
     #include <sys/types.h>
 

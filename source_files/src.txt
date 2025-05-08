@@ -81,6 +81,7 @@ line_edition/autocomplete_display.c
 line_edition/autocomplete_utils.c
 line_edition/autocomplete.c
 line_edition/edit_input.c
+line_edition/history_navigation.c
 line_edition/move_cursor.c
 line_edition/process_input.c
 where_which/where_which.c

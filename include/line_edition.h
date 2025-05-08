@@ -62,5 +62,7 @@ void delete_character_at_cursor(char *input, int *length, int *cursor_pos);
 void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history);
 void move_cursor_to_start(int *cursor_pos);
 void move_cursor_to_end(int *cursor_pos, int length);
+void handle_history_navigation(autocomplete_context_t *ctx,
+    history_record_t *(*navigate)(history_record_t *), history_t *history);
 
 #endif /* !LINE_EDITION_H_ */

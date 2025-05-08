@@ -136,7 +136,7 @@ static void handle_history_navigation(autocomplete_context_t *ctx,
 
 void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history)
 {
-    char seq[2];
+    char seq[3] = {0};
 
     if (read(0, seq, 2) == 2 && seq[0] == '[') {
         if (seq[1] == 'D')
@@ -149,5 +149,10 @@ void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history)
         if (seq[1] == 'B')
             handle_history_navigation(ctx,
             get_next_history_record, history);
+        if (seq[1] == '3') {
+            if (read(0, &seq[2], 1) == 1 && seq[2] == '~')
+                delete_character_at_cursor(ctx->input,
+                ctx->length, ctx->cursor_pos);
+        }
     }
 }

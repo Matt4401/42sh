@@ -6,12 +6,29 @@
 */
 #include "history.h"
 
+static char *fix_trailing_spaces(const char *str)
+{
+    char *result = strdup(str);
+    int len;
+
+    if (result == NULL)
+        return NULL;
+    for (len = strlen(result); len > 0 && isspace(result[len - 1]); len--) {
+        result[len - 1] = '\0';
+    }
+    return result;
+}
+
 static int error_message(const char *pattern)
 {
+    char *result;
+
     if (pattern[0] == '!' && pattern[1] == '!') {
         printf("0: Event not found.\n");
     } else if (pattern[0] == '!' && pattern[1] != ' ') {
-        printf("%s: Event not found.\n", pattern + 1);
+        result = fix_trailing_spaces(pattern + 1);
+        printf("%s: Event not found.\n", result);
+        free(result);
     } else {
         printf("%s: Command not found.\n", pattern);
     }
@@ -56,23 +73,24 @@ char *get_history_line_by_index(history_t *history, const char *pattern)
 
 char *get_history_line_by_string(history_t *history, const char *pattern)
 {
-    history_record_t *current_record;
+    history_record_t *hist;
     int len = 0;
-    const char *prefix;
+    char *prefix;
 
     if (history == NULL || pattern == NULL || history->nb_records == 0)
         return NULL;
-    prefix = pattern + 1;
-    len = strlen(prefix);
-    if (len == 0)
+    prefix = fix_trailing_spaces(pattern + 1);
+    if (prefix == NULL || strlen(prefix) == 0) {
+        free(prefix);
         return NULL;
-    current_record = *history->records;
-    while (current_record != NULL) {
-        if (current_record->line != NULL &&
-            strstr(current_record->line, prefix) != NULL) {
-            return strdup(current_record->line);
+    }
+    len = strlen(prefix);
+    hist = *history->records;
+    while (hist != NULL) {
+        if (hist->line != NULL && strncmp(hist->line, prefix, len) == 0) {
+            return strdup(hist->line);
         }
-        current_record = current_record->next;
+        hist = hist->next;
     }
     return NULL;
 }

@@ -51,6 +51,12 @@ int get_highest_priority_operator_index(command_token_node_t **command);
 string_array_split_t *split_command(command_token_node_t **command,
     int split_idx);
 
+// BACKSLASHS PART
+bool command_in_quotes(command_token_t *token);
+char **replace_expanded(int i, char **expanded);
+char **unescape_command_arguments(char **expanded,
+    command_token_node_t *head);
+
 
 //EXECUTION
 char *get_binary(const char *command, const environment_t *envp);
@@ -92,5 +98,6 @@ int handle_single_left_redirection(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context);
 int handle_double_left_redirection(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context);
-
+int handle_background(const exec_tree_t *left_child,
+    const exec_tree_t *right_child, const shell_context_t *shell_context);
 #endif //EXECUTION_TREE_H

@@ -11,10 +11,14 @@
 
     #include "env.h"
     #include "history.h"
+    #include "alias.h"
+    #include "background.h"
 
 typedef struct {
     environment_t *env;
     history_t *history;
+    alias_t *alias_list;
+    background_task_list_t *background_tasks;
     int last_exit_status;
 } shell_context_t;
 

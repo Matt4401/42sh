@@ -20,6 +20,15 @@
 
     #define MAX_INT_LEN 12
 
+    #define BS_NEWLINE        '\n'
+    #define BS_TAB            '\t'
+    #define BS_CARRIAGERETURN '\r'
+    #define BS_BACKSPACE      '\b'
+    #define BS_BELL           '\a'
+    #define BS_FORMFEED       '\f'
+    #define BS_VERTICALTAB    '\v'
+    #define BS_BACKSLASH      '\\'
+    #define BS_NULL           '\0'
 
 
     #include "history.h"
@@ -32,6 +41,19 @@ typedef struct {
     char *error_message;
 } special_expr_t;
 
+typedef struct {
+    char pattern;
+    char replacement;
+} backslashs_t;
+
+typedef struct {
+    char *input;
+    char *result;
+    size_t len;
+    size_t i;
+    size_t j;
+} backslash_ctx_t;
+
 special_expr_t *find_special_expr(const char *expression,
     special_expr_t **special_expressions);
 void free_special_expr(special_expr_t **special_expressions);
@@ -40,7 +62,10 @@ special_expr_t **get_special_expr(const environment_t *envp,
 int get_translated_string_size(char *command,
     special_expr_t **special_expressions);
 char *handle_special_expr(char *command, special_expr_t **special_expressions);
-
+char *manage_backslashs(const char *input);
+char get_backslashs_replacement(char c);
+void process_backslash_sequence(backslash_ctx_t *ctx);
+backslash_ctx_t init_ctx_struct(char *input, int len, char *result);
 
 
 history_record_t *get_last_history_record(const history_t *history);

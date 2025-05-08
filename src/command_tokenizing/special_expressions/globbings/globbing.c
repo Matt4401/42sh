@@ -4,9 +4,8 @@
 ** File description:
 ** question_mark
 */
-#include "shell_context.h"
-#include "special_expressions.h"
 #include "globbings.h"
+#include <glob.h>
 
 static void handle_glob_error(int glob_status, const char *command)
 {
@@ -54,7 +53,7 @@ char **handle_globbings(const char *pattern, const char *command,
 
     if (strcmp(pattern, "$?") == 0)
         return NULL;
-    glob_status = glob(pattern, 0, NULL, &globbuf);
+    glob_status = glob(pattern, GLOB_BRACE | GLOB_TILDE, NULL, &globbuf);
     if (glob_status != 0) {
         if (show_error)
             handle_glob_error(glob_status, command);

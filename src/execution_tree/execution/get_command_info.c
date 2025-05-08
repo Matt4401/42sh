@@ -21,6 +21,11 @@ const builtin_command_t builtin_commands[] = {
     {"history", &print_history},
     {"set", &set_function},
     {"unset", &unset_function},
+    {"alias", &alias_builtin},
+    {"unalias", &unalias_builtin},
+    {"jobs", &jobs_builtin},
+    {"fg", &fg_builtin},
+    {"kill", &kill_builtin},
 };
 
 command_info_t *get_command_info(const char *command_name,

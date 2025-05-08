@@ -56,6 +56,9 @@ char **replace_expanded(int i, char **expanded);
 char **unescape_command_arguments(char **expanded,
     command_token_node_t *head);
 
+// SET
+int handle_multiple_set(char **command, int nb_args,
+    shell_context_t *shell_context, int i);
 
 //EXECUTION
 char *get_binary(const char *command, const environment_t *envp);

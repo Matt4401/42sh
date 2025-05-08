@@ -45,6 +45,5 @@ int handle_parenthesis_execution(char **formatted_command, int i,
     }
     result = execute_subshell_command(subshell_cmd, shell_context);
     free(subshell_cmd);
-    free(formatted_command);
     return result;
 }

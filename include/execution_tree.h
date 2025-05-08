@@ -91,5 +91,6 @@ int handle_single_left_redirection(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context);
 int handle_double_left_redirection(const exec_tree_t *left_child,
     const exec_tree_t *right_child, const shell_context_t *shell_context);
-
+int handle_background(const exec_tree_t *left_child,
+    const exec_tree_t *right_child, const shell_context_t *shell_context);
 #endif //EXECUTION_TREE_H

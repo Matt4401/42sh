@@ -96,6 +96,9 @@ static int handle_inhibitors(command_token_t *next_token, const char *command,
         find_opening_inhibitor_reference(command + *idx);
     int inhibitor_content_len;
 
+    if (command[*idx] == '\\' &&
+        find_opening_inhibitor_reference(command + *idx + 1) != NULL)
+        *idx += 1;
     if (inhibitor_ref == NULL)
         return 1;
     inhibitor_content_len = add_inhibitor_content(inhibitor_ref, command +
@@ -143,10 +146,8 @@ static command_token_t *get_next_token(const char *command, int *idx)
             return handler_result == 0 ? next_token : NULL;
         handler_result = handle_inhibitors(next_token, command, idx,
             &token_len);
-        if (handler_result == -1)
-            return NULL;
-        if (handler_result == 1 && !handle_regular_character(next_token,
-            command, idx, &token_len))
+        if (handler_result == -1 || (handler_result == 1 &&
+            !handle_regular_character(next_token, command, idx, &token_len)))
             return NULL;
     }
     return next_token;

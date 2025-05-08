@@ -9,7 +9,7 @@
 #ifndef OPERATORS_H
     #define OPERATORS_H
 
-    #define NB_OPERATORS 8
+    #define NB_OPERATORS 9
 
     #define SEMICOLON_LEN 1
     #define OR_LEN 2
@@ -17,12 +17,14 @@
     #define PIPE_LEN 1
     #define DOUBLE_REDIRECTION_LEN 2
     #define SINGLE_REDIRECTION_LEN 1
+    #define BACKGROUND_LEN 1
 
-    #define SEMICOLON_PRIORITY 0.0
-    #define OR_PRIORITY 1.0
-    #define AND_PRIORITY 2.0
-    #define PIPE_PRIORITY 3.0
-    #define REDIRECTION_PRIORITY 4.0
+    #define BACKGROUND_PRIORITY 0.0
+    #define SEMICOLON_PRIORITY 1.0
+    #define OR_PRIORITY 2.0
+    #define AND_PRIORITY 3.0
+    #define PIPE_PRIORITY 4.0
+    #define REDIRECTION_PRIORITY 5.0
 
     #define HIGHEST_PRIORITY 0.0
     #define LOWEST_PRIORITY 10.0
@@ -43,7 +45,8 @@ typedef enum {
     DOUBLE_RIGHT_REDIRECTION,
     SINGLE_RIGHT_REDIRECTION,
     DOUBLE_LEFT_REDIRECTION,
-    SINGLE_LEFT_REDIRECTION
+    SINGLE_LEFT_REDIRECTION,
+    BACKGROUND,
 } operator_id_t;
 
 typedef struct {

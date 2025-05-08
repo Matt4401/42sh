@@ -19,9 +19,7 @@ const backslashs_t backslashs_table[] = {
     { 'f', BS_FORMFEED },
     { 'v', BS_VERTICALTAB },
     { '\\', BS_BACKSLASH },
-    { '"', BS_DOUBLEQUOTE },
-    { '\'', BS_SINGLEQUOTE },
-    { '0', BS_NULL },
+    { '0', BS_NULL }
 };
 
 char get_backslashs_replacement(char c)

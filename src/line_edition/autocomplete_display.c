@@ -124,6 +124,7 @@ void handle_multiple_matches(autocomplete_context_t *ctx)
             (response != 'y' && response != 'Y')) {
             write(1, "\n", 1);
             generate_command_prompt();
+            write(1, ctx->input, *ctx->length);
             return;
         }
     }

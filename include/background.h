@@ -9,9 +9,6 @@
     #define BACKGROUND_TASKS_H
 
     #define MAX_TASKS 128
-    #define TASK_RUNNING 0
-    #define TASK_STOPPED 1
-    #define TASK_DONE 2
 
     #include <sys/types.h>
 

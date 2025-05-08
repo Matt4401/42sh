@@ -58,12 +58,5 @@ int fg_builtin([[maybe_unused]] char **command, [[maybe_unused]] int nb_args,
         return 1;
     }
     task = &task_list->tasks[current_task_index];
-    if (task->status == TASK_STOPPED) {
-        if (kill(task->pid, SIGCONT) == -1) {
-            perror("kill");
-            return 1;
-        }
-        task->status = TASK_RUNNING;
-    }
     return wait_for_task(task, task_list, current_task_index);
 }

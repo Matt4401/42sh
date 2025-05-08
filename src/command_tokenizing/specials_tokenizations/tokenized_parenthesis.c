@@ -26,7 +26,7 @@ static int find_matching_parenthesis(const char *command, int start_idx)
         }
     }
     if (depth > 0)
-        fprintf(stderr, "Unmatched '%c'\n", OPENING_PARENTHESIS);
+        fprintf(stderr, "Too many %c's.\n", OPENING_PARENTHESIS);
     return -1;
 }
 
@@ -46,6 +46,17 @@ static bool copy_parenthesis_block(tokenized_parenthesis_t *tp_struct,
     return true;
 }
 
+static bool is_parenthesis_content_valid(const char *command,
+    int open_idx, int close_idx)
+{
+    for (int i = open_idx + 1; i < close_idx; i++) {
+        if (!is_space(command[i]))
+            return true;
+    }
+    fprintf(stderr, "Invalid null command.\n");
+    return false;
+}
+
 int handle_parentheses(command_token_t *next_token,
     const char *command, int *idx, int *token_len)
 {
@@ -59,11 +70,11 @@ int handle_parentheses(command_token_t *next_token,
 
     if (closing_idx == -1)
         return -1;
+    if (!is_parenthesis_content_valid(command, tp_struct.idx, closing_idx))
+        return -1;
     if (!copy_parenthesis_block(&tp_struct, tp_struct.idx, closing_idx))
         return -1;
     *idx = closing_idx + 1;
-    // printf("index en sortant: %d\n", *idx);
     *token_len = tp_struct.token_len;
-    // printf("token en sortant de handle parenthesis: %s\n", next_token->token);
     return 0;
 }

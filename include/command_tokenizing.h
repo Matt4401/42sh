@@ -55,6 +55,17 @@ typedef struct {
     command_token_t *token;
 } tokenized_parenthesis_t;
 
+typedef struct invalid_parenthesis_s {
+    const char *previous_token;
+    command_token_t *token;
+    const char *command;
+    int last_token_end;
+    int current_idx;
+    command_token_node_t **tokenized_command;
+    int *idx;
+} invalid_parenthesis_t;
+
+
     #define NB_INHIBITORS 2
 
     #define SINGLE_QUOTE_LEN 1

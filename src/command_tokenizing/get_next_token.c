@@ -57,69 +57,74 @@ static bool handle_regular_character(command_token_t *next_token,
     return true;
 }
 
-static int handle_group_expressions(command_token_t *token,
-    const char *command, int *idx, int *token_len)
+static int process_special_tokens(const char *command, int *idx,
+    command_token_t *next_token, int *token_len)
 {
-    int result;
+    int handler_res = 0;
 
-    if (command[*idx] == OPENING_PARENTHESIS ||
-            command[*idx] == BACKTICKS_CHAR) {
-        if (command[*idx] == OPENING_PARENTHESIS) {
-            result = handle_parentheses(token, command, idx, token_len);
-            // printf("idx: %d\n", *idx);
-            // printf("token en sortant de parenthesis: %s et result: %d\n", token->token, result);
-        } else {
-            result = handle_backticks(token, command, idx, token_len);
-        }
-        if (result == -1)
+    if (command[*idx] == OPENING_PARENTHESIS) {
+        handler_res = handle_parentheses(next_token, command, idx, token_len);
+        if (handler_res == -1)
             return -1;
+        if (handler_res == 0)
+            return 1;
     }
-    return 0;
+    if (command[*idx] == BACKTICKS_CHAR) {
+        handler_res = handle_backticks(next_token, command, idx, token_len);
+        if (handler_res == -1)
+            return -1;
+        if (handler_res == 0)
+            return 1;
+    }
+    return handler_res;
 }
 
-static int handle_token_components(command_token_t *token,
-    const char *command, int *idx, int *token_len)
+static int process_other_tokens(const char *command, int *idx,
+    command_token_t *next_token, int *token_len)
 {
-    int result;
+    int handler_res;
 
-    result = handle_operators(token, command, idx, *token_len == 0);
-    if (result <= 0)
-        return result;
-    result = handle_inhibitors(token, command, idx, token_len);
-    if (result == -1)
+    handler_res = handle_operators(next_token, command, idx,
+        *token_len == 0);
+    if (handler_res <= 0)
+        return handler_res;
+    handler_res = handle_inhibitors(next_token, command, idx, token_len);
+    if (handler_res == -1)
         return -1;
-    if (result == 1) {
-        if (!handle_regular_character(token, command, idx, token_len))
-            return -1;
-    }
+    if (handler_res == 1 && !handle_regular_character(next_token,
+        command, idx, token_len))
+        return -1;
     return 1;
+}
+
+static int process_token(const char *command, int *idx,
+    command_token_t *next_token, int *token_len)
+{
+    int handler_res;
+
+    handler_res = process_special_tokens(command, idx,
+        next_token, token_len);
+    if (handler_res != 0) {
+        return handler_res;
+    }
+    return process_other_tokens(command, idx, next_token, token_len);
 }
 
 command_token_t *get_next_token(const char *command, int *idx)
 {
-    command_token_t *token = init_command_token();
+    command_token_t *next_token = init_command_token();
     int token_len = 0;
-    int comp_result;
+    int handler_res;
 
-    if (token == NULL)
+    if (next_token == NULL)
         return NULL;
     while (!is_space(command[*idx]) && command[*idx] != '\0') {
-        comp_result = handle_group_expressions(token, command, idx, &token_len);
-        if (comp_result == -1) {
+        handler_res = process_token(command, idx, next_token, &token_len);
+        if (handler_res == -1) {
             return NULL;
         }
-        // if (comp_result == 0 && token_len > 0) {
-        //     // printf("token en sortant de get next: %s\n", token->token);
-        //     return token;
-        // }
-        // printf("token apres handle group expressions: %s\n", token->token);
-        comp_result = handle_token_components(token, command, idx, &token_len);
-        // printf("token apres handle token components: %s\n", token->token);
-        if (comp_result == -1)
-            return NULL;
-        if (comp_result == 0)
-            return token;
+        if (handler_res == 0)
+            return next_token;
     }
-    // printf("token en sortant de get next: %s\n", token->token);
-    return token;
+    return next_token;
 }

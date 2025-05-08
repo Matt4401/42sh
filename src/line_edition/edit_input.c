@@ -33,6 +33,7 @@ void delete_character_at_cursor(char *input, int *length, int *cursor_pos)
     memmove(&input[*cursor_pos],
         &input[*cursor_pos + 1], *length - *cursor_pos - 1);
     (*length)--;
+    input[*length] = '\0';
     write(1, &input[*cursor_pos], *length - *cursor_pos);
     write(1, " ", 1);
     for (int i = 0; i < (*length - *cursor_pos + 1); i++)

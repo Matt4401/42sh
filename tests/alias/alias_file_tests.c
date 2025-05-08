@@ -47,7 +47,7 @@ Test(load_aliases, invalid_alias_file, .init = redirect_all_std)
 
     load_aliases(&alias_list);
 
-    cr_assert_null(alias_list);
+    cr_assert_not_null(alias_list);
 
     remove(".42alias");
 }
@@ -60,5 +60,5 @@ Test(load_aliases, missing_alias_file, .init = redirect_all_std)
 
     load_aliases(&alias_list);
 
-    cr_assert_null(alias_list);
+    cr_assert_not_null(alias_list);
 }

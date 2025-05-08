@@ -114,12 +114,12 @@ static void handle_history_navigation(autocomplete_context_t *ctx,
     history_record_t *(*navigate)(history_record_t *), history_t *history)
 {
     static history_record_t *current_position = NULL;
-    static char saved_input[MAX_INPUT_LENGTH] = {0};
-    static int saved_cursor_pos = 0;
+    static char svd_ipt[MAX_INPUT_LENGTH] = {0};
+    static int svd_crsr_pos = 0;
     static bool navigating = false;
 
     if (!navigating && history && history->records) {
-        save_current_input_state(ctx, &saved_cursor_pos, saved_input);
+        save_current_input_state(ctx, &svd_crsr_pos, svd_ipt);
         if (navigate == get_previous_history_record) {
             current_position = *history->records;
             navigating = true;
@@ -130,7 +130,7 @@ static void handle_history_navigation(autocomplete_context_t *ctx,
     if (navigating && history && history->records) {
         navigate_history(ctx, &current_position, navigate);
         if (!current_position && navigate == get_next_history_record)
-            restore_saved_input_state(ctx, saved_input, saved_cursor_pos, &navigating);
+            restore_saved_input_state(ctx, svd_ipt, svd_crsr_pos, &navigating);
     }
 }
 

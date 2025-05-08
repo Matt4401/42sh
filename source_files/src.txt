@@ -1,6 +1,6 @@
 alias/alias_file.c
 alias/alias.c
-alias/subsitute_aliases.c
+alias/substitute_aliases.c
 alias/unalias.c
 builtin_commands/alias_builtin.c
 builtin_commands/display_env.c

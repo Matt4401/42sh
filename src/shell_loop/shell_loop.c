@@ -96,7 +96,7 @@ int shell_loop(shell_context_t *shell_context)
             input = get_input();
             continue;
         }
-        subsitute_aliases(input, shell_context);
+        substitute_aliases(input, shell_context);
         shell_context->last_exit_status =
             handle_execution(input, shell_context);
         free(input);

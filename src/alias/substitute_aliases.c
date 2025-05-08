@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** 42sh
 ** File description:
-** subsitute_aliases
+** subtsitute_aliases
 */
 
 #include <stdio.h>
@@ -52,7 +52,7 @@ static void process_tokens(char *input, alias_t *alias_list, char *result)
     }
 }
 
-void subsitute_aliases(char *input, shell_context_t *shell_context)
+void substitute_aliases(char *input, shell_context_t *shell_context)
 {
     char *result = malloc(MAX_INPUT_LENGTH);
 

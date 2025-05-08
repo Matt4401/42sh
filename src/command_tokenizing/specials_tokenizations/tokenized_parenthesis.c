@@ -62,6 +62,8 @@ int handle_parentheses(command_token_t *next_token,
     if (!copy_parenthesis_block(&tp_struct, tp_struct.idx, closing_idx))
         return -1;
     *idx = closing_idx + 1;
+    // printf("index en sortant: %d\n", *idx);
     *token_len = tp_struct.token_len;
+    // printf("token en sortant de handle parenthesis: %s\n", next_token->token);
     return 0;
 }

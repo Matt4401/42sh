@@ -175,7 +175,7 @@ int handle_default_execution(const exec_tree_t *tree,
     if (formatted_command == NULL)
         return EXIT_FAILURE;
     for (int i = 0; formatted_command[i]; i++) {
-        if (strchr(formatted_command[i], '`')) {
+        if (strchr(formatted_command[i], BACKTICKS_CHAR)) {
             char *new_arg = replace_backticks_with_output(formatted_command[i],
                 shell_context);
             if (!new_arg) {
@@ -185,6 +185,30 @@ int handle_default_execution(const exec_tree_t *tree,
             free(formatted_command[i]);
             formatted_command[i] = new_arg;
         }
+        // if (formatted_command[i][0] == OPENING_PARENTHESIS) {
+        //     char *subshell_cmd = strndup(formatted_command[i] + 1, strlen(formatted_command[i]) - 2);
+        //     if (!subshell_cmd) {
+        //         free(formatted_command);
+        //         return EXIT_FAILURE;
+        //     }
+        //     pid_t pid = fork();
+        //     if (pid == -1) {
+        //         perror("fork");
+        //         free(subshell_cmd);
+        //         free(formatted_command);
+        //         return EXIT_FAILURE;
+        //     }
+        //     if (pid == 0) {
+        //         handle_execution(subshell_cmd, shell_context);
+        //         exit(EXIT_SUCCESS);
+        //     } else {
+        //         int status = 0;
+        //         waitpid(pid, &status, 0);
+        //         free(subshell_cmd);
+        //         free(formatted_command);
+        //         return get_exit_status(status);
+        //     }
+        // }
     }
     command_info_t *command_info = get_command_info(
         formatted_command[0], shell_context->env);

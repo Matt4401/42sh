@@ -19,5 +19,6 @@
 void generate_command_prompt(void);
 int shell_loop(shell_context_t *shell_context);
 void process_input(char *input, int *length, int *cursor_pos);
+void substitute_aliases(char *input, shell_context_t *shell_context);
 
 #endif //SHELL_LOOP_H

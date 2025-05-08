@@ -1,6 +1,6 @@
 alias/alias_file.c
 alias/alias.c
-alias/subsitute_aliases.c
+alias/substitute_aliases.c
 alias/unalias.c
 builtin_commands/alias_builtin.c
 builtin_commands/display_env.c
@@ -11,6 +11,8 @@ builtin_commands/my_cd.c
 builtin_commands/set_env_var.c
 builtin_commands/unalias_builtin.c
 builtin_commands/unset_env_var.c
+builtin_commands/where_builtin.c
+builtin_commands/which_builtin.c
 command_tokenizing/add_inhibitor_interval.c
 command_tokenizing/add_token_node.c
 command_tokenizing/command_into_string_array.c
@@ -79,6 +81,7 @@ line_edition/autocomplete.c
 line_edition/edit_input.c
 line_edition/move_cursor.c
 line_edition/process_input.c
+where_which/where_which.c
 main.c
 shell_context/create_shell_context.c
 shell_context/free_shell_context.c

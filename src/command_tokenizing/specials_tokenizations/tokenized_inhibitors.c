@@ -34,26 +34,26 @@ static int add_inhibitor_content(const inhibitor_t *inhibitor_ref,
 }
 
 int handle_inhibitors(command_token_t *next_token, const char *command,
-	int *idx, int *token_len)
+    int *idx, int *token_len)
 {
-	const inhibitor_t *inhibitor_ref =
-    	find_opening_inhibitor_reference(command + *idx);
-	int inhibitor_content_len;
+    const inhibitor_t *inhibitor_ref =
+        find_opening_inhibitor_reference(command + *idx);
+    int inhibitor_content_len;
 
-	if (command[*idx] == '\\' &&
-    	find_opening_inhibitor_reference(command + *idx + 1) != NULL)
-    	*idx += 1;
-	if (inhibitor_ref == NULL)
-    	return 1;
-	inhibitor_content_len = add_inhibitor_content(inhibitor_ref, command +
-    	*idx + inhibitor_ref->len, &next_token->token);
-	if (inhibitor_content_len == -1) {
-    	free_command_token(next_token);
-    	return -1;
-	}
-	add_inhibitor_interval(next_token, inhibitor_ref->type,
-    	*token_len, *token_len + inhibitor_content_len - 1);
-	*idx += inhibitor_content_len + inhibitor_ref->len * 2;
-	*token_len += inhibitor_content_len;
-	return 0;
+    if (command[*idx] == '\\' &&
+        find_opening_inhibitor_reference(command + *idx + 1) != NULL)
+        *idx += 1;
+    if (inhibitor_ref == NULL)
+        return 1;
+    inhibitor_content_len = add_inhibitor_content(inhibitor_ref, command +
+        *idx + inhibitor_ref->len, &next_token->token);
+    if (inhibitor_content_len == -1) {
+        free_command_token(next_token);
+        return -1;
+    }
+    add_inhibitor_interval(next_token, inhibitor_ref->type,
+        *token_len, *token_len + inhibitor_content_len - 1);
+    *idx += inhibitor_content_len + inhibitor_ref->len * 2;
+    *token_len += inhibitor_content_len;
+    return 0;
 }

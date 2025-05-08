@@ -48,7 +48,7 @@ static void format_backtick_output(char *str, int len)
     str[write_idx] = '\0';
 }
 
-static bool extract_backtick_parts(const char *arg, char **before,
+static bool extract_backtick_sct(const char *arg, char **before,
     char **inner, char **after)
 {
     const char *start = strchr(arg, BACKTICKS_CHAR);
@@ -87,35 +87,44 @@ static char *capture_command_output(const char *command,
     return strdup(buffer);
 }
 
-static void free_backticks_helper(char *before, char *after, char *inner)
+static bool is_only_space(char *string)
 {
-    free(before);
-    free(inner);
-    free(after);
+    for (int i = 0; string[i] != '\0'; i++) {
+        if (!is_space(string[i]))
+            return false;
+    }
+    return true;
+}
+
+static void free_backtick_sct(backtick_sections_t *sct)
+{
+    free(sct->before);
+    free(sct->inner);
+    free(sct->after);
+    free(sct->output);
 }
 
 char *replace_backticks_with_output(const char *arg,
     const shell_context_t *shell_context)
 {
-    char *before = NULL;
-    char *inner = NULL;
-    char *after = NULL;
-    char *output = NULL;
+    backtick_sections_t sct = {0};
     char *result = NULL;
-    int pipefd[2];
-    int saved_stdout = 0;
 
-    if (!extract_backtick_parts(arg, &before, &inner, &after))
+    if (!extract_backtick_sct(arg, &sct.before, &sct.inner, &sct.after))
         return strdup(arg);
-    output =
-        capture_command_output(inner, shell_context, pipefd, saved_stdout);
-    if (!output) {
-        free_backticks_helper(before, after, inner);
+    if (!sct.inner || strlen(sct.inner) == 0 || is_only_space(sct.inner)) {
+        dprintf(STDERR_FILENO, ": Command not found.\n");
+        free_backtick_sct(&sct);
         return NULL;
     }
-    asprintf(&result, "%s%s%s", before, output, after);
-    free_backticks_helper(before, after, inner);
-    free(output);
+    sct.output = capture_command_output(sct.inner, shell_context,
+        sct.pipefd, sct.saved_stdout);
+    if (!sct.output) {
+        free_backtick_sct(&sct);
+        return NULL;
+    }
+    asprintf(&result, "%s%s%s", sct.before, sct.output, sct.after);
+    free_backtick_sct(&sct);
     return result;
 }
 

@@ -41,6 +41,15 @@ typedef struct {
     char *binary_path;
 } command_info_t;
 
+typedef struct backtick_sct_s {
+    char *before;
+    char *inner;
+    char *after;
+    char *output;
+    int pipefd[2];
+    int saved_stdout;
+} backtick_sections_t;
+
 bool fill_execution_tree(exec_tree_t *tree, command_token_node_t **command);
 exec_tree_t *build_execution_tree(command_token_node_t **tokenized_command,
     const shell_context_t *shell_context);

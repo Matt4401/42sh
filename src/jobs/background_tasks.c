@@ -79,12 +79,19 @@ static void process_task_status(background_task_list_t *task_list, int i)
     int status;
     pid_t result;
 
-    if (task_list->tasks[i].status == 0) {
-        result = waitpid(task_list->tasks[i].pid, &status, WNOHANG);
-        if (result > 0)
-            handle_completed_task(task_list, i);
-        if (result == -1)
+    if (task_list->tasks[i].status == TASK_RUNNING) {
+        result = waitpid(task_list->tasks[i].pid, &status, WUNTRACED | WNOHANG);
+        if (result > 0) {
+            if (WIFEXITED(status) || WIFSIGNALED(status)) {
+                task_list->tasks[i].status = TASK_DONE;
+                handle_completed_task(task_list, i);
+            } else if (WIFSTOPPED(status)) {
+                task_list->tasks[i].status = TASK_STOPPED;
+                printf("[%d]\tStopped\t\t%s\n", i + 1, task_list->tasks[i].command);
+            }
+        } else if (result == -1) {
             perror("waitpid");
+        }
     }
 }
 
@@ -100,15 +107,22 @@ void check_background_tasks(background_task_list_t *task_list)
 void print_jobs(background_task_list_t *task_list)
 {
     char priority = ' ';
+    const char *status_str = "Unknown";
 
     for (int i = 0; i < task_list->task_count; i++) {
         if (task_list->tasks[i].is_last == 1)
             priority = '+';
         if (task_list->tasks[i].is_last == 2)
             priority = '-';
-        printf("[%d]  %c %s\t\t\t     %s\n", i + 1,
+        if (task_list->tasks[i].status == TASK_RUNNING)
+            status_str = "Running";
+        if (task_list->tasks[i].status == TASK_STOPPED)
+            status_str = "Stopped";
+        if (task_list->tasks[i].status == TASK_DONE)
+            status_str = "Done";
+        printf("[%d]  %c %s\t\t\t%s\n", i + 1,
             priority,
-            task_list->tasks[i].status == 0 ? "Running" : "Done",
+            status_str,
             task_list->tasks[i].command);
     }
 }

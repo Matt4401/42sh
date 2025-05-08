@@ -4,6 +4,9 @@ alias/subsitute_aliases.c
 alias/unalias.c
 builtin_commands/alias_builtin.c
 builtin_commands/display_env.c
+builtin_commands/fg_builtin.c
+builtin_commands/jobs_builtin.c
+builtin_commands/kill_builtin.c
 builtin_commands/my_cd.c
 builtin_commands/set_env_var.c
 builtin_commands/unalias_builtin.c
@@ -55,6 +58,7 @@ execution_tree/null_operand_checkers/intolerant_null_operand_checker.c
 execution_tree/null_operand_checkers/redirection_null_operand_checker.c
 execution_tree/null_operand_checkers/tolerant_null_operand_checker.c
 execution_tree/operator_functions/handle_and.c
+execution_tree/operator_functions/handle_background.c
 execution_tree/operator_functions/handle_default_execution.c
 execution_tree/operator_functions/handle_double_left_redirection.c
 execution_tree/operator_functions/handle_double_right_redirection.c
@@ -68,6 +72,7 @@ history/add_history_record.c
 history/create_history.c
 history/free_history.c
 history/print_history.c
+jobs/background_tasks.c
 line_edition/autocomplete_display.c
 line_edition/autocomplete_utils.c
 line_edition/autocomplete.c

@@ -10,7 +10,6 @@
 
 #include "command_tokenizing.h"
 #include "execution_tree.h"
-#include "my.h"
 
 const operator_t operators[] = {
     {";", SEMICOLON, SEMICOLON_PRIORITY, SEMICOLON_LEN, handle_semicolon,
@@ -32,7 +31,9 @@ const operator_t operators[] = {
         redirection_null_operand_checker},
     {"<", SINGLE_LEFT_REDIRECTION, REDIRECTION_PRIORITY,
         SINGLE_REDIRECTION_LEN, handle_single_left_redirection,
-        redirection_null_operand_checker}
+        redirection_null_operand_checker},
+    {"&", BACKGROUND, BACKGROUND_PRIORITY, BACKGROUND_LEN,
+        handle_background, tolerant_null_operand_checker},
 };
 
 static void init_node(exec_tree_t *node)

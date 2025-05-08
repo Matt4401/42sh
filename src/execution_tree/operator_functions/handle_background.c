@@ -64,7 +64,6 @@ static int fork_and_execute(const exec_tree_t *left_child,
 
     if (pid < 0) {
         perror("fork");
-        free(full_command);
         return -1;
     }
     if (pid == 0) {
@@ -86,8 +85,10 @@ int handle_background(const exec_tree_t *left_child,
     full_command = reconstruct_command(left_child->command);
     if (!full_command)
         return -1;
-    if (fork_and_execute(left_child, shell_context, full_command) < 0)
+    if (fork_and_execute(left_child, shell_context, full_command) < 0) {
+        free(full_command);
         return -1;
+    }
     free(full_command);
     if (right_child)
         execute_tree(right_child, shell_context);

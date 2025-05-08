@@ -14,6 +14,7 @@
 
 #include "shell_loop.h"
 #include "execution_tree.h"
+#include "background.h"
 
 static struct termios old_termios;
 
@@ -41,7 +42,7 @@ static void handle_sigint([[maybe_unused]] int signal)
     generate_command_prompt();
 }
 
-static char *get_input(history_t *history)
+static char *get_input(void)
 {
     char *input = malloc(MAX_INPUT_LENGTH);
     int length = 0;
@@ -53,7 +54,7 @@ static char *get_input(history_t *history)
     signal(SIGINT, handle_sigint);
     enable_raw_mode();
     generate_command_prompt();
-    process_input(input, &length, &cursor_pos, history);
+    process_input(input, &length, &cursor_pos);
     disable_raw_mode();
     return input;
 }
@@ -89,18 +90,19 @@ int shell_loop(shell_context_t *shell_context)
 
     if (!isatty(STDIN_FILENO))
         return handle_non_interactive_mode(shell_context);
-    input = get_input(shell_context->history);
+    input = get_input();
     while (input != NULL && strcmp(input, "exit") != 0) {
+        check_background_tasks(shell_context->background_tasks);
         if (strlen(input) == 0 || is_empty_command(input)) {
             free(input);
-            input = get_input(shell_context->history);
+            input = get_input();
             continue;
         }
-        subsitute_aliases(input, shell_context->alias_list);
+        substitute_aliases(input, shell_context);
         shell_context->last_exit_status =
             handle_execution(input, shell_context);
         free(input);
-        input = get_input(shell_context->history);
+        input = get_input();
     }
     free(input);
     return shell_context->last_exit_status;

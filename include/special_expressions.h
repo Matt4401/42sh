@@ -28,8 +28,6 @@
     #define BS_FORMFEED       '\f'
     #define BS_VERTICALTAB    '\v'
     #define BS_BACKSLASH      '\\'
-    #define BS_DOUBLEQUOTE    '"'
-    #define BS_SINGLEQUOTE    '\''
     #define BS_NULL           '\0'
 
 

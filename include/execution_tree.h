@@ -66,6 +66,12 @@ void print_execve_error(const char *executable_path);
 void handle_child_signal(int status);
 int get_exit_status(int status);
 
+// SPECIALS EXECUTIONS
+int handle_parenthesis_execution(char **formatted_command, int i,
+    const shell_context_t *shell_context);
+int handle_backticks_execution(char **formatted_command,
+    int i, const shell_context_t *shell_context);
+
 pid_t execute_input_redirected_command(const exec_tree_t *command,
     const shell_context_t *shell_context, int input_fd);
 int handle_and(const exec_tree_t *left_child, const exec_tree_t *right_child,

@@ -22,6 +22,7 @@
     #define MAX_CURRENT_WORD_LENGTH 256
 
     #include <stdbool.h>
+    #include "history.h"
 
 typedef void (*control_key_handler_t)(char *input,
     int *length, int *cursor_pos);

@@ -20,153 +20,73 @@ const special_expr_t special_expressions[] = {
     {"!!", LAST_CMD_OG_EXPRESSION_LEN, get_last_command, LAST_CMD_ERR}
 };
 
-const inhibitor_t inhibitors[] = {
-    {SINGLE_QUOTE, "'", "'", SINGLE_QUOTE_LEN},
-    {DOUBLE_QUOTE, "\"", "\"", DOUBLE_QUOTE_LEN},
-};
-
-static bool is_space(const char c)
+static bool is_operator_at_index(const char *str)
 {
-    return c == ' ' || c == '\t';
+    const operator_t *op = find_operator_reference(str);
+
+    return op != NULL;
 }
 
-static command_token_t *init_command_token(void)
+static char *get_previous_token(command_token_node_t *tokenized_command)
 {
-    command_token_t *command_token = malloc(sizeof(command_token_t));
+    command_token_node_t *last = NULL;
 
-    if (command_token == NULL)
+    if (!tokenized_command)
         return NULL;
-    command_token->token = NULL;
-    command_token->inhibitor_intervals = NULL;
-    command_token->nb_intervals = 0;
-    return command_token;
+    last = tokenized_command;
+    while (last->next)
+        last = last->next;
+    if (last->command_token && last->command_token->token)
+        return last->command_token->token;
+    return NULL;
 }
 
-static bool concatenate_with_final_token(char **final_token,
-    const char *command, const int len)
+static bool is_invalid_parentheses_sequence(invalid_parenthesis_t *ip)
 {
-    char *tmp;
+    size_t len_prev = 0;
+    int tmp_idx = 0;
 
-    if (*final_token == NULL) {
-        *final_token = strndup(command, len);
-    } else {
-        tmp = realloc(*final_token,
-            strlen(*final_token) + sizeof(char) * (len + 1));
-        if (tmp == NULL)
-            return false;
-        *final_token = tmp;
-        strncat(*final_token, command, len);
-    }
-    return true;
-}
-
-static int add_inhibitor_content(const inhibitor_t *inhibitor_ref,
-    const char *command, char **final_token)
-{
-    int inhibitor_content_len = 0;
-
-    for (int i = 0; command[i] != '\0' &&
-        strncmp(command + i, inhibitor_ref->closing_str,
-        inhibitor_ref->len) != 0; i++) {
-        inhibitor_content_len++;
-    }
-    if (command[inhibitor_content_len] == '\0') {
-        fprintf(stderr, "Unmatched '%s'.\n", inhibitor_ref->opening_str);
-        return -1;
-    }
-    concatenate_with_final_token(final_token, command, inhibitor_content_len);
-    return inhibitor_content_len;
-}
-
-static bool handle_regular_character(command_token_t *next_token,
-    const char *command, int *idx, int *token_len)
-{
-    if (!concatenate_with_final_token(
-        &next_token->token, command + *idx, 1))
+    if (!ip->previous_token || !ip->token || !ip->token->token)
         return false;
-    (*idx)++;
-    (*token_len)++;
-    return true;
-}
-
-static int handle_inhibitors(command_token_t *next_token, const char *command,
-    int *idx, int *token_len)
-{
-    const inhibitor_t *inhibitor_ref =
-        find_opening_inhibitor_reference(command + *idx);
-    int inhibitor_content_len;
-
-    if (command[*idx] == '\\' &&
-        find_opening_inhibitor_reference(command + *idx + 1) != NULL)
-        *idx += 1;
-    if (inhibitor_ref == NULL)
-        return 1;
-    inhibitor_content_len = add_inhibitor_content(inhibitor_ref, command +
-        *idx + inhibitor_ref->len, &next_token->token);
-    if (inhibitor_content_len == -1) {
-        free_command_token(next_token);
-        return -1;
+    len_prev = strlen(ip->previous_token);
+    if (len_prev == 0 || ip->previous_token[len_prev - 1]
+        != CLOSING_PARENTHESIS)
+        return false;
+    tmp_idx = ip->last_token_end + 1;
+    while (is_space(ip->command[tmp_idx]))
+        tmp_idx++;
+    if (ip->command[tmp_idx] && !is_operator_at_index(ip->command + tmp_idx)) {
+        fprintf(stderr, "Badly placed ()'s.\n");
+        return true;
     }
-    add_inhibitor_interval(next_token, inhibitor_ref->type,
-        *token_len, *token_len + inhibitor_content_len - 1);
-    *idx += inhibitor_content_len + inhibitor_ref->len * 2;
-    *token_len += inhibitor_content_len;
-    return 0;
+    return false;
 }
 
-static int handle_operators(command_token_t *command_token,
-    const char *command, int *idx, const bool accept_operator)
+static bool skip_spaces_and_check_end(const char *command, int *idx)
 {
-    const operator_t *operator_ref =
-        find_operator_reference(command + *idx);
-
-    if (operator_ref == NULL)
-        return 1;
-    if (accept_operator) {
-        if (!concatenate_with_final_token(&command_token->token,
-            command + *idx, operator_ref->len))
-            return -1;
-        *idx += operator_ref->len;
-    }
-    return 0;
-}
-
-static command_token_t *get_next_token(const char *command, int *idx)
-{
-    command_token_t *next_token = init_command_token();
-    int handler_result;
-    int token_len = 0;
-
-    if (next_token == NULL)
-        return NULL;
-    while (!is_space(command[*idx]) && command[*idx] != '\0') {
-        handler_result = handle_operators(next_token, command,
-            idx, token_len == 0);
-        if (handler_result <= 0)
-            return handler_result == 0 ? next_token : NULL;
-        handler_result = handle_inhibitors(next_token, command, idx,
-            &token_len);
-        if (handler_result == -1 || (handler_result == 1 &&
-            !handle_regular_character(next_token, command, idx, &token_len)))
-            return NULL;
-    }
-    return next_token;
-}
-
-static bool add_next_token(command_token_node_t **tokenized_command,
-    const char *command, int *idx)
-{
-    command_token_t *next_token;
-
-    if (!is_space(command[*idx])) {
-        next_token = get_next_token(command, idx);
-        if (next_token == NULL) {
-            free_tokenized_command(tokenized_command);
-            return false;
-        }
-        add_token_node(tokenized_command, next_token);
-    } else
+    while (is_space(command[*idx]))
         (*idx)++;
+    return command[*idx] == '\0';
+}
+
+static bool add_next_token(invalid_parenthesis_t *ip)
+{
+    if (skip_spaces_and_check_end(ip->command, ip->idx))
+        return true;
+    ip->previous_token = get_previous_token(*ip->tokenized_command);
+    ip->token = get_next_token(ip->command, ip->idx);
+    if (!ip->token) {
+        free_tokenized_command(ip->tokenized_command);
+        return false;
+    }
+    ip->current_idx = *(ip->idx);
+    if (is_invalid_parentheses_sequence(ip)) {
+        free_command_token(ip->token);
+        free_tokenized_command(ip->tokenized_command);
+        return false;
+    }
+    ip->last_token_end = *(ip->idx) - 1;
+    add_token_node(ip->tokenized_command, ip->token);
     return true;
 }
 
@@ -174,14 +94,20 @@ command_token_node_t **get_tokenized_command(const char *command)
 {
     command_token_node_t **tokenized_command =
         malloc(sizeof(command_token_node_t *));
+    invalid_parenthesis_t ip;
     int idx = 0;
 
-    if (tokenized_command == NULL)
+    if (!tokenized_command)
         return NULL;
     *tokenized_command = NULL;
+    ip.tokenized_command = tokenized_command;
+    ip.command = command;
+    ip.idx = &idx;
+    ip.last_token_end = -1;
     while (command[idx] != '\0') {
-        if (!add_next_token(tokenized_command, command, &idx))
+        if (!add_next_token(&ip))
             return NULL;
+        ip.last_token_end = idx - 1;
     }
     return tokenized_command;
 }

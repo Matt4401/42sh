@@ -11,6 +11,7 @@
 
     #define PATH_ENV_VAR "PATH"
     #define LOCAL_PATH_VAR "path"
+    #define MAX_CMD_RESULT 4096
 
     #include <sys/types.h>
 
@@ -39,6 +40,15 @@ typedef struct {
     command_type_t command_type;
     char *binary_path;
 } command_info_t;
+
+typedef struct backtick_sct_s {
+    char *before;
+    char *inner;
+    char *after;
+    char *output;
+    int pipefd[2];
+    int saved_stdout;
+} backtick_sections_t;
 
 bool fill_execution_tree(exec_tree_t *tree, command_token_node_t **command);
 exec_tree_t *build_execution_tree(command_token_node_t **tokenized_command,
@@ -73,6 +83,12 @@ int execute_command(const command_info_t *command_info, char **command,
 void print_execve_error(const char *executable_path);
 void handle_child_signal(int status);
 int get_exit_status(int status);
+
+// SPECIALS EXECUTIONS
+int handle_parenthesis_execution(char **formatted_command, int i,
+    const shell_context_t *shell_context);
+int handle_backticks_execution(char **formatted_command,
+    int i, const shell_context_t *shell_context);
 
 pid_t execute_input_redirected_command(const exec_tree_t *command,
     const shell_context_t *shell_context, int input_fd);

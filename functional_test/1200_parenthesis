@@ -88,10 +88,10 @@
   },
   {
     "id": 1210,
-    "name": "Execute a pipeline inside a subshell",
+    "name": "Execute a badly placed command",
     "setup": [],
     "test": [
-      "(echo 'line1\nline2' | grep 'line1')"
+      "(cd .. ; ls) ls"
     ]
   },
   {

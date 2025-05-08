@@ -13,6 +13,10 @@
     #include "shell_context.h"
     #include "special_expressions.h"
 
+    #define OPENING_PARENTHESIS '('
+    #define CLOSING_PARENTHESIS ')'
+    #define BACKTICKS_CHAR '`'
+
 typedef enum {
     SINGLE_QUOTE,
     DOUBLE_QUOTE,
@@ -44,6 +48,24 @@ typedef struct {
     int len;
 } inhibitor_t;
 
+typedef struct {
+    const char *command;
+    int idx;
+    int token_len;
+    command_token_t *token;
+} tokenized_parenthesis_t;
+
+typedef struct invalid_parenthesis_s {
+    const char *previous_token;
+    command_token_t *token;
+    const char *command;
+    int last_token_end;
+    int current_idx;
+    command_token_node_t **tokenized_command;
+    int *idx;
+} invalid_parenthesis_t;
+
+
     #define NB_INHIBITORS 2
 
     #define SINGLE_QUOTE_LEN 1
@@ -60,6 +82,8 @@ bool substitute_special_expression(char **og_token,
 bool translate_command(command_token_t **command,
     const shell_context_t *shell_context);
 char **command_into_string_array(command_token_node_t **command);
+command_token_t *get_next_token(const char *command, int *idx);
+bool is_space(const char c);
 
 const inhibitor_t *find_opening_inhibitor_reference(const char *str);
 void add_token_node(command_token_node_t **tokenized,
@@ -70,5 +94,15 @@ command_token_node_t **get_tokenized_command(const char *command);
 bool add_inhibitor_interval(command_token_t *command_token,
     inhibitor_type_t inhibitor_type, int opening_idx, int closing_idx);
 command_token_t *get_command_n_token(command_token_node_t **command, int n);
+int handle_parentheses(command_token_t *next_token,
+    const char *command, int *idx, int *token_len);
+bool concatenate_with_final_token(char **final_token,
+    const char *command, const int len);
+int handle_backticks(command_token_t *next_token,
+    const char *command, int *idx, int *token_len);
+int handle_inhibitors(command_token_t *next_token, const char *command,
+    int *idx, int *token_len);
+int handle_operators(command_token_t *command_token,
+    const char *command, int *idx, const bool accept_operator);
 
 #endif //COMMAND_TOKENIZING_H

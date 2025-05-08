@@ -99,5 +99,12 @@ env/locals_variables/unset.c
 env/path_converstions.c
 env/update_env_path.c
 env/update_local_path.c
+command_tokenizing/specials_tokenizations/tokenized_parenthesis.c
+command_tokenizing/specials_tokenizations/tokenized_backticks.c
+command_tokenizing/specials_tokenizations/tokenized_inhibitors.c
+command_tokenizing/specials_tokenizations/tokenized_operators.c
+command_tokenizing/get_next_token.c
+execution_tree/execution/specials_executions/backticks_execution.c
+execution_tree/execution/specials_executions/parenthesis_execution.c
 command_tokenizing/special_expressions/backslashs.c
 env/locals_variables/multiples_set_cases.c

@@ -58,8 +58,7 @@ void delete_character(char *input, int *length, int *cursor_pos);
 void insert_character(char *input, int *length, int *cursor_pos, char c);
 
 // Cursor movement
-void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history,
-    history_record_t **current_history_record);
+void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history);
 void move_cursor_to_start(int *cursor_pos);
 void move_cursor_to_end(int *cursor_pos, int length);
 

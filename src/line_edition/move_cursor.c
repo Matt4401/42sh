@@ -8,6 +8,7 @@
 
 #include "history.h"
 #include "line_edition.h"
+#include "shell_loop.h"
 
 #include <stdbool.h>
 #include <string.h>
@@ -46,25 +47,94 @@ void move_cursor_to_end(int *cursor_pos, int length)
     }
 }
 
+static void save_current_input_state(autocomplete_context_t *ctx,
+    int *saved_cursor_pos, char *saved_input)
+{
+    strncpy(saved_input, ctx->input, MAX_INPUT_LENGTH - 1);
+    saved_input[MAX_INPUT_LENGTH - 1] = '\0';
+    *saved_cursor_pos = *ctx->cursor_pos;
+}
+
+static void restore_saved_input_state(autocomplete_context_t *ctx,
+    const char *saved_input, int saved_cursor_pos, bool *navigating)
+{
+    int current_cmd_length = *ctx->length;
+    int cursor_diff;
+
+    for (int i = 0; i < current_cmd_length; i++)
+        write(1, "\b \b", 3);
+    strcpy(ctx->input, saved_input);
+    *ctx->length = strlen(ctx->input);
+    write(1, ctx->input, *ctx->length);
+    cursor_diff = *ctx->length - saved_cursor_pos;
+    for (int i = 0; i < cursor_diff; i++)
+        write(1, "\b", 1);
+    *ctx->cursor_pos = saved_cursor_pos;
+    *navigating = false;
+}
+
+static void update_input_with_history(autocomplete_context_t *ctx,
+    history_record_t *record)
+{
+    for (int i = 0; i < *ctx->length; i++)
+        write(1, "\b \b", 3);
+    strcpy(ctx->input, record->line);
+    *ctx->length = strlen(ctx->input);
+    *ctx->cursor_pos = *ctx->length;
+    write(1, ctx->input, *ctx->length);
+}
+
+static void navigate_history(autocomplete_context_t *ctx,
+    history_record_t **current_position,
+    history_record_t *(*navigate)(history_record_t *))
+{
+    history_record_t *prev;
+    history_record_t *next;
+
+    if (navigate == get_previous_history_record &&
+        *current_position != NULL) {
+        next = (*current_position)->next;
+        if (next != NULL)
+            *current_position = next;
+    }
+    if (navigate == get_next_history_record &&
+        *current_position != NULL) {
+        prev = (*current_position)->previous;
+        if (prev != NULL) {
+            *current_position = prev;
+        } else {
+            *current_position = NULL;
+        }
+    }
+    if (*current_position != NULL)
+        update_input_with_history(ctx, *current_position);
+}
+
 static void handle_history_navigation(autocomplete_context_t *ctx,
-    history_record_t **current_history_record,
     history_record_t *(*navigate)(history_record_t *), history_t *history)
 {
-    if (history && current_history_record) {
-        *current_history_record = navigate(*current_history_record);
-        if (*current_history_record) {
-            strcpy(ctx->input, (*current_history_record)->line);
-            *ctx->length = strlen(ctx->input);
-            *ctx->cursor_pos = *ctx->length;
-            for (int i = 0; i < *ctx->length; i++)
-                write(1, "\b \b", 3);
-            write(1, ctx->input, *ctx->length);
+    static history_record_t *current_position = NULL;
+    static char saved_input[MAX_INPUT_LENGTH] = {0};
+    static int saved_cursor_pos = 0;
+    static bool navigating = false;
+
+    if (!navigating && history && history->records) {
+        save_current_input_state(ctx, &saved_cursor_pos, saved_input);
+        if (navigate == get_previous_history_record) {
+            current_position = *history->records;
+            navigating = true;
+            update_input_with_history(ctx, current_position);
+            return;
         }
+    }
+    if (navigating && history && history->records) {
+        navigate_history(ctx, &current_position, navigate);
+        if (!current_position && navigate == get_next_history_record)
+            restore_saved_input_state(ctx, saved_input, saved_cursor_pos, &navigating);
     }
 }
 
-void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history,
-    history_record_t **current_history_record)
+void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history)
 {
     char seq[2];
 
@@ -74,10 +144,10 @@ void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history,
         if (seq[1] == 'C')
             move_cursor_right(ctx->cursor_pos, *ctx->length);
         if (seq[1] == 'A')
-            handle_history_navigation(ctx, current_history_record,
+            handle_history_navigation(ctx,
             get_previous_history_record, history);
         if (seq[1] == 'B')
-            handle_history_navigation(ctx, current_history_record,
+            handle_history_navigation(ctx,
             get_next_history_record, history);
     }
 }

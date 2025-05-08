@@ -17,7 +17,7 @@ static int check_executable_in_dir(const char *dir, const char *command,
 {
     char full_path[MAX_PATH_LENGTH];
 
-    snprintf(full_path, 1024, "%s/%s", dir, command);
+    snprintf(full_path, MAX_PATH_LENGTH, "%s/%s", dir, command);
     if (access(full_path, X_OK) == 0) {
         printf("%s\n", full_path);
         *found = 1;

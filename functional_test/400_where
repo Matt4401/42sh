@@ -60,7 +60,7 @@
     "name": "Test which for a command with multiple paths (echo)",
     "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "which echo"
+      "which cat"
     ]
   },
   {

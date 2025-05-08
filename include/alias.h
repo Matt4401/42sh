@@ -25,7 +25,5 @@ const char *get_alias_value(const alias_t *head, const char *name);
 // Unalias
 void remove_alias(alias_t **head, const char *name);
 
-// Substitution
-void subsitute_aliases(char *input, alias_t *alias_list);
 
 #endif /* !ALIAS_H_ */

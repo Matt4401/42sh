@@ -10,7 +10,7 @@
 
     #include "shell_context.h"
 
-    #define NB_BUILTIN_COMMANDS 10
+    #define NB_BUILTIN_COMMANDS 11
     #define MAX_PATH_LENGTH 4096
 
 int my_cd(char **command, int nb_args,
@@ -33,6 +33,8 @@ int unalias_builtin(char **command, int nb_args,
     shell_context_t *shell_context);
 int where_builtin(char **command, int nb_args,
     shell_context_t *shell_context);
+int which_builtin(char **command, int nb_args,
+    shell_context_t *shell_context);
 
 typedef struct {
     char *command;
@@ -43,5 +45,7 @@ typedef struct {
 extern const builtin_command_t builtin_commands[];
 
 const builtin_command_t *get_builtin_reference(const char *command);
+int generic_where_which(char **command, int nb_args,
+    shell_context_t *shell_context, int stop_after_first);
 
 #endif //BUILTIN_COMMANDS_H

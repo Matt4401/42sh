@@ -10,6 +10,7 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "shell_context.h"
 #include "shell_loop.h"
 #include "alias.h"
 
@@ -51,14 +52,20 @@ static void process_tokens(char *input, alias_t *alias_list, char *result)
     }
 }
 
-void subsitute_aliases(char *input, alias_t *alias_list)
+void subsitute_aliases(char *input, shell_context_t *shell_context)
 {
     char *result = malloc(MAX_INPUT_LENGTH);
 
     if (!result)
         return;
+    shell_context->raw_command = malloc(strlen(input) + 1);
+    if (!shell_context->raw_command) {
+        free(result);
+        return;
+    }
+    strcpy(shell_context->raw_command, input);
     memset(result, 0, MAX_INPUT_LENGTH);
-    process_tokens(input, alias_list, result);
+    process_tokens(input, shell_context->alias_list, result);
     strncpy(input, result, MAX_INPUT_LENGTH - 1);
     input[MAX_INPUT_LENGTH - 1] = '\0';
     free(result);

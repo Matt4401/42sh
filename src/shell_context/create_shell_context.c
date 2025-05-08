@@ -17,6 +17,7 @@ shell_context_t *create_shell_context(char **envp)
         return NULL;
     shell_context->env = get_env_as_ll(envp);
     shell_context->history = create_history();
+    shell_context->raw_command = NULL;
     shell_context->alias_list = NULL;
     shell_context->last_exit_status = 0;
     return shell_context;

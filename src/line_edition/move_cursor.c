@@ -78,7 +78,8 @@ static void update_input_with_history(autocomplete_context_t *ctx,
 {
     for (int i = 0; i < *ctx->length; i++)
         write(1, "\b \b", 3);
-    strcpy(ctx->input, record->line);
+    strncpy(ctx->input, record->line, MAX_INPUT_LENGTH - 1);
+    ctx->input[MAX_INPUT_LENGTH - 1] = '\0';
     *ctx->length = strlen(ctx->input);
     *ctx->cursor_pos = *ctx->length;
     write(1, ctx->input, *ctx->length);

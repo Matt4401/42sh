@@ -17,7 +17,6 @@ typedef struct {
     environment_t *env;
     history_t *history;
     alias_t *alias_list;
-    char *raw_command;
     int last_exit_status;
 } shell_context_t;
 

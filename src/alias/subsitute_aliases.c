@@ -58,12 +58,6 @@ void subsitute_aliases(char *input, shell_context_t *shell_context)
 
     if (!result)
         return;
-    shell_context->raw_command = malloc(strlen(input) + 1);
-    if (!shell_context->raw_command) {
-        free(result);
-        return;
-    }
-    strcpy(shell_context->raw_command, input);
     memset(result, 0, MAX_INPUT_LENGTH);
     process_tokens(input, shell_context->alias_list, result);
     strncpy(input, result, MAX_INPUT_LENGTH - 1);

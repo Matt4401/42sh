@@ -11,6 +11,10 @@
     #define NB_RECORDS_TO_PRINT 100
 
     #include <time.h>
+    #include <ctype.h>
+    #include <stdlib.h>
+    #include <string.h>
+    #include <stdio.h>
 
 typedef struct history_record {
     char *line;
@@ -27,5 +31,9 @@ typedef struct {
 history_t *create_history(void);
 void add_history_record(history_t *history, const char *command);
 void free_history(history_t *history);
+char *handle_history_substitution(const char *input, history_t *history);
+char *get_last_history_line(history_t *history);
+char *get_history_line_by_index(history_t *history, const char *pattern);
+char *get_history_line_by_string(history_t *history, const char *pattern);
 
 #endif //HISTORY_H

@@ -11,6 +11,17 @@
 
 #include "shell_context.h"
 
+static int history_error_message(char **command)
+{
+    for (int i = 0; command[1][i] != '\0'; i++) {
+        if (isdigit(command[1][i]) == 0) {
+            printf("history: Badly formed number.\n");
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void print_each_records(const history_record_t *current_record,
     const int record_index, const int nb_records)
 {
@@ -32,6 +43,9 @@ int print_history(char **command, const int nb_args,
     if (command == NULL || nb_args == 0 || shell_context->env == NULL ||
         shell_context->history == NULL ||
         shell_context->history->records == NULL) {
+        return EXIT_FAILURE;
+    }
+    if (nb_args > 1 && history_error_message(command) == 1) {
         return EXIT_FAILURE;
     }
     current = *shell_context->history->records;

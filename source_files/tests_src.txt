@@ -10,4 +10,6 @@ env_tests.c
 execution_tests.c
 history_tests.c
 globbings/tests_question_mark.c
+get_signal_message_tests.c
 execution_tree/tests_backslashs.c
+which_where_tests.c

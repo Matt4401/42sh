@@ -10,7 +10,7 @@
 
     #define NB_SIGNALS 32
 
-[[maybe_unused]] static const char *signal_messages[] = {
+static const char *signal_messages[] = {
     "Hangup",
     "Interrupt",
     "Quit",

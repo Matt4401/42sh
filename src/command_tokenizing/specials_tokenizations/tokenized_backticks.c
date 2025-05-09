@@ -18,7 +18,7 @@ int handle_backticks(command_token_t *next_token,
     while (command[i] != '\0' && command[i] != BACKTICKS_CHAR)
         i++;
     if (command[i] != BACKTICKS_CHAR) {
-        fprintf(stderr, "Unmatched '%c'\n", BACKTICKS_CHAR);
+        fprintf(stderr, "Unmatched '%c'.\n", BACKTICKS_CHAR);
         return -1;
     }
     block_len = i - *idx + 1;

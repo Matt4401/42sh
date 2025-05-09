@@ -53,5 +53,8 @@ extern const builtin_command_t builtin_commands[];
 const builtin_command_t *get_builtin_reference(const char *command);
 int generic_where_which(char **command, int nb_args,
     shell_context_t *shell_context, int stop_after_first);
+int check_executable(const char *command, int stop_after_first);
+int process_command(char *command, shell_context_t *shell_context,
+    int stop_after_first, int *return_status);
 
 #endif //BUILTIN_COMMANDS_H

@@ -42,19 +42,6 @@ static command_token_node_t *create_command_node(const char *token)
     return node;
 }
 
-static void free_command_list(command_token_node_t *head)
-{
-    command_token_node_t *current = head;
-    command_token_node_t *next;
-
-    while (current != NULL) {
-        next = current->next;
-        free(current->command_token->token);
-        free(current->command_token);
-        free(current);
-    }
-}
-
 Test(handle_default_execution, valid_simple_command)
 {
     shell_context_t *context = create_test_shell_context();

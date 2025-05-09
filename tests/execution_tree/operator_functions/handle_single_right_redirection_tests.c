@@ -28,12 +28,6 @@ static shell_context_t *create_test_shell_context(void)
     return context;
 }
 
-static void free_test_shell_context(shell_context_t *context)
-{
-    free(context->env);
-    free(context);
-}
-
 static command_token_node_t *create_command_node(const char *token)
 {
     command_token_node_t *node = malloc(sizeof(command_token_node_t));
@@ -47,19 +41,6 @@ static command_token_node_t *create_command_node(const char *token)
     node->next = NULL;
 
     return node;
-}
-
-static void free_command_list(command_token_node_t *head)
-{
-    command_token_node_t *current = head;
-    command_token_node_t *next;
-
-    while (current != NULL) {
-        next = current->next;
-        free(current->command_token->token);
-        free(current->command_token);
-        free(current);
-    }
 }
 
 Test(handle_single_right_redirection, invalid_output_file, .init = cr_redirect_stderr)

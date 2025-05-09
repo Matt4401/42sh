@@ -11,12 +11,6 @@
 #include <string.h>
 #include "globbings.h"
 
-static void redirect_all_output(void)
-{
-    cr_redirect_stdout();
-    cr_redirect_stderr();
-}
-
 Test(substitute_globbings_in_args, null_args)
 {
     char **result = substitute_globbings_in_args(NULL, true);

@@ -63,4 +63,5 @@ Test(handle_double_right_redirection, valid_append_redirection)
 
     int result = handle_double_right_redirection(&left_child, &right_child, context);
     (void)result;
+    remove("output.txt");
 }

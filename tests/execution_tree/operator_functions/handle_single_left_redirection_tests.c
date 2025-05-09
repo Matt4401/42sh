@@ -63,4 +63,5 @@ Test(handle_single_left_redirection, valid_redirection)
     cr_redirect_stdout();
     int result = handle_single_left_redirection(&left_child, &right_child, context);
     (void)result;
+    remove("input.txt");
 }

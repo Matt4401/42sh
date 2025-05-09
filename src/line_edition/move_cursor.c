@@ -6,6 +6,7 @@
 */
 
 #include "line_edition.h"
+
 #include <stdbool.h>
 #include <unistd.h>
 #include <termios.h>
@@ -42,14 +43,28 @@ void move_cursor_to_end(int *cursor_pos, int length)
     }
 }
 
-void handle_escape_sequence(int *cursor_pos, int length)
+static void handle_delete_key(autocomplete_context_t *ctx, char *seq)
 {
-    char seq[2];
+    if (read(0, &seq[2], 1) == 1 && seq[2] == '~')
+        delete_character_at_cursor(ctx->input, ctx->length, ctx->cursor_pos);
+}
+
+void handle_escape_sequence(autocomplete_context_t *ctx, history_t *history)
+{
+    char seq[3] = {0};
 
     if (read(0, seq, 2) == 2 && seq[0] == '[') {
         if (seq[1] == 'D')
-            move_cursor_left(cursor_pos);
+            move_cursor_left(ctx->cursor_pos);
         if (seq[1] == 'C')
-            move_cursor_right(cursor_pos, length);
+            move_cursor_right(ctx->cursor_pos, *ctx->length);
+        if (seq[1] == 'A')
+            handle_history_navigation(ctx,
+            get_previous_history_record, history);
+        if (seq[1] == 'B')
+            handle_history_navigation(ctx,
+            get_next_history_record, history);
+        if (seq[1] == '3')
+            handle_delete_key(ctx, seq);
     }
 }

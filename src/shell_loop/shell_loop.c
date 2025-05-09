@@ -15,6 +15,8 @@
 #include "shell_loop.h"
 #include "execution_tree.h"
 #include "background.h"
+#include "history.h"
+#include "line_edition.h"
 
 static struct termios old_termios;
 
@@ -42,7 +44,7 @@ static void handle_sigint([[maybe_unused]] int signal)
     generate_command_prompt();
 }
 
-static char *get_input(void)
+static char *get_input(history_t *history)
 {
     char *input = malloc(MAX_INPUT_LENGTH);
     int length = 0;
@@ -54,7 +56,7 @@ static char *get_input(void)
     signal(SIGINT, handle_sigint);
     enable_raw_mode();
     generate_command_prompt();
-    process_input(input, &length, &cursor_pos);
+    process_input(input, &length, &cursor_pos, history);
     disable_raw_mode();
     return input;
 }
@@ -84,25 +86,32 @@ int handle_non_interactive_mode(shell_context_t *shell_context)
     return shell_context->last_exit_status;
 }
 
+static void clear_history_navigation_state(char *input)
+{
+    if (input != NULL)
+        free(input);
+    handle_history_navigation(NULL, NULL, NULL);
+}
+
 int shell_loop(shell_context_t *shell_context)
 {
     char *input;
 
     if (!isatty(STDIN_FILENO))
         return handle_non_interactive_mode(shell_context);
-    input = get_input();
+    input = get_input(shell_context->history);
     while (input != NULL && strcmp(input, "exit") != 0) {
         check_background_tasks(shell_context->background_tasks);
         if (strlen(input) == 0 || is_empty_command(input)) {
             free(input);
-            input = get_input();
+            input = get_input(shell_context->history);
             continue;
         }
         substitute_aliases(input, shell_context);
         shell_context->last_exit_status =
             handle_execution(input, shell_context);
-        free(input);
-        input = get_input();
+        clear_history_navigation_state(input);
+        input = get_input(shell_context->history);
     }
     free(input);
     return shell_context->last_exit_status;

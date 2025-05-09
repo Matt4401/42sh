@@ -18,7 +18,8 @@
 
 void generate_command_prompt(void);
 int shell_loop(shell_context_t *shell_context);
-void process_input(char *input, int *length, int *cursor_pos);
+void process_input(char *input, int *length,
+    int *cursor_pos, history_t *history);
 void substitute_aliases(char *input, shell_context_t *shell_context);
 void disable_raw_mode(void);
 void enable_raw_mode(void);

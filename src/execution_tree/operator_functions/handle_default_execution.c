@@ -114,27 +114,44 @@ static char **get_expanded_command(const exec_tree_t *tree)
     return unescape_command_arguments(expanded, *tree->command);
 }
 
+static int execute_final_command(char **formatted_command,
+    const shell_context_t *shell_context)
+{
+    int ret_val;
+    command_info_t *command_info = get_command_info(formatted_command[0],
+        shell_context->env);
+
+    if (!command_info)
+        return EXIT_FAILURE;
+    if (command_info->command_type == BUILTIN)
+        ret_val = execute_builtin_in_parent(formatted_command, shell_context);
+    else
+        ret_val = execute_in_child(command_info, formatted_command,
+            shell_context);
+    free(command_info->binary_path);
+    free(command_info);
+    return ret_val;
+}
+
 int handle_default_execution(const exec_tree_t *tree,
     const shell_context_t *shell_context)
 {
-    command_info_t *command_info = get_command_info(
-        (*tree->command)->command_token->token, shell_context->env);
-    int ret_val;
-    char **formatted_command;
+    char **formatted_command = get_expanded_command(tree);
+    int ret;
 
-    if (command_info == NULL)
-        return EXIT_FAILURE;
-    formatted_command = get_expanded_command(tree);
     if (formatted_command == NULL)
         return EXIT_FAILURE;
-    if (command_info->command_type == BUILTIN) {
-        ret_val = execute_builtin_in_parent(formatted_command, shell_context);
-    } else {
-        ret_val =
-            execute_in_child(command_info, formatted_command, shell_context);
+    for (int i = 0; formatted_command[i]; i++) {
+        if (strchr(formatted_command[i], BACKTICKS_CHAR) &&
+            handle_backticks_execution(formatted_command, i, shell_context)
+            == EXIT_FAILURE)
+            return EXIT_FAILURE;
+        if (formatted_command[i][0] == OPENING_PARENTHESIS) {
+            return handle_parenthesis_execution(formatted_command, i,
+                shell_context);
+        }
     }
-    free(command_info->binary_path);
-    free(command_info);
-    free(formatted_command);
-    return ret_val;
+    ret = execute_final_command(formatted_command, shell_context);
+    free_result_array(formatted_command, get_nb_args(formatted_command));
+    return ret;
 }

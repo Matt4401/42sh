@@ -1,0 +1,224 @@
+[
+  {
+    "id": 1400,
+    "name": "Basic variable assignment and usage",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set VAR=hello",
+      "echo $VAR"
+    ]
+  },
+  {
+    "id": 1401,
+    "name": "Variable substitution in double quotes",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set NAME=world",
+      "echo \"Hello $NAME\""
+    ]
+  },
+  {
+    "id": 1402,
+    "name": "Variable substitution in single quotes (should not expand)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set NAME=world",
+      "echo 'Hello $NAME'"
+    ]
+  },
+  {
+    "id": 1403,
+    "name": "Using environment variables",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'", "setenv TEST_VAR 'environment value'"],
+    "test": [
+      "echo $TEST_VAR"
+    ]
+  },
+  {
+    "id": 1404,
+    "name": "Variable expansion in command arguments",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set OPTION=-l",
+      "ls $OPTION"
+    ]
+  },
+  {
+    "id": 1405,
+    "name": "Multiple variable substitution",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set FIRST=Hello",
+      "set SECOND=world",
+      "echo \"$FIRST $SECOND\""
+    ]
+  },
+  {
+    "id": 1406,
+    "name": "Special variable $? (exit status)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "ls /nonexistentdirectory",
+      "echo $?"
+    ]
+  },
+  {
+    "id": 1407,
+    "name": "Special variable $$ (PID)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo $$"
+    ]
+  },
+  {
+    "id": 1408,
+    "name": "Variable with empty value",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set EMPTY=",
+      "echo Value: '$EMPTY'"
+    ]
+  },
+  {
+    "id": 1409,
+    "name": "Variable substitution in command name",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set CMD=echo",
+      "$CMD Hello"
+    ]
+  },
+  {
+    "id": 1410,
+    "name": "Nested variable expansion with curly braces",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set NAME=USER",
+      "echo ${!NAME}"
+    ]
+  },
+  {
+    "id": 1411,
+    "name": "Variable default value with :- operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo ${UNDEFINED:-default value}"
+    ]
+  },
+  {
+    "id": 1412,
+    "name": "Variable assignment if not set with := operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo ${NEW_VAR:=assigned value}",
+      "echo $NEW_VAR"
+    ]
+  },
+  {
+    "id": 1413,
+    "name": "Error if variable not set with :? operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo ${UNDEFINED:?error message}"
+    ]
+  },
+  {
+    "id": 1414,
+    "name": "Use alternate value with :+ operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set VAR=value",
+      "echo ${VAR:+alternate value}"
+    ]
+  },
+  {
+    "id": 1415,
+    "name": "Variable length with # operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set VAR=hello world",
+      "echo ${#VAR}"
+    ]
+  },
+  {
+    "id": 1416,
+    "name": "Substring extraction",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set STRING=hello world",
+      "echo ${STRING:6:5}"
+    ]
+  },
+  {
+    "id": 1417,
+    "name": "Remove prefix pattern with # operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set FILENAME=test.txt",
+      "echo ${FILENAME#*.}"
+    ]
+  },
+  {
+    "id": 1418,
+    "name": "Try with path local vraiable",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo ${path}"
+    ]
+  },
+  {
+    "id": 1419,
+    "name": "Remove suffix pattern with % operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set FILENAME=archive.tar.gz",
+      "echo ${FILENAME%.gz}"
+    ]
+  },
+  {
+    "id": 1420,
+    "name": "Remove longest suffix pattern with %% operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set FILENAME=archive.tar.gz",
+      "echo ${FILENAME%%.*}"
+    ]
+  },
+  {
+    "id": 1421,
+    "name": "Pattern substitution with / operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set STRING=hello world",
+      "echo ${STRING/world/everyone}"
+    ]
+  },
+  {
+    "id": 1422,
+    "name": "Global pattern substitution with // operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set STRING=hello hello world",
+      "echo ${STRING//hello/hi}"
+    ]
+  },
+  {
+    "id": 1423,
+    "name": "Variable in subshell",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set VAR=outside",
+      "(set VAR=inside; echo $VAR)",
+      "echo $VAR"
+    ]
+  },
+  {
+    "id": 1424,
+    "name": "Export variable to child process",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "setenv EXPORTED 'visible to child'",
+      "sh -c 'echo $EXPORTED'"
+    ]
+  }
+]

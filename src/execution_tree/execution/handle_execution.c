@@ -20,7 +20,7 @@ static int init_execution(const char *cmd, const shell_context_t *shell,
     if (*substituted_history == NULL) {
         return 1;
     }
-    *token = get_tokenized_command(*substituted_history);
+    *token = get_tokenized_command(*substituted_history, shell);
     add_history_record(shell->history, *substituted_history);
     if (*token == NULL) {
         free(*substituted_history);

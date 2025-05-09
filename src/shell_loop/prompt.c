@@ -13,8 +13,9 @@
 #include <limits.h>
 
 #include "shell_loop.h"
+#include "env.h"
 
-static void format_cwd(char *cwd, const char *home_dir)
+void format_cwd(char *cwd, const char *home_dir)
 {
     char temp[PATH_MAX];
 
@@ -24,7 +25,7 @@ static void format_cwd(char *cwd, const char *home_dir)
     }
 }
 
-static void display_prompt(const char *username,
+void display_prompt(const char *username,
     const char *hostname, const char *cwd)
 {
     if (isatty(0)) {
@@ -37,7 +38,7 @@ static void display_prompt(const char *username,
 
 void generate_command_prompt(void)
 {
-    char hostname[HOST_NAME_MAX + 1];
+    char hostname[MAX_HOST_NAME + 1];
     char cwd[PATH_MAX];
     struct passwd *pw = getpwuid(getuid());
     char *username = pw ? pw->pw_name : "unknown";

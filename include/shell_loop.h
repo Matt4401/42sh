@@ -21,5 +21,12 @@ int shell_loop(shell_context_t *shell_context);
 void process_input(char *input, int *length,
     int *cursor_pos, history_t *history);
 void substitute_aliases(char *input, shell_context_t *shell_context);
+void disable_raw_mode(void);
+void enable_raw_mode(void);
+bool is_empty_command(const char *command);
+int handle_non_interactive_mode(shell_context_t *shell_context);
+void display_prompt(const char *username,
+    const char *hostname, const char *cwd);
+void format_cwd(char *cwd, const char *home_dir);
 
 #endif //SHELL_LOOP_H

@@ -34,6 +34,8 @@ void free_background_tasks(background_task_list_t *task_list)
 
 void free_shell_context(shell_context_t *shell_context)
 {
+    if (shell_context == NULL)
+        return;
     free_env(shell_context->env);
     free_history(shell_context->history);
     free_alias_list(shell_context->alias_list);

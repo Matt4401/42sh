@@ -36,9 +36,16 @@ execution_tree/tests_get_builtin_reference.c
 execution_tree/tests_get_command_info.c
 jobs/background_tasks_tests.c
 jobs/fg_tests.c
+line_edition/all_tests.c
 env_tests.c
 execution_tests.c
 history_tests.c
 globbings/tests_question_mark.c
+get_signal_message_tests.c
 history/print_history_tests.c
 execution_tree/tests_backslashs.c
+shell_loop/tests_prompt.c
+shell_loop/shell_loop_tests.c
+shell_context/create_shell_context_tests.c
+shell_context/free_shell_context_tests.c
+which_where_tests.c

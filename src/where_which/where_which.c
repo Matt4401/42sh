@@ -27,7 +27,7 @@ static int check_executable_in_dir(const char *dir, const char *command,
     return 0;
 }
 
-static int check_executable(const char *command, int stop_after_first)
+int check_executable(const char *command, int stop_after_first)
 {
     char *path = getenv("PATH");
     int found = 0;
@@ -84,7 +84,7 @@ static void handle_not_found(const char *command,
         fprintf(stderr, "%s: Command not found.\n", command);
 }
 
-static int process_command(char *command, shell_context_t *shell_context,
+int process_command(char *command, shell_context_t *shell_context,
     int stop_after_first, int *return_status)
 {
     int found = 0;

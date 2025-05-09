@@ -74,4 +74,14 @@ void move_cursor_to_end(int *cursor_pos, int length);
 void handle_history_navigation(autocomplete_context_t *ctx,
     history_record_t *(*navigate)(history_record_t *), history_t *history);
 
+// Process input
+void handle_ctrl_d(char *input, int *length, int *cursor_pos);
+void handle_ctrl_k(char *input, int *length, int *cursor_pos);
+void handle_ctrl_u(char *input, int *length, int *cursor_pos);
+void handle_ctrl_w(char *input, int *length, int *cursor_pos);
+void handle_special_character(autocomplete_context_t *ctx, char c);
+bool handle_newline(char *input, int *length, char c);
+void handle_printable_character(char *input,
+    int *length, int *cursor_pos, char c);
+
 #endif /* !LINE_EDITION_H_ */

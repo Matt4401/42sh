@@ -23,9 +23,10 @@ MY_LIB_SRC = $(addprefix $(MY_LIB_DIR)/, $(shell cat source_files/lib_src.txt))
 MY_LIB_OBJ = $(addprefix $(BUILD)/, $(MY_LIB_SRC:.c=.o))
 
 CC = gcc
+C_VERSION_FLAG = -std=gnu2x
 INCLUDE_DIRS = -Iinclude
 WARNING_FLAGS = -Wall -Wextra -Wshadow
-CFLAGS = $(INCLUDE_DIRS) $(WARNING_FLAGS)
+CFLAGS = $(C_VERSION_FLAG) $(INCLUDE_DIRS) $(WARNING_FLAGS)
 LDFLAGS = -L$(MY_LIB_BUILD_DIR) -lmy
 
 ifdef DEBUG

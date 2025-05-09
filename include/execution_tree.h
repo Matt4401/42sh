@@ -81,6 +81,8 @@ int execute_command(const command_info_t *command_info, char **command,
 void print_execve_error(const char *executable_path);
 void handle_child_signal(int status);
 int get_exit_status(int status);
+char *replace_backticks_with_output(const char *arg,
+    const shell_context_t *shell_context);
 
 // SPECIALS EXECUTIONS
 int handle_parenthesis_execution(char **formatted_command, int i,

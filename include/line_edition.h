@@ -61,4 +61,14 @@ void handle_escape_sequence(int *cursor_pos, int length);
 void move_cursor_to_start(int *cursor_pos);
 void move_cursor_to_end(int *cursor_pos, int length);
 
+// Process input
+void handle_ctrl_d(char *input, int *length, int *cursor_pos);
+void handle_ctrl_k(char *input, int *length, int *cursor_pos);
+void handle_ctrl_u(char *input, int *length, int *cursor_pos);
+void handle_ctrl_w(char *input, int *length, int *cursor_pos);
+void handle_special_character(autocomplete_context_t *ctx, char c);
+bool handle_newline(char *input, int *length, char c);
+void handle_printable_character(char *input,
+    int *length, int *cursor_pos, char c);
+
 #endif /* !LINE_EDITION_H_ */

@@ -11,6 +11,8 @@
 
 void free_shell_context(shell_context_t *shell_context)
 {
+    if (shell_context == NULL)
+        return;
     free_env(shell_context->env);
     free_history(shell_context->history);
     free(shell_context);

@@ -14,4 +14,6 @@ get_signal_message_tests.c
 execution_tree/tests_backslashs.c
 shell_loop/tests_prompt.c
 shell_loop/shell_loop_tests.c
+shell_context/create_shell_context_tests.c
+shell_context/free_shell_context_tests.c
 which_where_tests.c

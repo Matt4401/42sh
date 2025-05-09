@@ -43,6 +43,15 @@ typedef struct autocomplete_context {
     int match_count;
 } autocomplete_context_t;
 
+typedef struct navigation_context_s {
+    autocomplete_context_t *ctx;
+    history_t *history;
+    history_record_t **current_position;
+    bool *navigating;
+    char *svd_ipt;
+    int *svd_crsr_pos;
+} navigation_context_t;
+
 // Autocomplete
 char **get_paths_from_env(int *path_count);
 bool match_exists(char **matches,

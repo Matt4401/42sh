@@ -16,6 +16,7 @@
 #include "execution_tree.h"
 #include "background.h"
 #include "history.h"
+#include "line_edition.h"
 
 static struct termios old_termios;
 
@@ -85,6 +86,13 @@ static int handle_non_interactive_mode(shell_context_t *shell_context)
     return shell_context->last_exit_status;
 }
 
+static void clear_history_navigation_state(char *input)
+{
+    if (input != NULL)
+        free(input);
+    handle_history_navigation(NULL, NULL, NULL);
+}
+
 int shell_loop(shell_context_t *shell_context)
 {
     char *input;
@@ -102,7 +110,7 @@ int shell_loop(shell_context_t *shell_context)
         substitute_aliases(input, shell_context);
         shell_context->last_exit_status =
             handle_execution(input, shell_context);
-        free(input);
+        clear_history_navigation_state(input);
         input = get_input(shell_context->history);
     }
     free(input);

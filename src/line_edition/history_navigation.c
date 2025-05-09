@@ -78,6 +78,36 @@ static void navigate_history(autocomplete_context_t *ctx,
         update_input_with_history(ctx, *current_position);
 }
 
+static void reset_navigation_state(history_record_t **current_position,
+    bool *navigating)
+{
+    *current_position = NULL;
+    *navigating = false;
+}
+
+static void start_navigation(navigation_context_t *nav_ctx)
+{
+    save_current_input_state(nav_ctx->ctx, nav_ctx->svd_crsr_pos,
+        nav_ctx->svd_ipt);
+    if (nav_ctx->history && nav_ctx->history->records &&
+        *nav_ctx->history->records) {
+        *nav_ctx->current_position = *nav_ctx->history->records;
+        *nav_ctx->navigating = true;
+        update_input_with_history(nav_ctx->ctx, *nav_ctx->current_position);
+    }
+}
+
+static void continue_navigation(navigation_context_t *nav_ctx,
+    history_record_t *(*navigate)(history_record_t *))
+{
+    if (nav_ctx->history && nav_ctx->history->records) {
+        navigate_history(nav_ctx->ctx, nav_ctx->current_position, navigate);
+        if (!*nav_ctx->current_position && navigate == get_next_history_record)
+            restore_saved_input_state(nav_ctx->ctx, nav_ctx->svd_ipt,
+        *nav_ctx->svd_crsr_pos, nav_ctx->navigating);
+    }
+}
+
 void handle_history_navigation(autocomplete_context_t *ctx,
     history_record_t *(*navigate)(history_record_t *), history_t *history)
 {
@@ -85,19 +115,20 @@ void handle_history_navigation(autocomplete_context_t *ctx,
     static char svd_ipt[MAX_INPUT_LENGTH] = {0};
     static int svd_crsr_pos = 0;
     static bool navigating = false;
+    navigation_context_t nav_ctx = {
+        .ctx = ctx, .history = history, .current_position = &current_position,
+        .navigating = &navigating, .svd_ipt = svd_ipt,
+        .svd_crsr_pos = &svd_crsr_pos
+    };
 
-    if (!navigating && history && history->records && *history->records) {
-        save_current_input_state(ctx, &svd_crsr_pos, svd_ipt);
-        if (navigate == get_previous_history_record) {
-            current_position = *history->records;
-            navigating = true;
-            update_input_with_history(ctx, current_position);
-            return;
-        }
+    if (ctx == NULL && navigate == NULL && history == NULL) {
+        reset_navigation_state(&current_position, &navigating);
+        return;
     }
-    if (navigating && history && history->records) {
-        navigate_history(ctx, &current_position, navigate);
-        if (!current_position && navigate == get_next_history_record)
-            restore_saved_input_state(ctx, svd_ipt, svd_crsr_pos, &navigating);
+    if (!navigating && navigate == get_previous_history_record) {
+        start_navigation(&nav_ctx);
+        return;
     }
+    if (navigating)
+        continue_navigation(&nav_ctx, navigate);
 }

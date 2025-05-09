@@ -52,15 +52,25 @@ static void process_tokens(char *input, alias_t *alias_list, char *result)
     }
 }
 
-void substitute_aliases(char *input, shell_context_t *shell_context)
+char *substitute_aliases(char *input, shell_context_t *shell_context)
 {
     char *result = malloc(MAX_INPUT_LENGTH);
+    char *input_copy = strdup(input);
+    char *new_input;
 
-    if (!result)
-        return;
+    if (!result || !input_copy) {
+        free(result);
+        free(input_copy);
+        return input;
+    }
     memset(result, 0, MAX_INPUT_LENGTH);
-    process_tokens(input, shell_context->alias_list, result);
-    strncpy(input, result, MAX_INPUT_LENGTH - 1);
-    input[MAX_INPUT_LENGTH - 1] = '\0';
+    process_tokens(input_copy, shell_context->alias_list, result);
+    new_input = strdup(result);
     free(result);
+    free(input_copy);
+    if (new_input) {
+        free(input);
+        return new_input;
+    }
+    return input;
 }

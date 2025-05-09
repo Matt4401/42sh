@@ -79,6 +79,7 @@ int handle_non_interactive_mode(shell_context_t *shell_context)
             continue;
         if (input[strlen(input) - 1] == '\n' && strlen(input) > 1)
             input[strlen(input) - 1] = '\0';
+        input = substitute_aliases(input, shell_context);
         shell_context->last_exit_status =
             handle_execution(input, shell_context);
     }
@@ -107,7 +108,7 @@ int shell_loop(shell_context_t *shell_context)
             input = get_input(shell_context->history);
             continue;
         }
-        substitute_aliases(input, shell_context);
+        input = substitute_aliases(input, shell_context);
         shell_context->last_exit_status =
             handle_execution(input, shell_context);
         clear_history_navigation_state(input);

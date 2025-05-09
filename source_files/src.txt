@@ -4,6 +4,7 @@ alias/substitute_aliases.c
 alias/unalias.c
 builtin_commands/alias_builtin.c
 builtin_commands/display_env.c
+builtin_commands/exit_builtin.c
 builtin_commands/fg_builtin.c
 builtin_commands/jobs_builtin.c
 builtin_commands/kill_builtin.c

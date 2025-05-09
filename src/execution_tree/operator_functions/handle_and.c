@@ -11,7 +11,7 @@
 #include "execution_tree.h"
 
 int handle_and(const exec_tree_t *left_child, const exec_tree_t *right_child,
-    const shell_context_t *shell_context)
+    shell_context_t *shell_context)
 {
     int left_exit_status;
 

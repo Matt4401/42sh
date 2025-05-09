@@ -55,8 +55,7 @@ typedef struct {
     float priority_level;
     int len;
     int (*associated_function) (const struct exec_tree_s *left_child,
-        const struct exec_tree_s *right_child,
-        const shell_context_t *shell_context);
+        const struct exec_tree_s *right_child, shell_context_t *shell_context);
     bool (*null_operand_checker) (bool is_left_null, bool is_right_null);
 } operator_t;
 

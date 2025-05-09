@@ -63,7 +63,7 @@ static bool extract_backtick_sct(const char *arg, char **before,
 }
 
 static char *capture_command_output(const char *command,
-    const shell_context_t *shell_context, int *pipefd, int saved_stdout)
+    shell_context_t *shell_context, int *pipefd, int saved_stdout)
 {
     char buffer[MAX_CMD_RESULT] = {0};
     size_t len = 0;
@@ -105,7 +105,7 @@ static void free_backtick_sct(backtick_sections_t *sct)
 }
 
 char *replace_backticks_with_output(const char *arg,
-    const shell_context_t *shell_context)
+    shell_context_t *shell_context)
 {
     backtick_sections_t sct = {0};
     char *result = NULL;
@@ -129,7 +129,7 @@ char *replace_backticks_with_output(const char *arg,
 }
 
 int handle_backticks_execution(char **formatted_command,
-    int i, const shell_context_t *shell_context)
+    int i, shell_context_t *shell_context)
 {
     char *new_arg = replace_backticks_with_output(formatted_command[i],
         shell_context);

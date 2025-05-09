@@ -14,7 +14,7 @@
 #include <sys/wait.h>
 
 static int execute_subshell_command(const char *command,
-    const shell_context_t *shell_context)
+    shell_context_t *shell_context)
 {
     pid_t pid = fork();
     int status = 0;
@@ -33,7 +33,7 @@ static int execute_subshell_command(const char *command,
 }
 
 int handle_parenthesis_execution(char **formatted_command, int i,
-    const shell_context_t *shell_context)
+    shell_context_t *shell_context)
 {
     char *subshell_cmd = strndup(formatted_command[i] + 1,
         strlen(formatted_command[i]) - 2);

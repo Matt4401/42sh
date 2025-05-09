@@ -58,7 +58,7 @@ char *reconstruct_command(command_token_node_t **command_tokens)
 }
 
 static int fork_and_execute(const exec_tree_t *left_child,
-    const shell_context_t *shell_context, char *full_command)
+    shell_context_t *shell_context, char *full_command)
 {
     pid_t pid = fork();
 
@@ -76,7 +76,7 @@ static int fork_and_execute(const exec_tree_t *left_child,
 }
 
 int handle_background(const exec_tree_t *left_child,
-    const exec_tree_t *right_child, const shell_context_t *shell_context)
+    const exec_tree_t *right_child, shell_context_t *shell_context)
 {
     char *full_command = NULL;
 

@@ -28,6 +28,7 @@ const builtin_command_t builtin_commands[] = {
     {"jobs", &jobs_builtin},
     {"fg", &fg_builtin},
     {"kill", &kill_builtin},
+    {"exit", &exit_builtin}
 };
 
 command_info_t *get_command_info(const char *command_name,

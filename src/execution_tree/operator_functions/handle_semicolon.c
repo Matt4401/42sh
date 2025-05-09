@@ -10,7 +10,7 @@
 #include "execution_tree.h"
 
 int handle_semicolon(const exec_tree_t *left_child,
-    const exec_tree_t *right_child, const shell_context_t *shell_context)
+    const exec_tree_t *right_child, shell_context_t *shell_context)
 {
     if (left_child == NULL && right_child == NULL)
         return 0;

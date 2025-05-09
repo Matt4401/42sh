@@ -60,10 +60,13 @@ int handle_multiple_set(char **command, int nb_args,
             free(concatened);
         }
         return 2;
-    } else if (strchr(command[i], '=') != NULL) {
-        return verify_block(command, i, shell_context);
-    } else {
-        add_or_update_var(shell_context->env, command[i]);
     }
+    if (strchr(command[i], '=') != NULL)
+        return verify_block(command, i, shell_context);
+    if (!isalpha(command[i][0])) {
+        my_perror("set", ": Variable name must begin with a letter.", 1);
+        return EXIT_FAILURE;
+    }
+    add_or_update_var(shell_context->env, command[i]);
     return 0;
 }

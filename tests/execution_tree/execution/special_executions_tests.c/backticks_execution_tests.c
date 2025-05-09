@@ -32,12 +32,12 @@ static void free_test_shell_context(shell_context_t *context)
     free(context);
 }
 
-Test(replace_backticks_with_output, empty_backticks, .init = cr_redirect_stderr)
+Test(substitute_backticks_with_output, empty_backticks, .init = cr_redirect_stderr)
 {
     shell_context_t *context = create_test_shell_context();
     const char *arg = "echo ``";
 
-    char *result = replace_backticks_with_output(arg, context);
+    char *result = substitute_backticks_with_output(arg, context);
 
     cr_assert_null(result, "Expected result to be NULL for empty backticks");
     cr_assert_stderr_eq_str(": Command not found.\n", "Expected error message for empty backticks");
@@ -45,12 +45,12 @@ Test(replace_backticks_with_output, empty_backticks, .init = cr_redirect_stderr)
     free_test_shell_context(context);
 }
 
-Test(replace_backticks_with_output, invalid_command, .init = cr_redirect_stderr)
+Test(substitute_backticks_with_output, invalid_command, .init = cr_redirect_stderr)
 {
     shell_context_t *context = create_test_shell_context();
     const char *arg = "echo `invalid_command`";
 
-    char *result = replace_backticks_with_output(arg, context);
+    char *result = substitute_backticks_with_output(arg, context);
 
     cr_assert_null(result, "Expected result to be NULL for invalid command");
     cr_assert_stderr_eq_str(": Command not found.\n", "Expected error message for invalid command");
@@ -58,12 +58,12 @@ Test(replace_backticks_with_output, invalid_command, .init = cr_redirect_stderr)
     free_test_shell_context(context);
 }
 
-Test(replace_backticks_with_output, no_backticks)
+Test(substitute_backticks_with_output, no_backticks)
 {
     shell_context_t *context = create_test_shell_context();
     const char *arg = "echo hello";
 
-    char *result = replace_backticks_with_output(arg, context);
+    char *result = substitute_backticks_with_output(arg, context);
 
     cr_assert_not_null(result, "Expected result to not be NULL for argument without backticks");
     cr_assert_str_eq(result, arg, "Expected result to be the same as the original argument");

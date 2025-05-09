@@ -5,6 +5,10 @@
 ** history
 */
 #include "history.h"
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 static char *fix_trailing_spaces(const char *str)
 {

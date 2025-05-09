@@ -86,18 +86,22 @@ static void print_all_local_vars(local_variable_t *head)
     }
 }
 
-int set_function(char **command, int nb_args, environment_t *envp,
-    history_t *history)
+int set_function(char **command, int nb_args, shell_context_t *shell_context)
 {
-    if (!envp)
+    int to_skip = 0;
+    int i = 1;
+
+    if (!shell_context)
         return EXIT_FAILURE;
     if (nb_args == 1) {
-        print_all_local_vars(envp->local_variables);
-    } else {
-        for (int i = 1; i < nb_args; i++) {
-            add_or_update_var(envp, command[i]);
-        }
+        print_all_local_vars(shell_context->env->local_variables);
+        return 0;
     }
-    (void)history;
+    while (i < nb_args) {
+        to_skip = handle_multiple_set(command, nb_args, shell_context, i);
+        if (to_skip == EXIT_FAILURE)
+            return EXIT_FAILURE;
+        i += (to_skip == 0) ? 1 : to_skip;
+    }
     return 0;
 }

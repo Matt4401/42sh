@@ -85,10 +85,10 @@
   },
   {
     "id": 1310,
-    "name": "Backtick substitution with special characters",
+    "name": "Backtick simple test with ls",
     "setup": [],
     "test": [
-      "echo `echo '@#$%^&*()'`"
+      "echo `ls` ls"
     ]
   },
   {

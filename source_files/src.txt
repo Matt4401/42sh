@@ -73,6 +73,7 @@ execution_tree/split_command.c
 history/add_history_record.c
 history/create_history.c
 history/free_history.c
+history/navigate_history.c
 history/print_history.c
 history/handle_command_history.c
 jobs/background_tasks.c
@@ -80,6 +81,7 @@ line_edition/autocomplete_display.c
 line_edition/autocomplete_utils.c
 line_edition/autocomplete.c
 line_edition/edit_input.c
+line_edition/history_navigation.c
 line_edition/move_cursor.c
 line_edition/process_input.c
 where_which/where_which.c
@@ -98,5 +100,14 @@ env/locals_variables/unset.c
 env/path_converstions.c
 env/update_env_path.c
 env/update_local_path.c
-command_tokenizing/special_expressions/backslashs.c
 line_edition/handle_ctrl.c
+command_tokenizing/specials_tokenizations/tokenized_parenthesis.c
+command_tokenizing/specials_tokenizations/tokenized_backticks.c
+command_tokenizing/specials_tokenizations/tokenized_inhibitors.c
+command_tokenizing/specials_tokenizations/tokenized_operators.c
+command_tokenizing/get_next_token.c
+execution_tree/execution/specials_executions/backticks_execution.c
+execution_tree/execution/specials_executions/parenthesis_execution.c
+command_tokenizing/special_expressions/backslashs.c
+env/locals_variables/multiples_set_cases.c
+command_tokenizing/variables_detections.c

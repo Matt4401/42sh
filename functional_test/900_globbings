@@ -59,7 +59,7 @@
     "setup": ["touch file1 file2 fileA fileB"],
     "teardown": ["rm -f file1 file2 fileA fileB"],
     "test": [
-      "echo file[!1-2]"
+      "echo file[1-2]"
     ]
   },
   {

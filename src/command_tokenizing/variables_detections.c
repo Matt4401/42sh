@@ -38,9 +38,11 @@ static char *find_local_variable(const char *var_name, environment_t *env)
 
     while (local_var != NULL) {
         if (strcmp(local_var->name, var_name) == 0) {
-            return (strcmp(var_name, LOCAL_PATH_VAR) == 0)
-                ? convert_path_format(strdup(local_var->value))
-                : strdup(local_var->value);
+            if (strcmp(var_name, LOCAL_PATH_VAR) == 0) {
+                if (local_var->value)
+                    return convert_path_format(strdup(local_var->value));
+                return NULL;
+            }
         }
         local_var = local_var->next;
     }
@@ -94,7 +96,7 @@ static char *expand_variable(const char *token, environment_t *env,
     var_value = find_local_variable(var_name, env);
     if (!var_value)
         var_value = find_env_variable(var_name, env);
-    if (!var_value) {
+    if (!var_value && !var_name) {
         fprintf(stderr, "Undefined variable: %s\n", var_name);
         free(var_name);
         return NULL;

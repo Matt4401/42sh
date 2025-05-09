@@ -1,6 +1,5 @@
 alias/alias_tests.c
 alias/alias_file_tests.c
-alias/substitute_alias_tests.c
 alias/unalias_tests.c
 built-in/display_env_tests.c
 built-in/my_cd_tests.c

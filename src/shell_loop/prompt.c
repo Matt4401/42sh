@@ -15,7 +15,7 @@
 #include "shell_loop.h"
 #include "env.h"
 
-static void format_cwd(char *cwd, const char *home_dir)
+void format_cwd(char *cwd, const char *home_dir)
 {
     char temp[PATH_MAX];
 
@@ -25,7 +25,7 @@ static void format_cwd(char *cwd, const char *home_dir)
     }
 }
 
-static void display_prompt(const char *username,
+void display_prompt(const char *username,
     const char *hostname, const char *cwd)
 {
     if (isatty(0)) {

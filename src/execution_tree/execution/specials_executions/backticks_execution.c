@@ -104,7 +104,7 @@ static void free_backtick_sct(backtick_sections_t *sct)
     free(sct->output);
 }
 
-char *replace_backticks_with_output(const char *arg,
+static char *replace_backticks_with_output(const char *arg,
     shell_context_t *shell_context)
 {
     backtick_sections_t sct = {0};

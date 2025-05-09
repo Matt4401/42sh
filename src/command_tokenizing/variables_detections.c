@@ -124,14 +124,16 @@ command_token_t *expand_token_with_vars(environment_t *env,
 {
     char *expanded_token = NULL;
     char *result = NULL;
+    size_t original_length = 0;
 
     if (next_token == NULL || next_token->token == NULL)
         return next_token;
     expanded_token = expand_variable(next_token->token, env, result);
     if (!expanded_token)
         return NULL;
+    original_length = strlen(next_token->token);
     free(next_token->token);
     next_token->token = expanded_token;
-    *idx += strlen(expanded_token) - strlen(next_token->token);
+    *idx += strlen(expanded_token) - original_length;
     return next_token;
 }

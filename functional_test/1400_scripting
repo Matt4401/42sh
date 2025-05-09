@@ -1,233 +1,224 @@
 [
   {
     "id": 1400,
-    "name": "Simple if statement",
-    "setup": [],
+    "name": "Basic variable assignment and usage",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "if [ 1 -eq 1 ]; then echo 'Condition met'; fi"
+      "set VAR=hello",
+      "echo $VAR"
     ]
   },
   {
     "id": 1401,
-    "name": "If-else statement",
-    "setup": [],
+    "name": "Variable substitution in double quotes",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "if [ 1 -eq 0 ]; then echo 'Condition met'; else echo 'Condition not met'; fi"
+      "set NAME=world",
+      "echo \"Hello $NAME\""
     ]
   },
   {
     "id": 1402,
-    "name": "If-elif-else statement",
-    "setup": [],
+    "name": "Variable substitution in single quotes (should not expand)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "if [ 1 -eq 0 ]; then echo 'First condition'; elif [ 1 -eq 1 ]; then echo 'Second condition'; else echo 'No condition'; fi"
+      "set NAME=world",
+      "echo 'Hello $NAME'"
     ]
   },
   {
     "id": 1403,
-    "name": "Case statement with multiple patterns",
-    "setup": [],
+    "name": "Using environment variables",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'", "setenv TEST_VAR 'environment value'"],
     "test": [
-      "setvar=apple; case $var in apple|banana) echo 'Fruit';; *) echo 'Unknown';; esac"
+      "echo $TEST_VAR"
     ]
   },
   {
     "id": 1404,
-    "name": "Case statement with default case",
-    "setup": [],
+    "name": "Variable expansion in command arguments",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "set var=unknown; case $var in apple|banana) echo 'Fruit';; *) echo 'Unknown';; esac"
+      "set OPTION=-l",
+      "ls $OPTION"
     ]
   },
   {
     "id": 1405,
-    "name": "Error handling for invalid if syntax",
-    "setup": [],
+    "name": "Multiple variable substitution",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "if [ 1 -eq 1 ]; echo 'Invalid syntax'; fi"
+      "set FIRST=Hello",
+      "set SECOND=world",
+      "echo \"$FIRST $SECOND\""
     ]
   },
-
   {
     "id": 1406,
-    "name": "While loop",
-    "setup": [],
+    "name": "Special variable $? (exit status)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "count=0; while [ $count -lt 5 ]; do echo $count; count=$((count + 1)); done"
+      "ls /nonexistentdirectory",
+      "echo $?"
     ]
   },
   {
     "id": 1407,
-    "name": "Foreach loop over files",
-    "setup": ["touch file1 file2"],
-    "teardown": ["rm -f file1 file2"],
+    "name": "Special variable $$ (PID)",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "foreach file in file*; do echo $file; done"
+      "echo $$"
     ]
   },
   {
     "id": 1408,
-    "name": "Repeat loop",
-    "setup": [],
+    "name": "Variable with empty value",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "repeat 3 echo 'Hello'"
+      "set EMPTY=",
+      "echo Value: '$EMPTY'"
     ]
   },
   {
     "id": 1409,
-    "name": "If statement with command exit status",
-    "setup": [],
+    "name": "Variable substitution in command name",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "if ls nonexistent_file; then echo 'Exists'; else echo 'Does not exist'; fi"
+      "set CMD=echo",
+      "$CMD Hello"
     ]
   },
   {
     "id": 1410,
-    "name": "Where command usage",
-    "setup": [],
+    "name": "Nested variable expansion with curly braces",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "where ls"
+      "set NAME=USER",
+      "echo ${!NAME}"
     ]
   },
   {
     "id": 1411,
-    "name": "Which command usage",
-    "setup": [],
+    "name": "Variable default value with :- operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "which ls"
+      "echo ${UNDEFINED:-default value}"
     ]
   },
   {
     "id": 1412,
-    "name": "Error handling for invalid case syntax",
-    "setup": [],
+    "name": "Variable assignment if not set with := operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "case $var in apple) echo 'Fruit'; esac"
+      "echo ${NEW_VAR:=assigned value}",
+      "echo $NEW_VAR"
     ]
   },
   {
     "id": 1413,
-    "name": "Nested if statements",
-    "setup": [],
+    "name": "Error if variable not set with :? operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
     "test": [
-      "if [ 1 -eq 1 ]; then if [ 2 -eq 2 ]; then echo 'Nested if'; fi; fi"
+      "echo ${UNDEFINED:?error message}"
     ]
   },
-    {
-        "id": 1414,
-        "name": "Foreach loop over a list of words",
-        "setup": [],
-        "test": [
-        "foreach word (apple banana cherry)",
-        "echo $word",
-        "end"
-        ]
-    },
-    {
-        "id": 1415,
-        "name": "Foreach loop over a range of numbers",
-        "setup": [],
-        "test": [
-        "foreach num (1 2 3 4 5)",
-        "echo $num",
-        "end"
-        ]
-    },
-    {
-        "id": 1416,
-        "name": "Foreach loop over files in the current directory",
-        "setup": ["touch file1 file2 file3"],
-        "teardown": ["rm -f file1 file2 file3"],
-        "test": [
-        "foreach file (file*)",
-        "echo $file",
-        "end"
-        ]
-    },
-    {
-        "id": 1417,
-        "name": "Foreach loop with a break condition",
-        "setup": [],
-        "test": [
-        "foreach num (1 2 3 4 5)",
-        "if ($num == 3) break",
-        "echo $num",
-        "end"
-        ]
-    },
-    {
-        "id": 1418,
-        "name": "Foreach loop with a continue condition",
-        "setup": [],
-        "test": [
-        "foreach num (1 2 3 4 5)",
-        "if ($num == 3) continue",
-        "echo $num",
-        "end"
-        ]
-    },
-    {
-        "id": 1419,
-        "name": "Foreach loop with nested loops",
-        "setup": [],
-        "test": [
-        "foreach i (1 2)",
-        "foreach j (a b)",
-        "echo $i$j",
-        "end",
-        "end"
-        ]
-    },
-    {
-        "id": 1420,
-        "name": "Foreach loop with command substitution",
-        "setup": ["touch file1 file2"],
-        "teardown": ["rm -f file1 file2"],
-        "test": [
-        "foreach file (`ls`)",
-        "echo $file",
-        "end"
-        ]
-    },
-    {
-        "id": 1421,
-        "name": "Foreach loop with an empty list",
-        "setup": [],
-        "test": [
-        "foreach item ()",
-        "echo $item",
-        "end"
-        ]
-    },
-    {
-        "id": 1422,
-        "name": "Foreach loop with special characters in list",
-        "setup": [],
-        "test": [
-        "foreach char ('@' '#' '$')",
-        "echo $char",
-        "end"
-        ]
-    },
-    {
-        "id": 1423,
-        "name": "Foreach loop with a variable list",
-        "setup": [],
-        "test": [
-        "set items = (one two three)",
-        "foreach item ($items)",
-        "echo $item",
-        "end"
-        ]
-    },
-    {
-        "id": 1424,
-        "name": "Foreach loop with a range generated by seq",
-        "setup": [],
-        "test": [
-        "foreach num (`seq 1 5`)",
-        "echo $num",
-        "end"
-        ]
-    }
+  {
+    "id": 1414,
+    "name": "Use alternate value with :+ operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set VAR=value",
+      "echo ${VAR:+alternate value}"
+    ]
+  },
+  {
+    "id": 1415,
+    "name": "Variable length with # operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set VAR=hello world",
+      "echo ${#VAR}"
+    ]
+  },
+  {
+    "id": 1416,
+    "name": "Substring extraction",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set STRING=hello world",
+      "echo ${STRING:6:5}"
+    ]
+  },
+  {
+    "id": 1417,
+    "name": "Remove prefix pattern with # operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set FILENAME=test.txt",
+      "echo ${FILENAME#*.}"
+    ]
+  },
+  {
+    "id": 1418,
+    "name": "Try with path local vraiable",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "echo ${path}"
+    ]
+  },
+  {
+    "id": 1419,
+    "name": "Remove suffix pattern with % operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set FILENAME=archive.tar.gz",
+      "echo ${FILENAME%.gz}"
+    ]
+  },
+  {
+    "id": 1420,
+    "name": "Remove longest suffix pattern with %% operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set FILENAME=archive.tar.gz",
+      "echo ${FILENAME%%.*}"
+    ]
+  },
+  {
+    "id": 1421,
+    "name": "Pattern substitution with / operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set STRING=hello world",
+      "echo ${STRING/world/everyone}"
+    ]
+  },
+  {
+    "id": 1422,
+    "name": "Global pattern substitution with // operator",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set STRING=hello hello world",
+      "echo ${STRING//hello/hi}"
+    ]
+  },
+  {
+    "id": 1423,
+    "name": "Variable in subshell",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "set VAR=outside",
+      "(set VAR=inside; echo $VAR)",
+      "echo $VAR"
+    ]
+  },
+  {
+    "id": 1424,
+    "name": "Export variable to child process",
+    "setup": ["export TERM=xterm ; PATH='/bin:/usr/bin'"],
+    "test": [
+      "setenv EXPORTED 'visible to child'",
+      "sh -c 'echo $EXPORTED'"
+    ]
+  }
 ]

@@ -109,3 +109,4 @@ execution_tree/execution/specials_executions/backticks_execution.c
 execution_tree/execution/specials_executions/parenthesis_execution.c
 command_tokenizing/special_expressions/backslashs.c
 env/locals_variables/multiples_set_cases.c
+command_tokenizing/variables_detections.c

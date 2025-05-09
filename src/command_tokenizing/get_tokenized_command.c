@@ -69,12 +69,12 @@ static bool skip_spaces_and_check_end(const char *command, int *idx)
     return command[*idx] == '\0';
 }
 
-static bool add_next_token(invalid_parenthesis_t *ip)
+static bool add_next_token(invalid_parenthesis_t *ip, environment_t *env)
 {
     if (skip_spaces_and_check_end(ip->command, ip->idx))
         return true;
     ip->previous_token = get_previous_token(*ip->tokenized_command);
-    ip->token = get_next_token(ip->command, ip->idx);
+    ip->token = get_next_token(ip->command, ip->idx, env);
     if (!ip->token) {
         free_tokenized_command(ip->tokenized_command);
         return false;
@@ -90,7 +90,8 @@ static bool add_next_token(invalid_parenthesis_t *ip)
     return true;
 }
 
-command_token_node_t **get_tokenized_command(const char *command)
+command_token_node_t **get_tokenized_command(const char *command,
+    const shell_context_t *shell_context)
 {
     command_token_node_t **tokenized_command =
         malloc(sizeof(command_token_node_t *));
@@ -105,7 +106,7 @@ command_token_node_t **get_tokenized_command(const char *command)
     ip.idx = &idx;
     ip.last_token_end = -1;
     while (command[idx] != '\0') {
-        if (!add_next_token(&ip))
+        if (!add_next_token(&ip, shell_context->env))
             return NULL;
         ip.last_token_end = idx - 1;
     }

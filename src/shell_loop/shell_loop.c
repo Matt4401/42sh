@@ -94,14 +94,11 @@ static void clear_history_navigation_state(char *input)
     handle_history_navigation(NULL, NULL, NULL);
 }
 
-int shell_loop(shell_context_t *shell_context)
+static int handle_interactive_mode(shell_context_t *shell_context)
 {
-    char *input;
+    char *input = get_input(shell_context->history);
 
-    if (!isatty(STDIN_FILENO))
-        return handle_non_interactive_mode(shell_context);
-    input = get_input(shell_context->history);
-    while (input != NULL && strcmp(input, "exit") != 0) {
+    while (input != NULL) {
         check_background_tasks(shell_context->background_tasks);
         if (strlen(input) == 0 || is_empty_command(input)) {
             free(input);
@@ -111,9 +108,18 @@ int shell_loop(shell_context_t *shell_context)
         input = substitute_aliases(input, shell_context);
         shell_context->last_exit_status =
             handle_execution(input, shell_context);
+        if (shell_context->has_exited)
+            break;
         clear_history_navigation_state(input);
         input = get_input(shell_context->history);
     }
     free(input);
     return shell_context->last_exit_status;
+}
+
+int shell_loop(shell_context_t *shell_context)
+{
+    if (!isatty(STDIN_FILENO))
+        return handle_non_interactive_mode(shell_context);
+    return handle_interactive_mode(shell_context);
 }

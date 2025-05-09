@@ -10,8 +10,11 @@
 
     #include "shell_context.h"
 
-    #define NB_BUILTIN_COMMANDS 14
+    #define NB_BUILTIN_COMMANDS 15
     #define MAX_PATH_LENGTH 4096
+
+    #define EXIT_EXPRESSION_SYNTAX_MESSAGE "exit: Expression Syntax."
+    #define EXIT_BADLY_FORMED_NUMBER_MESSAGE "exit: Badly formed number."
 
 int my_cd(char **command, int nb_args,
     shell_context_t *shell_context);
@@ -27,7 +30,7 @@ int unset_function(char **command, int nb_args,
     shell_context_t *shell_context);
 int alias_builtin(char **command, int nb_args,
     shell_context_t *shell_context);
-int print_history(char **command, const int nb_args,
+int print_history(char **command, int nb_args,
     shell_context_t *shell_context);
 int unalias_builtin(char **command, int nb_args,
     shell_context_t *shell_context);
@@ -40,6 +43,8 @@ int jobs_builtin(char **command, int nb_args,
 int fg_builtin(char **command, int nb_args,
     shell_context_t *shell_context);
 int kill_builtin(char **command, int nb_args,
+    shell_context_t *shell_context);
+int exit_builtin(char **command, int nb_args,
     shell_context_t *shell_context);
 
 typedef struct {

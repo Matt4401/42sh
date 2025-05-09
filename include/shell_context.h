@@ -20,6 +20,7 @@ typedef struct {
     alias_t *alias_list;
     background_task_list_t *background_tasks;
     int last_exit_status;
+    bool has_exited;
 } shell_context_t;
 
 shell_context_t *create_shell_context(char **envp);

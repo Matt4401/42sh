@@ -14,7 +14,7 @@
 #include "execution_tree.h"
 
 static pid_t execute_output_redirected_command(const exec_tree_t *command,
-    const shell_context_t *shell_context, const int output_fd)
+    shell_context_t *shell_context, const int output_fd)
 {
     const pid_t pid = fork();
 
@@ -28,7 +28,7 @@ static pid_t execute_output_redirected_command(const exec_tree_t *command,
 }
 
 int handle_single_right_redirection(const exec_tree_t *left_child,
-    const exec_tree_t *right_child, const shell_context_t *shell_context)
+    const exec_tree_t *right_child, shell_context_t *shell_context)
 {
     int output_fd;
     pid_t pid;

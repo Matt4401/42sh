@@ -9,8 +9,10 @@
 
 #include "execution_tree.h"
 
-int execute_tree(const exec_tree_t *tree, const shell_context_t *shell_context)
+int execute_tree(const exec_tree_t *tree, shell_context_t *shell_context)
 {
+    if (shell_context->has_exited)
+        return shell_context->last_exit_status;
     if (tree == NULL)
         return EXIT_FAILURE;
     if (tree->operator == NULL)

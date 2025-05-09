@@ -37,7 +37,7 @@ static void handle_heredoc(int fds[2], const char *delimiter)
 }
 
 int handle_double_left_redirection(const exec_tree_t *left_child,
-    const exec_tree_t *right_child, const shell_context_t *shell_context)
+    const exec_tree_t *right_child, shell_context_t *shell_context)
 {
     int fds[2];
     pid_t pid;

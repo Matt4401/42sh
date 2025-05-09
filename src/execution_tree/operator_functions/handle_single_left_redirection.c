@@ -17,7 +17,7 @@
 #include "my.h"
 
 pid_t execute_input_redirected_command(const exec_tree_t *command,
-    const shell_context_t *shell_context, const int input_fd)
+    shell_context_t *shell_context, const int input_fd)
 {
     const pid_t pid = fork();
 
@@ -31,7 +31,7 @@ pid_t execute_input_redirected_command(const exec_tree_t *command,
 }
 
 int handle_single_left_redirection(const exec_tree_t *left_child,
-    const exec_tree_t *right_child, const shell_context_t *shell_context)
+    const exec_tree_t *right_child, shell_context_t *shell_context)
 {
     int input_fd;
     pid_t pid;

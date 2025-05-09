@@ -29,7 +29,7 @@ static int init_execution(const char *cmd, const shell_context_t *shell,
     return 0;
 }
 
-int handle_execution(const char *command, const shell_context_t *shell_context)
+int handle_execution(const char *command, shell_context_t *shell_context)
 {
     command_token_node_t **tokenized_command;
     exec_tree_t *execution_tree;

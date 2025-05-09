@@ -115,7 +115,7 @@ static char **get_expanded_command(const exec_tree_t *tree)
 }
 
 static int execute_final_command(char **formatted_command,
-    const shell_context_t *shell_context)
+    shell_context_t *shell_context)
 {
     int ret_val;
     command_info_t *command_info = get_command_info(formatted_command[0],
@@ -134,7 +134,7 @@ static int execute_final_command(char **formatted_command,
 }
 
 int handle_default_execution(const exec_tree_t *tree,
-    const shell_context_t *shell_context)
+    shell_context_t *shell_context)
 {
     char **formatted_command = get_expanded_command(tree);
     int ret;

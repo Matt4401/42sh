@@ -43,6 +43,7 @@ shell_context_t *create_shell_context(char **envp)
     shell_context->history = create_history();
     shell_context->alias_list = NULL;
     shell_context->last_exit_status = 0;
+    shell_context->has_exited = false;
     load_aliases(&shell_context->alias_list);
     return shell_context;
 }

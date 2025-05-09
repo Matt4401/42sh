@@ -13,7 +13,7 @@
 #include "execution_tree.h"
 
 static int execute_left_command(const exec_tree_t *left_child,
-    const shell_context_t *shell_context, const int fds[2])
+    shell_context_t *shell_context, const int fds[2])
 {
     const pid_t pid = fork();
 
@@ -26,7 +26,7 @@ static int execute_left_command(const exec_tree_t *left_child,
 }
 
 static int execute_right_command(const exec_tree_t *right_child,
-    const shell_context_t *shell_context, const int fds[2])
+    shell_context_t *shell_context, const int fds[2])
 {
     const pid_t pid = fork();
 
@@ -39,7 +39,7 @@ static int execute_right_command(const exec_tree_t *right_child,
 }
 
 int handle_pipe(const exec_tree_t *left_child,
-    const exec_tree_t *right_child, const shell_context_t *shell_context)
+    const exec_tree_t *right_child, shell_context_t *shell_context)
 {
     int fds[2];
     pid_t left_pid;

@@ -32,19 +32,32 @@ static char *extract_variable_name(const char *token, const char **suffix)
     return strndup(token + 2, len);
 }
 
+static char *handle_local_path_variable(local_variable_t *local_var)
+{
+    if (!local_var->value)
+        return NULL;
+    return convert_path_format(strdup(local_var->value));
+}
+
+static char *handle_regular_variable(local_variable_t *local_var)
+{
+    if (!local_var->value)
+        return NULL;
+    return strdup(local_var->value);
+}
+
 static char *find_local_variable(const char *var_name, environment_t *env)
 {
     local_variable_t *local_var = env->local_variables;
 
     while (local_var != NULL) {
-        if (strcmp(local_var->name, var_name) == 0) {
-            if (strcmp(var_name, LOCAL_PATH_VAR) == 0) {
-                if (local_var->value)
-                    return convert_path_format(strdup(local_var->value));
-                return NULL;
-            }
+        if (strcmp(local_var->name, var_name) != 0) {
+            local_var = local_var->next;
+            continue;
         }
-        local_var = local_var->next;
+        if (strcmp(var_name, LOCAL_PATH_VAR) == 0)
+            return handle_local_path_variable(local_var);
+        return handle_regular_variable(local_var);
     }
     return NULL;
 }

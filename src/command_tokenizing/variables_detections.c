@@ -109,7 +109,7 @@ static char *expand_variable(const char *token, environment_t *env,
     var_value = find_local_variable(var_name, env);
     if (!var_value)
         var_value = find_env_variable(var_name, env);
-    if (!var_value && !var_name) {
+    if (!var_value) {
         fprintf(stderr, "Undefined variable: %s\n", var_name);
         free(var_name);
         return NULL;

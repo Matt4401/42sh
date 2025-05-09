@@ -5,13 +5,6 @@
 ** alias_file
 */
 
-/*
-** EPITECH PROJECT, 2025
-** 42sh
-** File description:
-** load_aliases
-*/
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

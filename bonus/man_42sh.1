@@ -1,0 +1,442 @@
+.TH 42sh 1 "09-05-2025" "v 1.0" "General Commands Manual"
+
+
+.SH 42 SHELL
+42sh \- 42sh is a \FBlinux shell\fR. A shell is a program that lets you interact with the computer by typing commands.
+.br
+It reads your commands, runs them, and shows the result.
+It's like a translator between you and the operating system.
+
+
+.SH SYNOPSIS
+.B 42sh [\fIEXECUTABLE\fR]
+no additional file.
+
+
+.SH DESCRIPTION
+\fB42sh\fR is a custom UNIX shell written in C, 
+inspired by tcsh \fI(see tcsh man pages)\fR,
+designed for educational and technical mastery of shell internals.
+.br
+It replicates many advanced features of modern shells while implementing its own parsing,
+job control, and interactive line editing system using termios.
+.br
+This project is our end-of-first-year project at \fBEPITECH\fR.
+
+
+.SH FEATURES
+\fBInhibitors\fR:
+    ("), ('), (\) — Used to prevent the interpretation of special characters.
+.br
+
+.br
+\fBGlobbing\fR: '*', '?', "[]", "{}" — Pattern matching for filenames and arguments.
+.br
+
+.br
+\fBJob Control\fR:
+    &, fg, jobs — Manage background and foreground processes.
+.br
+
+.br
+\fBCommand Substitution\fR:
+    `command` — Executes a command and replaces it with its output.
+.br
+
+.br
+\fBParentheses\fR: 
+    () — Used for grouping or subshells.
+.br
+
+.br
+\fBVariables\fR:
+    \fILocal\fR and \fIenvironment\fR variables
+    \fICommands\fR: set, unset, setenv, unsetenv, env
+.br
+
+.br
+\fBHistory\fR:
+    history, !!, !index, !string — Reuse previous commands.
+.br
+
+.br
+\fBAliases\fR:
+    \- \fICommands\fR: alias, unalias
+    \- Alias file: .42alias
+.br
+
+.br
+\fBLine Editing\fR:
+    \- \fIArrow keys\fR (up/down/left/right)
+    \- \fIDelete\fR, \fIautocomplete\fR (Tab)
+.br
+
+.br
+\fBKeyboard Shortcuts\fR:
+    \- Ctrl+K, Ctrl+U, Ctrl+D, Ctrl+A, Ctrl+E, Ctrl+W
+.br
+
+.br
+\fBRedirections\fR:
+    '>', ">>", "<<", '<' — Redirect input and output streams.
+.br
+
+.br
+\fBPipe\fR:
+    '|' — Connect the output of one command to the input of another.
+.br
+
+.br
+\fBCommand Separator\fR:
+    ';' — Run multiple commands sequentially.
+.br
+
+.br
+\fBCommand Location\fR:
+    which, where — Locate executables.
+.br
+
+.br
+\fBLogical Operators\fR:
+    "&&", "||" — Conditional execution of commands.
+.br
+
+.br
+\fBPrompt\fR:
+    Same behavior as in bash.
+
+.br
+
+.BR
+
+.SH BUILT-IN COMMANDS
+
+The following commands are implemented \fBdirectly\fR in the shell:
+
+.TS
+tab(;);
+l l.
+\fBCommand\fR;\fBDescription\fR
+\fIcd\fR;Change the current working directory
+\fIenv\fR;Display the current environment variables
+\fIsetenv\fR;Set an environment variable
+\fIunsetenv\fR;Remove an environment variable
+\fIhistory\fR;Show the list of previously executed commands
+\fIset\fR;Set a shell variable
+\fIunset\fR;Unset a shell variable
+\fIalias\fR;Define an alias
+\fIunalias\fR;Remove an alias
+\fIwhere\fR;Show all locations of a command (aliases, builtins, executables)
+\fIwhich\fR;Show the first location of a command
+\fIjobs\fR;Display background jobs
+\fIfg\fR;Bring a background job to the foreground
+\fIkill\fR;Send a signal to a process
+\fIexit\fR;Exit the shell
+.TE
+
+->> Each of these built-ins executes without spawning a new process, and \fBmay\fR affect the shell's internal state.
+
+
+
+.SH DETAILS OF EACH FEATURES
+
+
+.TP
+.B \fCPrompt\fR
+Displays the current \fIuser\fR, \fIhostname\fR, and \fIworking directory\fR, similar to \fBTCSH\fR.
+.br
+The format is:
+.B user\@hostname:/current/directory\$
+This prompt dynamically reflects the shell's current state.
+
+.TP
+.B \fCCommand Separators\fR
+Multiple commands can be executed sequentially by separating them with a semicolon ';' :
+.EX
+ $> mkdir test; cd test; touch file.txt
+.EE
+Alternatively, commands can be separated by newlines (pressing Enter).
+
+.TP
+.B \fCPipe Support\fR
+The output of one command can be passed as \fIinput to another\fR using the pipe symbol '|' :
+.EX
+ $> ls -l | grep ".c" | wc -l
+.EE
+Pipes enable efficient chaining of command operations.
+
+.TP
+.B \fCRedirections\fR
+Redirect command output or input to/from files:
+
+* \fIStandard output overwrite\fR:
+   $> echo "Hello" > output.txt
+.br
+* \fIAppend to standard output\fR:
+   $> echo "Another line" >> output.txt
+.br
+* \fIRedirect standard input\fR:
+   $> wc -l < input.txt
+.br
+* \fIHere-document\fR (multi-line string input):
+   $> cat << EOF
+   $> This is a heredoc example.
+   $> EOF
+
+.TP
+.B \fCLogical Operators\fR
+Control command execution based on the success or failure of a previous command:
+
+* \fIAND operator\fR (only run second command if the first succeeds):
+   $> mkdir new\_folder && cd new\_folder
+.br
+* \fIOR operator\fR (run second command only if the first fails):
+   $> cd missing\_dir || echo "Folder does not exist"
+
+.TP
+.B \fCCommand Substitution\fR
+Replace a command with its \fBoutput\fR using backticks '`' :
+.EX
+ $> echo "Today is `date`"
+.EE
+This allows embedding \fBdynamic\fR results into commands.
+
+.TP
+.B \fCInhibitors\fR
+Prevent or modify shell expansion behavior:
+
+* \fISingle quotes\fR \fC'\fR prevent all expansions:
+   $> echo 'This is \$HOME and `date`'
+.br
+* \fIDouble quotes\fR \fC"\fR allow variable and command substitution:
+   $> echo "Hello, \$USER. Today is `date`."
+.br
+* \fIBackslash\fR \fC\\\fR escapes the following character:
+   $> echo "This is a backslash: \\"
+.br
+
+.TP
+.B \fCGlobbing\fR
+Use \fIpatterns\fR to match filenames:
+.EX
+ $> ls *.txt                # Match all .txt files
+ $> ls file?.txt            # Match file1.txt, file2.txt, etc.
+ $> ls file\[1-3].txt       # Match file1.txt, file2.txt, file3.txt
+ $> echo file{1,2,3}.txt    # Brace expansion
+.br
+Globbing is useful for flexible file handling.
+
+.TP
+.B \fCJob Control\fR
+Manage \fIbackground and foreground\fR processes:
+
+* Run a job in the background:
+   $> sleep 100 &
+* Bring a job to the foreground:
+   $> fg %1
+* List background jobs:
+   $> jobs
+.br
+This allows \fBmultitasking\fR within the shell.
+
+.TP
+.B \fCBuilt-in examples\fR
+These commands are implemented directly in the shell and do not spawn a new process:
+.NF
+\fIcd\fR /home/user
+.br
+\fIecho\fR "Hello, \$USER"
+.br
+\fIexit\fR 0
+.br
+\fIenv\fR
+.br
+\fIsetenv\fR PATH /usr/local/bin:\$PATH
+.br
+\fIunsetenv\fR PATH
+.br
+\fIset\fR myvar="Hello"
+.br
+\fIunset\fR myvar
+.br
+\fIalias\fR ll='ls -l'
+.br
+\fIunalias\fR ll
+.br
+\fIwhere\fR ls
+.br
+\fIwhich\fR grep
+.br
+\fIhistory\fR
+.br
+\fIjobs\fR
+.br
+\fIfg\fR %1
+.br
+\fIexit\fR int
+.br
+\fIkill\fR 1234
+.br
+.NF
+
+.TP
+.B \fCVariables\fR
+Define and use shell or \fIenvironment variables\fR:
+
+* \fILocal variables\fR (for use within the shell):
+   $> greeting="Hello, World!"
+   $> echo \$greeting
+* \fIEnvironment variables\fR (inherited by child processes):
+   $> export PATH=\$PATH:/new/path
+
+.TP
+.B \fCHistory\fR
+Reuse previously entered commands:
+ $> !!        # Repeat last command
+ $> !5        # Repeat command number 5
+ $> !echo     # Repeat last command starting with 'echo'
+.br
+The shell stores a \fIcommand history\fR for convenience.
+
+.TP
+.B \fCAliases\fR
+Create custom shortcuts for commands:
+ $> alias ll='ls -l'
+ $> unalias ll
+.br
+Aliases can be automatically loaded from the \fB.42alias\fR file on startup.
+
+.TP
+.B \fCLine Editing (termios)\fR
+Edit the command line interactively using keyboard shortcuts:
+.TS
+tab(;);
+l l.
+\fIShortcut\fR;\fIAction\fR
+Ctrl-A;Move to beginning of line
+Ctrl-E;Move to end of line
+Ctrl-K;Delete from cursor to end of line
+Ctrl-U;Delete from cursor to beginning
+Ctrl-W;Delete the last word
+Ctrl-D;Send EOF / exit shell
+.TE
+.br
+Autocompletion using the \fITab\fR key is also supported.
+
+.TP
+.B \fCParentheses\fR
+Group commands and execute them in a subshell:
+ $> (cd /tmp && ls)
+ $> (echo "Hello" && echo "World") > out.txt
+ $> (ls -l; echo "Done") | grep ".txt"
+.br
+Grouping commands ensures \fBisolated\fR execution context.
+
+.SH ENVIRONEMENTS
+The shell uses environment variables to configure its behavior and the execution environment of commands.
+.br
+
+.br
+When setting environment variables, the shell prioritizes user-defined variables over system-wide variables.
+    Specifically, if both `path` and `PATH` are set, the shell will use `path` \fBfirst\fR, followed by `PATH` if `path` did not exist.
+    Additionally, environment variables are set to be visible by default using the `set` and `env` commands.
+.br
+
+.br
+\fIThese commands allow users to view and modify environment variables within the shell session\fR.
+.br
+The `env` command can also be used to display the current environment,
+while `set` can be used to set new variables or modify existing ones.
+
+.SH FILES USES
+The sell use a file name \fB.42alias\fR to store default create by the programm aliases.
+
+.SH BUILD AND RUN
+Make sure that you are in the valid repository -> \fB42sh\fR
+ $> make 
+ $> ./42sh
+
+.SH EXAMPLES OF USAGE
+.TP
+.B Change Directory
+To change the current working directory:
+.nf
+ $> cd /home/user/projects
+.fi
+
+.TP
+.B Display Environment Variables
+To view the current environment variables:
+.nf
+ $> env
+.fi
+.br
+To view a specific environment variable:
+.nf
+ $> echo $PATH
+.fi
+
+.TP
+.B Set and Unset Variables
+To set a new environment variable:
+.nf
+ $> setenv MY_VAR "value"
+.fi
+.br
+To unset an environment variable:
+.nf
+ $> unsetenv MY_VAR
+.fi
+
+.TP
+.B Command Chaining
+To chain multiple commands using semicolons:
+.nf
+ $> mkdir test_dir; cd test_dir; touch file.txt
+.fi
+.br
+To chain commands with logical operators:
+.nf
+ $> mkdir test_dir && cd test_dir || echo "Failed to create directory"
+.fi
+
+.TP
+.B Pipe and Redirection
+To pipe the output of one command into another:
+.nf
+ $> cat file.txt | grep "search_term"
+.fi
+.br
+To redirect the output of a command to a file:
+.nf
+ $> echo "Hello, World!" > hello.txt
+.fi
+
+.TP
+.B Job Control
+To run a command in the background:
+.nf
+ $> sleep 60 &
+.fi
+.br
+To bring a background job to the foreground:
+.nf
+ $> fg %1
+.fi
+
+
+.SH AUTEUR
+\fIAuthor of the man\fR: Matthieu Coraleau \- \fBEPITECH\fR
+.br
+\fIShell Developer\fR: Tom Gatin \- \fBEPITECH\fR
+.br
+\fIShell Developer\fR: Matthieu Coraleau \- \fBEPITECH\fR
+.br
+\fIShell Developer\fR: Ilona Dolbec \- \fBEPITECH\fR
+.br
+\fIShell Developer\fR: Thomas Boucard \- \fBEPITECH\fR
+
+.SH SEE ALSO
+.BR \fBtcsh\fR (1),
+.BR \fBbash\fR (1),
+.BR \fBtermios\fR (1)

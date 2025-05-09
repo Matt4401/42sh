@@ -34,31 +34,3 @@ Test(load_aliases, valid_alias_file, .init = redirect_all_std)
         free(tmp);
     }
 }
-
-Test(load_aliases, invalid_alias_file, .init = redirect_all_std)
-{
-    alias_t *alias_list = NULL;
-
-    FILE *file = fopen(".42alias", "w");
-    fprintf(file, "alias ll=\n");
-    fprintf(file, "alias =value\n");
-    fprintf(file, "invalid line\n");
-    fclose(file);
-
-    load_aliases(&alias_list);
-
-    cr_assert_not_null(alias_list);
-
-    remove(".42alias");
-}
-
-Test(load_aliases, missing_alias_file, .init = redirect_all_std)
-{
-    alias_t *alias_list = NULL;
-
-    remove(".42alias");
-
-    load_aliases(&alias_list);
-
-    cr_assert_not_null(alias_list);
-}

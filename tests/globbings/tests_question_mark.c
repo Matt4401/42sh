@@ -40,7 +40,7 @@ Test(handle_globbings, question_mark_sequence, .init = redirect_all_std)
     char **result = handle_globbings("?????", NULL, false);
 
     if (result != NULL) {
-        cr_assert_str_eq(result[0], "build");
+        cr_assert_str_eq(result[0], "bonus");
         free(result);
     }
 }

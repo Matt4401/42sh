@@ -12,4 +12,5 @@ history_tests.c
 globbings/tests_question_mark.c
 get_signal_message_tests.c
 execution_tree/tests_backslashs.c
+shell_loop/shell_loop_tests.c
 which_where_tests.c

@@ -18,12 +18,12 @@
 
 static struct termios old_termios;
 
-static void disable_raw_mode(void)
+void disable_raw_mode(void)
 {
     tcsetattr(STDIN_FILENO, TCSAFLUSH, &old_termios);
 }
 
-static void enable_raw_mode(void)
+void enable_raw_mode(void)
 {
     struct termios raw;
 
@@ -59,7 +59,7 @@ static char *get_input(void)
     return input;
 }
 
-static bool is_empty_command(const char *command)
+bool is_empty_command(const char *command)
 {
     for (int i = 0; command[i] != '\0'; i++)
         if (command[i] != ' ' && command[i] != '\t' && command[i] != '\n')
@@ -67,7 +67,7 @@ static bool is_empty_command(const char *command)
     return true;
 }
 
-static int handle_non_interactive_mode(shell_context_t *shell_context)
+int handle_non_interactive_mode(shell_context_t *shell_context)
 {
     char *input = NULL;
     size_t len = 0;
